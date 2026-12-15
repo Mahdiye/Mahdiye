@@ -1,0 +1,35 @@
+import { EkbContext } from "@/components/ekb-context";
+import { ProjectLinks } from "@/components/project-links";
+import { ekb } from "@/lib/portfolio";
+import { sitePath } from "@/lib/site-path";
+
+export default function EKBOverview() {
+  return (
+    <article className="shell case-study">
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
+        <a href={sitePath("/#work")}>Selected work</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">EKB projects</span>
+      </nav>
+      <header className="case-header">
+        <h1 className="display">Redesigning a journal publishing platform</h1>
+        <EkbContext />
+      </header>
+      <section className="case-focus" aria-labelledby="ekb-projects">
+        <h2 id="ekb-projects" className="section-title">EKB projects</h2>
+        <ProjectLinks />
+      </section>
+      <section className="case-focus case-focus__text" aria-labelledby="ekb-role">
+        <h2 id="ekb-role" className="section-title">My role across EKB</h2>
+        <div className="lead space-y-4">
+          <p>I led design for Super Admin, the journal discovery platform and the individual journal homepage. I designed parts of the editorial and journal administration workflows before collaborating with a second designer, and co-led the design system.</p>
+          <p>I worked with management and the development lead on requirements, workflow analysis and design reviews.</p>
+        </div>
+      </section>
+      <section className="case-focus case-focus__text" aria-labelledby="publishing-context">
+        <h2 id="publishing-context" className="section-title">Publishing context</h2>
+        <p className="lead">EKB also supports open-access publishing through wider academic partnerships, including a <a href={ekb.contextUrl} className="text-link">separate family of journals with SpringerOpen</a>.</p>
+      </section>
+    </article>
+  );
+}
