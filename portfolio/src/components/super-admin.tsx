@@ -1,27 +1,59 @@
 import type { ReactNode } from "react";
-import { StakeholderFeedback } from "@/components/stakeholder-feedback";
+import { VideoEvidence } from "@/components/project-media";
+import { publicAsset } from "@/lib/projects";
+
+const mediaDirectory = "/work-media/ekb-super-admin";
+
+const sections = [
+  ["navigation", "Navigation"],
+  ["journal-list", "Journal management"],
+  ["subjects", "Subjects"],
+  ["reporting", "Reporting"],
+  ["client-review", "Client review"],
+] as const;
 
 const navigationChanges = [
-  ["Add a New Journal and List of Journals were separate links", "Journal Management includes Add Journal"],
-  ["Assign Journals to Subjects had its own link", "Journal Details includes subject assignment for that journal"],
-  ["Report and Stat Report were separate entry points", "Reports are grouped by topic"],
+  ["Add a New Journal and List of Journals were separate links", "Add Journal sits beside the list in Journal Management"],
+  ["Subjects and Assign Journals to Subjects were both top-level links", "Subjects stays in the main menu; assignments move to Journal Details → Subjects"],
+  ["Reporting was split across several menu entries", "Reports & Analytics gives analytics topics a shared home"],
 ];
 
+export function SuperAdminNavigation() {
+  return (
+    <nav aria-label="On this page" className="case-navigation">
+      {sections.map(([id, label]) => <a key={id} href={`#${id}`} className="text-link">{label}</a>)}
+    </nav>
+  );
+}
+
 function Decision({ id, title, children, visual }: {
-  id: string;
+  id: (typeof sections)[number][0];
   title: string;
   children: ReactNode;
-  visual: ReactNode;
+  visual?: ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-5 border-t border-border py-10 sm:py-14">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-5 border-t border-border py-10 sm:py-14">
       <div className="grid gap-5 md:grid-cols-2 md:gap-10">
-        <h2 className="section-title">{title}</h2>
+        <h2 id={`${id}-title`} className="section-title">{title}</h2>
         <div className="lead space-y-4">{children}</div>
       </div>
-      <div className="mt-7">{visual}</div>
+      {visual && <div className="mt-7">{visual}</div>}
     </section>
   );
+}
+
+function CaseStudyVideo({ name, caption, transcript }: {
+  name: string;
+  caption: string;
+  transcript: string;
+}) {
+  return <VideoEvidence looping video={{
+    file: `${mediaDirectory}/${name}.mp4`,
+    poster: `${mediaDirectory}/${name}.webp`,
+    caption,
+    transcript,
+  }} />;
 }
 
 function NavigationComparison() {
@@ -43,28 +75,106 @@ function NavigationComparison() {
           ))}
         </tbody>
       </table>
-      <figcaption className="mt-2 px-2 pb-1 text-sm text-muted-foreground">Where administrators find journal actions and reports.</figcaption>
+      <figcaption className="mt-2 px-2 pb-1 text-sm text-muted-foreground">Where each task starts before and after the redesign.</figcaption>
     </figure>
   );
 }
 
-function EvidenceSummary({ items, caption, ordered = false }: {
-  items: ReadonlyArray<readonly [string, string]>;
-  caption: string;
-  ordered?: boolean;
-}) {
-  const List = ordered ? "ol" : "ul";
+function JournalWalkthrough() {
+  const steps = [
+    ["Journal List", "Scan publication timing across rows."],
+    ["Quick View", "Check the schedule, last issue and delayed-issue count."],
+    ["Journal Details", "Open the full record when something needs editing."],
+  ];
   return (
-    <figure>
-      <List className="grid gap-2 sm:grid-cols-3">
-        {items.map(([label, detail]) => (
+    <>
+      <ol aria-label="Journal management walkthrough" className="grid gap-2 sm:grid-cols-3">
+        {steps.map(([label, detail], index) => (
           <li key={label} className="rounded-xl bg-muted p-4">
-            <strong className="text-sm">{label}</strong>
+            <strong className="text-sm"><span aria-hidden="true" className="mr-2 text-accent">{index + 1}.</span>{label}</strong>
             <p className="mt-1 text-sm text-muted-foreground">{detail}</p>
           </li>
         ))}
-      </List>
-      <figcaption className="mt-3 text-sm text-muted-foreground">{caption}</figcaption>
+      </ol>
+      <div className="mt-5 grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] md:gap-6">
+        <div className="[&>.project-evidence]:mt-0">
+          <CaseStudyVideo
+            name="journal-list-quick-view"
+            caption="Spot a delay and open Quick View without leaving the directory."
+            transcript="The Journal List shows Significantly Delayed under Publish Info, separate from Enabled under Status. Quick View opens alongside the list to show more about the selected journal."
+          />
+        </div>
+        <figure>
+          <img className="rounded-md border border-border" src={publicAsset(`${mediaDirectory}/quick-view.png`)} alt="Quick View’s Publish Info shows the Next Issue Period marked Delayed, the Last Issue, the Number of Delayed Issue(s), Frequency, and View & Edit More Details." width={351} height={267} loading="lazy" />
+          <figcaption className="evidence-caption">Quick View close-up: check the schedule here, or choose <strong>View &amp; Edit More Details</strong> to open the record.</figcaption>
+        </figure>
+      </div>
+      <CaseStudyVideo
+        name="journal-details"
+        caption="Journal Details opens the editable record."
+        transcript="The record opens on General Info, with tabs for Subjects, Publisher, and Settings & Permissions. The walkthrough shows the contact fields in General Info and selected controls in Settings & Permissions."
+      />
+      <div className="mt-8 border-l-2 border-primary pl-4">
+        <h3 className="font-semibold">A separate step for Publisher</h3>
+        <p className="mt-1 max-w-[64ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
+          When EKB introduced publisher assignment, we broke the old journal creation form into stages.
+          I gave <strong>Publisher</strong> its own step between <strong>Subjects</strong> and <strong>Users</strong>, so admins could establish where the journal belonged before setting up access.
+        </p>
+      </div>
+    </>
+  );
+}
+
+function ReportEvidence() {
+  const table = publicAsset(`${mediaDirectory}/performance-review.png`);
+  return (
+    <figure className="project-evidence max-w-[810px]">
+      <img className="rounded-md border border-border" src={table} alt="By Journal table headers. Editorial Metrics: Acceptance Rate, Avg Time to First Response (days), No. of Editors, No. of Reviewers. Usage Metrics (Traffic): Total Articles, Article Views, PDF Download." width={810} height={127} loading="lazy" />
+      <figcaption className="evidence-caption">
+        In <strong>Performance → By Journal</strong>, <strong>Editorial Metrics</strong> groups measures like acceptance rate and time to first response. <strong>Usage Metrics (Traffic)</strong> groups measures like article views and PDF downloads.{" "}
+        <a className="text-link" href={table}>View the full-size table crop</a>
+      </figcaption>
+    </figure>
+  );
+}
+
+function ReportingNavigationComparison() {
+  return (
+    <figure className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="rounded-xl bg-[#f4f2f5] p-4">
+          <h3 className="font-semibold">Before: separate report menus</h3>
+          <dl className="mt-3 space-y-3 text-sm">
+            <div>
+              <dt className="font-semibold">Report</dt>
+              <dd className="mt-1 text-muted-foreground">A dropdown for submission counts and details, published article counts and details, and Editorial Board.</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Stat Report</dt>
+              <dd className="mt-1 text-muted-foreground">A Group By dropdown for comparing article views and PDF downloads by country or journal.</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">User Activity Report</dt>
+              <dd className="mt-1 text-muted-foreground">Two tabs: Users Action for action logs and Submission History for changes to manuscripts.</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Reviewers / Editors Report</dt>
+              <dd className="mt-1 text-muted-foreground">A separate menu entry.</dd>
+            </div>
+          </dl>
+        </div>
+        <div className="rounded-xl bg-muted p-4">
+          <h3 className="font-semibold text-accent">After: analytics by topic</h3>
+          <p className="mt-3 text-sm font-semibold">Reports &amp; Analytics</p>
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm marker:text-accent">
+            <li>Performance</li>
+            <li>Articles</li>
+            <li>Submissions</li>
+            <li>AI Usage</li>
+          </ul>
+        </div>
+      </div>
+      <figcaption className="mt-3 text-sm text-muted-foreground">A comparison of menu structure, not a one-to-one map of individual reports.</figcaption>
     </figure>
   );
 }
@@ -72,44 +182,40 @@ function EvidenceSummary({ items, caption, ordered = false }: {
 export function SuperAdminDecisions() {
   return (
     <>
-      <Decision id="navigation" title="Put actions where the work happens" visual={<NavigationComparison />}>
-        <p>The legacy menu gave equal weight to workspace destinations, one-off actions and reports with overlapping labels.</p>
-        <p>I moved <strong>Add Journal</strong> into Journal Management and put journal-specific subject assignment in <strong>Journal Details</strong>. I grouped reports by topic to make their purpose clearer from the menu.</p>
-      </Decision>
-      <Decision
-        id="journal-list"
-        title="Make publication timing visible in the list"
-        visual={
-          <EvidenceSummary
-            ordered
-            items={[
-              ["Journal list", "Scan publication timing across rows."],
-              ["Quick View", "Check the schedule, last issue and delayed issues."],
-              ["Journal Details", "Open the full record when changes are needed."],
-            ]}
-            caption="How administrators move from scanning to investigating a specific journal."
+      <Decision id="navigation" title="Put actions where the work happens" visual={
+        <>
+          <NavigationComparison />
+          <CaseStudyVideo
+            name="journal-navigation"
+            caption="The navigation comparison shows 14 top-level items reorganized into nine."
+            transcript="Add Journal moves beside the Journal List. Reports & Analytics groups Performance, Articles, Submissions and AI Usage. Audit Logs sits under System Administration."
           />
-        }
-      >
-        <p>In the legacy list, administrators hovered to see timing. The redesigned list makes timing visible on each row.</p>
-        <p>Quick View shows the expected issue period, the last issue and the delayed-issue count while keeping the list in view. Administrators edit the record in Journal Details.</p>
+        </>
+      }>
+        <p>The legacy menu gave similar prominence to workspaces, occasional actions and reporting tools. Opening the journal directory, adding a journal and choosing a report all started at the same level.</p>
+        <p>I kept shared destinations in the main menu and moved actions closer to what they affected: the journal collection or a single record.</p>
       </Decision>
-      <Decision
-        id="reporting"
-        title="Keep both reporting questions visible"
-        visual={
-          <EvidenceSummary
-            items={[
-              ["By country", "Compare article views and PDF downloads within a date range."],
-              ["By journal", "Scan grouped editorial and usage measures."],
-              ["Client review", "Author count added in follow-up."],
-            ]}
-            caption="Reporting perspectives and the recorded revision from client review."
-          />
-        }
-      >
-        <p>The legacy Stat Report could group article views and PDF downloads by journal or country. I carried both into <strong>Performance</strong>. The country view supports comparisons over a chosen date range, and the journal view groups editorial and usage measures under separate headers.</p>
-        <StakeholderFeedback><p>At client review, EKB flagged a missing author count. The follow-up records its addition. EKB also asked for a timeliness filter for new and delayed journals. The directory shows timing in each row, and Quick View provides the schedule and issue count for individual follow-up.</p></StakeholderFeedback>
+      <Decision id="journal-list" title="Give journal management a workspace" visual={<JournalWalkthrough />}>
+        <p>Most journals were already registered, so I made <strong>Journal Management</strong> the starting point for working with existing titles. I put <strong>Add Journal</strong> beside the directory, where admins could still find it when they needed to register a new title.</p>
+        <p>The legacy list made admins hover to check timing. I put the timing label beside the latest issue date in <strong>Publish Info</strong> and kept <strong>Status</strong> separate: a journal can be <strong>Enabled</strong> and <strong>Significantly Delayed</strong> at the same time.</p>
+        <p><strong>Quick View</strong> shows the expected issue period, last issue and delayed-issue count without leaving the list. Keeping the count out of the table leaves more room for scanning, but comparing counts means opening each preview. To make changes, admins open <strong>Journal Details</strong>.</p>
+      </Decision>
+      <Decision id="subjects" title="Put subject management at the right level">
+        <p>To maintain the system-wide catalog, admins start at <strong>Subjects</strong> in the main menu. I kept it there because those changes apply across journals.</p>
+        <p>To assign subjects to one journal, admins start with that journal in <strong>Journal Management</strong> and open <strong>Journal Details → Subjects</strong>. I moved the old <strong>Assign Journals to Subjects</strong> action here so admins can see which title they’re changing.</p>
+      </Decision>
+      <Decision id="reporting" title="Organize reports by topic and tables by metric" visual={
+        <>
+          <ReportingNavigationComparison />
+          <ReportEvidence />
+        </>
+      }>
+        <p><strong>In the menu:</strong> To find <strong>Submission Count</strong>, admins first had to know it was under <strong>Report</strong>, then open a dropdown. I made <strong>Submissions</strong> a visible destination in the expanded <strong>Reports &amp; Analytics</strong> menu, so admins can start with the topic instead of the report name.</p>
+        <p><strong>In the report:</strong> I kept the country and journal comparisons from <strong>Stat Report</strong> and surfaced them as <strong>By Country</strong> and <strong>By Journal</strong> in <strong>Performance</strong>. In the journal table, grouped column headers separate editorial measures from readership measures.</p>
+      </Decision>
+      <Decision id="client-review" title="What changed after client review">
+        <p><strong>Added to Performance:</strong> EKB flagged a missing author count during review. The follow-up records that the team added it to the report.</p>
+        <p><strong>Requested in review:</strong> EKB asked for a publication-timeliness filter to find new or delayed journals that might benefit from a call for papers.</p>
       </Decision>
     </>
   );

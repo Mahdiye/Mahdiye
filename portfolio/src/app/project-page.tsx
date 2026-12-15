@@ -1,7 +1,7 @@
 import { EkbContext } from "@/components/ekb-context";
 import { ProjectLinks } from "@/components/project-links";
-import { ProjectEvidence } from "@/components/project-media";
-import { SuperAdminDecisions } from "@/components/super-admin";
+import { ImageEvidence, ProjectEvidence } from "@/components/project-media";
+import { SuperAdminDecisions, SuperAdminNavigation } from "@/components/super-admin";
 import { isEkb, superAdmin, type Project } from "@/lib/projects";
 import { sitePath } from "@/lib/site-path";
 
@@ -20,27 +20,32 @@ export default function ProjectPage({ project }: { project: Project }) {
       <header className="case-header">
         <p className="eyebrow">{belongsToEkb ? "EKB" : project.area} <span aria-hidden="true">/</span> {project.format}</p>
         <h1 className="display">{project.title}</h1>
+        {isSuperAdmin && (
+          <p className="lead case-header__description">
+            EKB’s platform administrators use Super Admin to manage journals across the publishing platform.
+            I led the redesign, deciding which tasks belonged in the main menu, which belonged beside the journal list, and which needed the context of an individual record.
+          </p>
+        )}
+        {!isSuperAdmin && <p className="lead case-header__description">{project.description}</p>}
         {belongsToEkb && <EkbContext />}
-        <p className="lead case-header__description">{project.description}</p>
         {project.sections && (
           <nav aria-label="On this page" className="case-navigation">
             {project.sections.map(({ id, label }) => <a key={id} href={`#${id}`} className="text-link">{label}</a>)}
           </nav>
         )}
-        {isSuperAdmin && (
-          <nav aria-label="On this page" className="case-navigation">
-            <a href="#navigation" className="text-link">Navigation</a>
-            <a href="#journal-list" className="text-link">Journal management</a>
-            <a href="#reporting" className="text-link">Reporting</a>
-          </nav>
-        )}
+        {isSuperAdmin && <SuperAdminNavigation />}
       </header>
       <dl className="case-facts">
         <div><dt>My role</dt><dd>{project.role}</dd></div>
         {project.scope && <div><dt>Scope</dt><dd>{project.scope}</dd></div>}
         {project.collaboration && <div><dt>Collaboration</dt><dd>{project.collaboration}</dd></div>}
       </dl>
-      {isSuperAdmin && <><SuperAdminDecisions /><ProjectEvidence project={project} /></>}
+      {project.introImage && (
+        <div id="design-preview" className="case-intro-image">
+          <ImageEvidence image={project.introImage} />
+        </div>
+      )}
+      {isSuperAdmin && <SuperAdminDecisions />}
       {project.focus && (
         <section className="case-focus" aria-labelledby="project-focus">
           <div className="case-focus__text">
@@ -53,12 +58,23 @@ export default function ProjectPage({ project }: { project: Project }) {
           <ProjectEvidence project={project} />
         </section>
       )}
-      {project.sections?.map(({ id, heading, paragraphs }) => (
-        <section key={id} id={id} className="case-focus case-focus__text" aria-labelledby={`${id}-title`}>
-          <h2 id={`${id}-title`} className="section-title">{heading}</h2>
-          <div className="lead space-y-4">
-            {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      {project.sections?.map(({ id, label, heading, paragraphs, images, links, evidenceLayout }) => (
+        <section key={id} id={id} className="case-focus case-chapter" data-evidence-layout={evidenceLayout} aria-labelledby={`${id}-title`}>
+          <div className="case-focus__text">
+            <div>
+              <p className="eyebrow case-chapter__label">{label}</p>
+              <h2 id={`${id}-title`} className="section-title">{heading}</h2>
+            </div>
+            <div className="lead space-y-4">
+              {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {links?.map(({ href, label }) => <p key={href}><a className="text-link" href={href}>{label}</a></p>)}
+            </div>
           </div>
+          {images?.length ? (
+            <div className="case-chapter__evidence">
+              {images.map((image) => <ImageEvidence key={image.file} image={image} />)}
+            </div>
+          ) : null}
         </section>
       ))}
       <section className="case-related" aria-label={belongsToEkb ? "Related EKB projects" : "More selected work"}>

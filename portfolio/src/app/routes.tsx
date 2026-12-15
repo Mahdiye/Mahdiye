@@ -36,7 +36,7 @@ export const routes: Route[] = [
     path: projectPath(project.slug),
     title: projectLabel(project),
     description: project.description,
-    noIndex: project.format === "Project brief",
+    noIndex: project.draft || project.format === "Project brief",
     content: <ProjectPage project={project} />,
   })),
   notFound,

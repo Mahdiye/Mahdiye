@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { publicAsset, type Project, type ProjectImage, type ProjectVideo } from "@/lib/projects";
 
 export function ProjectPicture({ image, priority = false, decorative = false }: {
@@ -29,6 +30,23 @@ export function ProjectPicture({ image, priority = false, decorative = false }: 
   );
 }
 
+export function ImageEvidence({ image }: { image: ProjectImage }) {
+  return (
+    <figure className="project-evidence">
+      <div className="case-evidence__image">
+        <ProjectPicture image={image} />
+      </div>
+      <figcaption className="evidence-caption">
+        {image.caption}{" "}
+        <a href={publicAsset(`/work-media/${image.originalFile ?? `${image.file}-${image.width}.webp`}`)} className="text-link">
+          Open full-size image<span className="sr-only">: {image.alt}</span>
+        </a>
+        {" · "}<a href={image.source} className="text-link">{image.sourceLabel ?? "View in Notion"}</a>
+      </figcaption>
+    </figure>
+  );
+}
+
 function JournalOperationsArtwork() {
   const cover = "/work-media/ekb-journal-operations-cover";
 
@@ -54,20 +72,6 @@ function EditorialArtwork() {
   );
 }
 
-function LearningLoopArtwork() {
-  return (
-    <div className="learning-art">
-      <p>Lernito</p>
-      <strong>Adaptive learning</strong>
-      <ol aria-label="Learning workflow">
-        <li>Learn</li>
-        <li>Practice</li>
-        <li>Progress</li>
-      </ol>
-    </div>
-  );
-}
-
 export function ProjectCover({ project, decorative = false }: { project: Project; decorative?: boolean }) {
   const artwork = typeof project.cover === "string" ? project.cover : undefined;
 
@@ -75,7 +79,6 @@ export function ProjectCover({ project, decorative = false }: { project: Project
     <div className="project-cover" data-art={artwork ?? project.slug} aria-hidden={decorative || undefined}>
       {project.cover === "journal-operations" && <JournalOperationsArtwork />}
       {project.cover === "editorial" && <EditorialArtwork />}
-      {project.cover === "learning-loop" && <LearningLoopArtwork />}
       {typeof project.cover !== "string" && (
         <ProjectPicture image={project.cover} priority={project.featured} decorative={decorative} />
       )}
@@ -86,14 +89,12 @@ export function ProjectCover({ project, decorative = false }: { project: Project
 function CoverEvidence({ project }: { project: Project }) {
   if (project.cover === "journal-operations") return null;
 
-  if (project.cover === "editorial" || project.cover === "learning-loop") {
+  if (project.cover === "editorial") {
     return (
       <figure className="project-evidence">
         <ProjectCover project={project} />
         <figcaption className="evidence-caption">
-          {project.cover === "editorial"
-            ? "Roles I designed for within the editorial and journal administration project."
-            : "The proposed navigation groups tools around the learner’s goals. Progress leads back to what to study next."}
+          Roles I designed for within the editorial and journal administration project.
         </figcaption>
       </figure>
     );
@@ -110,12 +111,37 @@ function CoverEvidence({ project }: { project: Project }) {
   );
 }
 
-function VideoEvidence({ video }: { video: ProjectVideo }) {
+export function VideoEvidence({ video, looping = false }: { video: ProjectVideo; looping?: boolean }) {
+  const player = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const element = player.current;
+    if (!looping || !element) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPlayback = () => {
+      if (motion.matches) {
+        element.pause();
+      } else {
+        void element.play().catch(() => {
+          // Playback can still be started with the controls if autoplay is blocked.
+        });
+      }
+    };
+
+    syncPlayback();
+    motion.addEventListener("change", syncPlayback);
+    return () => motion.removeEventListener("change", syncPlayback);
+  }, [looping]);
+
   return (
     <figure className="project-evidence">
       <video
+        ref={player}
         controls
         playsInline
+        loop={looping}
+        muted={looping}
         preload="none"
         poster={publicAsset(video.poster)}
         aria-label={video.caption}
@@ -126,9 +152,9 @@ function VideoEvidence({ video }: { video: ProjectVideo }) {
         <a href={publicAsset(video.file)}>Download the recording</a>
       </video>
       <figcaption className="evidence-caption">{video.caption}</figcaption>
-      <details className="video-transcript">
-        <summary>Video transcript</summary>
-        <p>{video.transcript}</p>
+      <details open={looping || undefined} className="video-transcript">
+        <summary className={looping ? "text-sm font-semibold" : undefined}>Video transcript</summary>
+        <p className={looping ? "text-sm leading-relaxed text-muted-foreground" : undefined}>{video.transcript}</p>
       </details>
     </figure>
   );
