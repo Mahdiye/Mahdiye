@@ -19,7 +19,7 @@ export default function Home() {
           <h1 id="home-title">I care about <em>how things work.</em></h1>
         </div>
         <p className="home-intro__summary">
-          With 8+ years of experience in digital products, I dig into complex workflows, figure out what needs to change, and work with teams to design better, more consistent experiences.
+          Hi, I’m Mahdieh. I’ve spent 8+ years designing digital products. I work with teams to make complex workflows easier to follow.
         </p>
       </section>
       <section id="work" className="home-work shell" aria-labelledby="work-title">

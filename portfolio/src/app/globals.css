@@ -135,7 +135,7 @@ body { background: var(--background); color: var(--foreground); }
 .home-intro__summary {
   align-self: stretch;
   align-content: center;
-  padding: clamp(1.25rem, 2.6vw, 2.25rem);
+  padding: clamp(1.5rem, 3vw, 2.75rem);
   border: 1px solid var(--border);
   border-radius: 1.25rem;
   background: linear-gradient(110deg, var(--background), var(--card) 80%);
@@ -348,8 +348,8 @@ body { background: var(--background); color: var(--foreground); }
 .related-projects p:last-child { color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.5; }
 
 @media (min-width: 48rem) {
-  .home-intro { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-  .home-intro__summary { transform: perspective(65rem) rotateY(-6deg); transform-origin: right center; }
+  .home-intro { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .home-intro__summary { min-height: 13rem; transform: perspective(65rem) rotateY(-6deg); transform-origin: right center; }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-details__inner { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
   .case-focus__text { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); }
