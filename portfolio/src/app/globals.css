@@ -366,3 +366,7 @@ body { background: var(--background); color: var(--foreground); }
     scroll-behavior: auto !important;
   }
 }
+.reading-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem; }
+.reading-paths a { display: block; padding: 1rem 0; border-top: 1px solid currentColor; font-size: 1.1rem; line-height: 1.4; text-wrap: pretty; }
+.reading-paths small { display: block; margin-bottom: .6rem; font-size: .75rem; letter-spacing: .04em; }
+.reading-paths a:hover, .reading-paths a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
