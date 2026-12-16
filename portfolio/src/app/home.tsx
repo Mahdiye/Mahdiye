@@ -2,6 +2,7 @@ import { ProjectPreview } from "@/components/project-preview";
 import { SelectedWork } from "@/components/selected-work";
 import { portfolio } from "@/lib/portfolio";
 import { projects } from "@/lib/projects";
+import "./hero-skills.css";
 
 export default function Home() {
   const items = projects.map((project) => ({
@@ -18,9 +19,14 @@ export default function Home() {
           <p className="home-kicker">Senior Product Designer</p>
           <h1 id="home-title">I care about <em>how things work.</em></h1>
         </div>
-        <p className="home-intro__summary">
+        <div className="hero-skills">
+          <div className="hero-skills__field" aria-hidden="true">
+            {["End-to-End Product Design", "Product Strategy & Discovery", "Enterprise UX", "Design Systems", "AI Product Design"].map(skill => <span key={skill}>{skill}</span>)}
+          </div>
+          <p className="home-intro__summary">
           With 8+ years of experience in digital products, I dig into complex workflows, figure out what needs to change, and work with teams to design better, more consistent experiences.
-        </p>
+          </p>
+        </div>
       </section>
       <section id="work" className="home-work shell" aria-labelledby="work-title">
         <SelectedWork items={items} />
