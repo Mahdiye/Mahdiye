@@ -15,11 +15,11 @@ export default function Home() {
     <>
       <section className="home-intro shell" aria-labelledby="home-title">
         <div>
-          <p className="home-kicker">Senior Product Designer <span aria-hidden="true">/</span> Berlin, Germany</p>
-          <h1 id="home-title">Making complex products <em>easier to use.</em></h1>
+          <p className="home-kicker">Senior Product Designer</p>
+          <h1 id="home-title">I care about <em>how things work.</em></h1>
         </div>
         <p className="home-intro__summary">
-          I design enterprise workflows, AI-powered learning experiences, and the systems that support them.
+          With 8+ years of experience in digital products, I design enterprise workflows, AI-powered learning experiences, and design systems.
         </p>
       </section>
       <section id="work" className="home-work shell" aria-labelledby="work-title">
@@ -29,7 +29,7 @@ export default function Home() {
         <div className="shell home-details__inner">
           <section id="about" aria-labelledby="about-title">
             <h2 id="about-title">About</h2>
-            <p>I’m Mahdieh, a senior product designer based in Berlin. My background in software testing helps me work with engineers to clarify how complex workflows should behave, including when something goes wrong.</p>
+            <p>I’m Mahdieh, a senior product designer based in Tehran, Iran. I enjoy digging into how products work, questioning existing decisions, and working with teams to make thoughtful, consistent improvements.</p>
             <p>At Notion Wave, I led design for EKB’s admin workspace, journal discovery, and journal homepages, and co-led the design system. I’ve also prototyped AI-assisted learning experiences that help learners explore topics and keep track of what they’ve covered.</p>
           </section>
           <section id="contact" aria-labelledby="contact-title">
