@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mahdieh · Hero motion sketch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f5;color:#242033;font:16px system-ui}main{min-height:90vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:6vw}.stage{position:relative;height:310px;background:#eee9fa;border-radius:24px;display:grid;place-items:center}.screen{width:60%;height:48%;border:2px dashed #bbaacf;border-radius:12px;display:grid;align-content:center;padding:18px;color:transparent}.run .screen{animation:finish 1s 3s forwards}@keyframes finish{to{background:white;border:2px solid #ddd3ee;border-left:26px solid #6f3bff;color:#39245f}}i{display:block;height:8px;margin-top:9px;background:currentColor;opacity:.16;border-radius:3px}.chip{position:absolute;left:50%;top:50%;padding:8px 12px;border-radius:8px;background:white;color:#5932a2;box-shadow:0 3px 16px #44316622;white-space:nowrap;transform:translate(-50%,-50%) translate(var(--x),var(--y))}.run .chip{animation:join 1s var(--d) forwards}@keyframes join{to{transform:translate(-50%,-50%) scale(.65);opacity:0}}h1{font-size:clamp(36px,5vw,80px);line-height:1;margin:.2em 0}small{color:#604994}.intro{opacity:0}.run .intro{animation:appear 1s 4s forwards}@keyframes appear{to{opacity:1}}button{display:block;margin:0 auto 20px;padding:10px 20px;cursor:pointer}@media(max-width:680px){main{grid-template-columns:1fr;gap:20px}.stage{height:260px}}
+.stage::before{content:"";position:absolute;width:32px;height:32px;background:#9070d1;border-radius:10px;transform:rotate(45deg)}
+.run .stage::before{animation:vanish .4s 2.9s forwards}@keyframes vanish{to{opacity:0}}
+.intro{padding:24px;max-width:38ch;line-height:1.55}.chip{font-size:14px}
+@media(prefers-reduced-motion:reduce){.chip,.stage::before{display:none}.run .intro{animation:none;opacity:1}}
+</style><main class="run">
+<section><small>Senior Product Designer</small><h1>Mahdieh Hosseini</h1><b>View selected work ↗</b></section>
+<div class="stage">
+<span class="chip" style="--x:-4%;--y:-100px;--d:2s">End-to-End Product Design</span>
+<span class="chip" style="--x:7%;--y:-54px;--d:2.05s">Product Strategy &amp; Discovery</span>
+<span class="chip" style="--x:-52%;--y:-4px;--d:2.1s">Enterprise UX</span>
+<span class="chip" style="--x:30%;--y:48px;--d:2.15s">Design Systems</span>
+<span class="chip" style="--x:-10%;--y:96px;--d:2.2s">AI Product Design</span>
+<p class="intro">With 8+ years of experience in digital products, I dig into complex workflows, figure out what needs to change, and work with teams to design better, more consistent experiences.</p>
+</div></main><button onclick="const m=document.querySelector('main');m.classList.remove('run');void m.offsetWidth;m.classList.add('run')">↻ Replay · 5 seconds</button></html>

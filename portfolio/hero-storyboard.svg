@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="680" viewBox="0 0 800 680">
+<defs><g id="name"><text x="32" y="82" font-size="16">Senior Product Designer</text><text x="30" y="124" font-size="33" font-weight="700">Mahdieh Hosseini</text></g>
+<g id="oval"><ellipse rx="180" ry="70" fill="#e1e7dd"/><path d="M-180 0a180 70 0 0 1 360 0Q70 -32 0 0T-180 0" fill="#d9d2e9"/><circle r="5" fill="#30293b"/></g></defs>
+<rect width="800" height="680" fill="#faf9f5"/>
+<g font-family="Arial,sans-serif" fill="#30293b">
+<text x="30" y="27" font-size="13">01   /   0–2s</text><use href="#name"/><use href="#oval" transform="translate(570 114)"/>
+<g fill="white" stroke="#ccc5d4"><rect x="464" y="37" width="212" height="30" rx="9"/><rect x="459" y="163" width="222" height="30" rx="9"/><rect x="378" y="78" width="128" height="30" rx="9"/><rect x="635" y="83" width="137" height="30" rx="9"/><rect x="390" y="125" width="153" height="30" rx="9"/></g>
+<g text-anchor="middle" font-size="15"><text x="570" y="57">End-to-End Product Design</text><text x="570" y="183">Product Strategy &amp; Discovery</text><text x="442" y="98">Enterprise UX</text><text x="703" y="103">Design Systems</text><text x="466" y="145">AI Product Design</text></g>
+<path d="M24 221H776M24 444H776" stroke="#d3cfd6"/>
+<g transform="translate(0 225)"><text x="30" y="27" font-size="13">02   /   2–3s</text><use href="#name"/><use href="#oval" transform="translate(570 110) scale(.48)"/><g stroke="#99919e" fill="none" stroke-width="2"><path d="M460 54l58 32m-11 0 11 0-5-10M683 54l-60 32m5-10-5 10h11M570 184v-38m-6 9 6-9 6 9"/></g></g>
+<g transform="translate(0 450)"><text x="30" y="27" font-size="13">03   /   5s</text><use href="#name"/><text x="390" y="62" font-size="17"><tspan x="390">With 8+ years of experience in digital products,</tspan><tspan x="390" dy="26">I dig into complex workflows, figure out what</tspan><tspan x="390" dy="26">needs to change, and work with teams to</tspan><tspan x="390" dy="26">design better, more consistent experiences.</tspan></text></g></g></svg>
