@@ -1,4 +1,5 @@
 import { adaptiveLearning } from "./adaptive-learning";
+import { csDesignSystem } from "./cs-design-system";
 import { ekbDiscovery } from "./ekb-discovery";
 import { ekbJournalHomepage } from "./ekb-journal-homepage";
 import { gokiSpaces } from "./goki-spaces";
@@ -19,7 +20,7 @@ export const workFilters = [
 ] as const;
 
 export type WorkFilter = (typeof workFilters)[number][0];
-type ProjectTag = Exclude<WorkFilter, "all"> | "Complex Workflows" | "Web & Mobile" | "Mobile Design";
+type ProjectTag = Exclude<WorkFilter, "all"> | "Complex Workflows" | "Web & Mobile" | "Mobile Design" | "Design Tokens" | "Systems Thinking" | "AI-Assisted Design";
 
 export type ProjectImage = {
   file: string;
@@ -49,6 +50,7 @@ type ProjectSection = {
   paragraphs: readonly string[];
   images?: readonly ProjectImage[];
   evidenceLayout?: "split";
+  illustration?: "cs-token-model";
   links?: readonly ProjectLink[];
 };
 
@@ -60,7 +62,7 @@ export type Project = {
   description: string;
   role: string;
   tags: readonly ProjectTag[];
-  cover: "journal-operations" | "editorial" | ProjectImage;
+  cover: "journal-operations" | "editorial" | "cs-tokens" | ProjectImage;
   introImage?: ProjectImage;
   video?: ProjectVideo;
   format: "Case study" | "Project brief" | "Project snapshot";
@@ -93,6 +95,7 @@ export const superAdmin = {
 export const projects: readonly Project[] = [
   superAdmin,
   adaptiveLearning,
+  csDesignSystem,
   ekbDiscovery,
   {
     slug: "ekb-editorial",

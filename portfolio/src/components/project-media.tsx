@@ -1,5 +1,6 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { CsTokenCover } from "@/components/cs-token-model";
 import { publicAsset, type Project, type ProjectImage, type ProjectVideo } from "@/lib/projects";
 
 export function ProjectPicture({ image, priority = false, decorative = false }: {
@@ -76,6 +77,7 @@ export function ProjectCover({ project, decorative = false, priority = false }: 
     <div className="project-cover" data-art={artwork ?? project.slug} aria-hidden={decorative || undefined}>
       {project.cover === "journal-operations" && <JournalOperationsArtwork priority={priority} />}
       {project.cover === "editorial" && <EditorialArtwork />}
+      {project.cover === "cs-tokens" && <CsTokenCover />}
       {typeof project.cover !== "string" && (
         <ProjectPicture image={project.cover} priority={priority} decorative={decorative} />
       )}
@@ -84,7 +86,7 @@ export function ProjectCover({ project, decorative = false, priority = false }: 
 }
 
 function CoverEvidence({ project }: { project: Project }) {
-  if (project.cover === "journal-operations") return null;
+  if (project.cover === "journal-operations" || project.cover === "cs-tokens") return null;
 
   if (project.cover === "editorial") {
     return (

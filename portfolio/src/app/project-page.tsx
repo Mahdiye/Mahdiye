@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CaseNavigation } from "@/components/case-navigation";
+import { CsTokenModel } from "@/components/cs-token-model";
 import { EkbContext } from "@/components/ekb-context";
 import { ProjectLinks } from "@/components/project-links";
 import { ImageEvidence, ProjectEvidence } from "@/components/project-media";
@@ -54,7 +55,7 @@ export default function ProjectPage({ project }: { project: Project }) {
           <ProjectEvidence project={project} />
         </section>
       )}
-      {project.sections?.map(({ id, label, heading, paragraphs, images, links, evidenceLayout }, index) => (
+      {project.sections?.map(({ id, label, heading, paragraphs, images, links, evidenceLayout, illustration }, index) => (
         <section key={id} id={id} className="case-focus case-chapter" data-evidence-layout={evidenceLayout} aria-labelledby={`${id}-title`}>
           <div className="case-focus__text">
             <div>
@@ -71,6 +72,7 @@ export default function ProjectPage({ project }: { project: Project }) {
               {images.map((image) => <ImageEvidence key={image.file} image={image} />)}
             </div>
           ) : null}
+          {illustration === "cs-token-model" && <CsTokenModel />}
         </section>
       ))}
       {belongsToEkb && <EkbContext />}
