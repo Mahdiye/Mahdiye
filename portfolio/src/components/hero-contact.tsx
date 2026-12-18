@@ -19,7 +19,7 @@ export function HeroContact() {
       <div className="hero-contact__actions">
         <button type="button" className="action-link" onClick={copyEmail}>
           <Copy size={16} aria-hidden="true" />
-          Copy email
+          Email
         </button>
         <a className="action-link action-link--secondary" href={portfolio.whatsApp}>
           <MessageCircle size={16} aria-hidden="true" />
