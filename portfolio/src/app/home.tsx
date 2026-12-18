@@ -18,10 +18,11 @@ export default function Home() {
       <section className="home-intro shell" aria-labelledby="home-title">
         <div>
           <p className="home-kicker">Senior product designer</p>
-          <h1 id="home-title"><span>I design for</span> complex workflows.</h1>
+          <h1 id="home-title">I care about how products work and how they evolve.</h1>
         </div>
         <div className="home-intro__summary">
-          <p>I’m Mahdieh. I’ve spent more than 8 years making complex tools easier to use, from journal publishing platforms to AI-powered learning prototypes.</p>
+          <p>Over the 8+ years of experience in product design, I’ve designed enterprise workflows, AI-powered experiences and design systems.</p>
+          <p>I work with teams to understand user needs and business goals, prioritize what to improve, what to build next, and why.</p>
           <a className="action-link" href="#work">Explore selected work <ArrowDown size={16} aria-hidden="true" /></a>
         </div>
       </section>
