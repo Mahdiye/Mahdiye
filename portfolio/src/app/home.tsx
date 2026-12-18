@@ -1,27 +1,21 @@
+import { ExperienceHero } from "@/components/experience-hero";
 import { ProjectPreview } from "@/components/project-preview";
 import { SelectedWork } from "@/components/selected-work";
 import { portfolio } from "@/lib/portfolio";
 import { projects } from "@/lib/projects";
 
 export default function Home() {
-  const items = projects.map((project) => ({
+  const leadProject = projects.find(({ featured }) => featured) ?? projects[0];
+  const items = projects.map((project, index) => ({
     slug: project.slug,
     tags: project.tags,
-    featured: project.featured,
-    preview: <ProjectPreview project={project} />,
+    lead: project === leadProject,
+    preview: <ProjectPreview project={project} priority={index === 0} />,
   }));
 
   return (
     <>
-      <section className="home-intro shell" aria-labelledby="home-title">
-        <div>
-          <p className="home-kicker">Senior Product Designer</p>
-          <h1 id="home-title">I care about <em>how things work.</em></h1>
-        </div>
-        <p className="home-intro__summary">
-          Hi, I’m Mahdieh. I’ve spent 8+ years designing digital products. I work with teams to make complex workflows easier to follow.
-        </p>
-      </section>
+      <ExperienceHero />
       <section id="work" className="home-work shell" aria-labelledby="work-title">
         <SelectedWork items={items} />
       </section>
@@ -29,7 +23,7 @@ export default function Home() {
         <div className="shell home-details__inner">
           <section id="about" aria-labelledby="about-title">
             <h2 id="about-title">About</h2>
-            <p>I’m Mahdieh, a senior product designer based in Tehran, Iran. I enjoy digging into how products work, questioning existing decisions, and working with teams to make thoughtful, consistent improvements.</p>
+            <p>I started with design fundamentals at university and kept building on them through product work. That foundation still shapes how I approach a project: I look closely at what already exists, ask why it works that way, and work with the team to decide what to improve.</p>
             <p>At Notion Wave, I led design for EKB’s admin workspace, journal discovery, and journal homepages, and co-led the design system. I’ve also prototyped AI-powered features that help learners explore topics and keep track of what they’ve covered.</p>
           </section>
           <section id="contact" aria-labelledby="contact-title">

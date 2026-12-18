@@ -31,7 +31,7 @@ function selectFilter(filter: WorkFilter) {
   window.dispatchEvent(new Event(filterEvent));
 }
 
-type WorkItem = Pick<Project, "slug" | "tags" | "featured"> & { preview: ReactNode };
+type WorkItem = Pick<Project, "slug" | "tags"> & { lead: boolean; preview: ReactNode };
 
 export function SelectedWork({ items }: { items: WorkItem[] }) {
   const current = useSyncExternalStore(subscribe, getFilter, initialFilter);
@@ -41,21 +41,22 @@ export function SelectedWork({ items }: { items: WorkItem[] }) {
   return (
     <>
       <div className="work-heading">
-        <h2 id="work-title">Selected work</h2>
-        <p className="work-count" role="status">{count}</p>
-      </div>
-      <div className="work-tools">
+        <div className="work-heading__title">
+          <h2 id="work-title">Selected work</h2>
+          <p className="work-count" role="status">{count}</p>
+        </div>
         <div className="work-filters" role="group" aria-label="Filter projects">
           {workFilters.map(([id, label]) => (
-            <button type="button" key={id} aria-pressed={id === current} onClick={() => selectFilter(id)}>
+            <button type="button" key={id} aria-controls="work-results" aria-pressed={id === current} onClick={() => selectFilter(id)}>
               {label}
             </button>
           ))}
         </div>
       </div>
-      <ul className="work-grid" data-curated={current === "all"} aria-label="Selected projects">
-        {items.map(({ slug, tags, featured, preview }) => (
-          <li key={slug} data-featured={featured || undefined} hidden={current !== "all" && !tags.includes(current)}>
+      {matchingCount === 0 && <p className="lead">No matching projects. Select All to see the full portfolio.</p>}
+      <ul id="work-results" className="work-grid" data-curated={current === "all"} aria-label="Selected projects">
+        {items.map(({ slug, tags, lead, preview }) => (
+          <li key={slug} data-lead={lead || undefined} hidden={current !== "all" && !tags.includes(current)}>
             {preview}
           </li>
         ))}

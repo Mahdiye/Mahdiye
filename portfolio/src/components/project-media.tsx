@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { publicAsset, type Project, type ProjectImage, type ProjectVideo } from "@/lib/projects";
 
 export function ProjectPicture({ image, priority = false, decorative = false }: {
@@ -24,17 +23,18 @@ export function ProjectPicture({ image, priority = false, decorative = false }: 
         width={image.width}
         height={image.height}
         loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
         decoding="async"
       />
     </picture>
   );
 }
 
-export function ImageEvidence({ image }: { image: ProjectImage }) {
+export function ImageEvidence({ image, priority }: { image: ProjectImage; priority?: boolean }) {
   return (
     <figure className="project-evidence">
       <div className="case-evidence__image">
-        <ProjectPicture image={image} />
+        <ProjectPicture image={image} priority={priority} />
       </div>
       <figcaption className="evidence-caption">
         {image.caption}{" "}
@@ -47,14 +47,9 @@ export function ImageEvidence({ image }: { image: ProjectImage }) {
   );
 }
 
-function JournalOperationsArtwork() {
-  const cover = "/work-media/ekb-journal-operations-cover";
-
+function JournalOperationsArtwork({ priority }: { priority: boolean }) {
   return (
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcSet={publicAsset(`${cover}.webp`)} />
-      <img src={publicAsset(`${cover}.gif`)} alt="" width={1600} height={1200} />
-    </picture>
+    <img src={publicAsset("/work-media/ekb-journal-operations-cover.webp")} alt="" width={1600} height={1200} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" />
   );
 }
 
@@ -72,15 +67,15 @@ function EditorialArtwork() {
   );
 }
 
-export function ProjectCover({ project, decorative = false }: { project: Project; decorative?: boolean }) {
+export function ProjectCover({ project, decorative = false, priority = false }: { project: Project; decorative?: boolean; priority?: boolean }) {
   const artwork = typeof project.cover === "string" ? project.cover : undefined;
 
   return (
     <div className="project-cover" data-art={artwork ?? project.slug} aria-hidden={decorative || undefined}>
-      {project.cover === "journal-operations" && <JournalOperationsArtwork />}
+      {project.cover === "journal-operations" && <JournalOperationsArtwork priority={priority} />}
       {project.cover === "editorial" && <EditorialArtwork />}
       {typeof project.cover !== "string" && (
-        <ProjectPicture image={project.cover} priority={project.featured} decorative={decorative} />
+        <ProjectPicture image={project.cover} priority={priority} decorative={decorative} />
       )}
     </div>
   );
@@ -112,32 +107,9 @@ function CoverEvidence({ project }: { project: Project }) {
 }
 
 export function VideoEvidence({ video, looping = false }: { video: ProjectVideo; looping?: boolean }) {
-  const player = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const element = player.current;
-    if (!looping || !element) return;
-
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncPlayback = () => {
-      if (motion.matches) {
-        element.pause();
-      } else {
-        void element.play().catch(() => {
-          // Playback can still be started with the controls if autoplay is blocked.
-        });
-      }
-    };
-
-    syncPlayback();
-    motion.addEventListener("change", syncPlayback);
-    return () => motion.removeEventListener("change", syncPlayback);
-  }, [looping]);
-
   return (
     <figure className="project-evidence">
       <video
-        ref={player}
         controls
         playsInline
         loop={looping}

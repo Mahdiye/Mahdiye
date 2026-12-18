@@ -6,7 +6,7 @@ export const portfolio = {
   whatsApp: "https://wa.me/989127372117",
   dribbble: "https://dribbble.com/mahdieh1",
   gitHub: "https://github.com/Mahdiye",
-  description: "Mahdieh Hosseini Zadeh is a Senior Product Designer in Berlin. Selected work spans enterprise platforms, AI-powered learning and design systems.",
+  description: "Mahdieh Hosseini Zadeh is a senior product designer. Selected work spans enterprise platforms, AI-powered learning and design systems.",
 };
 
 export const ekb = {

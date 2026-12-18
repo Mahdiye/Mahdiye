@@ -21,9 +21,13 @@ const notFound: Route = {
   description: "This portfolio page could not be found.",
   noIndex: true,
   content: (
-    <div className="shell py-16">
-      <h1 className="section-title">Page not found</h1>
-      <a className="text-link mt-6 inline-block" href={sitePath("/")}>Back to the portfolio</a>
+    <div className="shell case-study">
+      <div className="case-header case-message">
+        <p className="case-header__type">404</p>
+        <h1 className="display">Page not found</h1>
+        <p className="lead case-header__description">This address doesn’t match a portfolio page. You can browse all projects from the homepage.</p>
+        <a className="action-link" href={sitePath("/#work")}>Browse selected work</a>
+      </div>
     </div>
   ),
 };

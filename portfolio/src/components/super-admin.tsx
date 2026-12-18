@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CaseNavigation } from "@/components/case-navigation";
 import { VideoEvidence } from "@/components/project-media";
 import { publicAsset } from "@/lib/projects";
 
@@ -19,11 +20,7 @@ const navigationChanges = [
 ];
 
 export function SuperAdminNavigation() {
-  return (
-    <nav aria-label="On this page" className="case-navigation">
-      {sections.map(([id, label]) => <a key={id} href={`#${id}`} className="text-link">{label}</a>)}
-    </nav>
-  );
+  return <CaseNavigation sections={sections.map(([id, label]) => ({ id, label }))} />;
 }
 
 function Decision({ id, title, children, visual }: {
@@ -33,8 +30,8 @@ function Decision({ id, title, children, visual }: {
   visual?: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-5 border-t border-border py-10 sm:py-14">
-      <div className="grid gap-5 md:grid-cols-2 md:gap-10">
+    <section id={id} aria-labelledby={`${id}-title`} className="case-focus case-chapter">
+      <div className="case-focus__text">
         <h2 id={`${id}-title`} className="section-title">{title}</h2>
         <div className="lead space-y-4">{children}</div>
       </div>

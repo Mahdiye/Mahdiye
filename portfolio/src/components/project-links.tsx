@@ -8,10 +8,12 @@ export function ProjectLinks({ exclude }: { exclude?: string }) {
           <a href={projectHref(slug)}>
             <p className="project-category">{area}</p>
             <h3>{name}</h3>
-            <p>{description}</p>
+            <p className="related-projects__description">{description}</p>
+            <ArrowRight className="related-projects__arrow" size={18} aria-hidden="true" />
           </a>
         </li>
       ))}
     </ul>
   );
 }
+import { ArrowRight } from "lucide-react";
