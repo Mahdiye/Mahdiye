@@ -1,4 +1,4 @@
-import { ExperienceHero } from "@/components/experience-hero";
+import { ArrowDown } from "lucide-react";
 import { ProjectPreview } from "@/components/project-preview";
 import { SelectedWork } from "@/components/selected-work";
 import { portfolio } from "@/lib/portfolio";
@@ -15,7 +15,16 @@ export default function Home() {
 
   return (
     <>
-      <ExperienceHero />
+      <section className="home-intro shell" aria-labelledby="home-title">
+        <div>
+          <p className="home-kicker">Senior product designer</p>
+          <h1 id="home-title"><span>I design for</span> complex workflows.</h1>
+        </div>
+        <div className="home-intro__summary">
+          <p>I’m Mahdieh. I’ve spent more than 8 years making complex tools easier to use, from journal publishing platforms to AI-powered learning prototypes.</p>
+          <a className="action-link" href="#work">Explore selected work <ArrowDown size={16} aria-hidden="true" /></a>
+        </div>
+      </section>
       <section id="work" className="home-work shell" aria-labelledby="work-title">
         <SelectedWork items={items} />
       </section>
@@ -23,7 +32,7 @@ export default function Home() {
         <div className="shell home-details__inner">
           <section id="about" aria-labelledby="about-title">
             <h2 id="about-title">About</h2>
-            <p>I started with design fundamentals at university and kept building on them through product work. That foundation still shapes how I approach a project: I look closely at what already exists, ask why it works that way, and work with the team to decide what to improve.</p>
+            <p>I enjoy digging into how products work, questioning existing decisions, and working with teams to make thoughtful, consistent improvements.</p>
             <p>At Notion Wave, I led design for EKB’s admin workspace, journal discovery, and journal homepages, and co-led the design system. I’ve also prototyped AI-powered features that help learners explore topics and keep track of what they’ve covered.</p>
           </section>
           <section id="contact" aria-labelledby="contact-title">
