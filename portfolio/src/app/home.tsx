@@ -1,8 +1,15 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Layers3, Search, Workflow } from "lucide-react";
 import { ProjectPreview } from "@/components/project-preview";
 import { SelectedWork } from "@/components/selected-work";
 import { portfolio } from "@/lib/portfolio";
-import { projects } from "@/lib/projects";
+import { projectHref, projects } from "@/lib/projects";
+import { sitePath } from "@/lib/site-path";
+
+const publishingPaths = [
+  { slug: "ekb-discovery", title: "Find a journal", audience: "For readers", icon: Search },
+  { slug: "ekb-editorial", title: "Run an editorial workflow", audience: "For editorial teams", icon: Workflow },
+  { slug: "ekb-super-admin", title: "Manage journals at scale", audience: "For platform administrators", icon: Layers3 },
+] as const;
 
 export default function Home() {
   const items = projects.map((project, index) => ({
@@ -17,21 +24,31 @@ export default function Home() {
       <section className="shell" aria-labelledby="home-title">
         <div className="home-intro">
           <div className="home-intro__main">
-            <p className="home-kicker">Senior product designer</p>
-            <h1 id="home-title">Designing tools for <em>publishers and learners.</em></h1>
-            <p className="home-intro__proof">I redesign complex publishing workflows, build design systems, and prototype ways AI can help people learn.</p>
+            <p className="home-kicker">Senior product designer <span>8+ years in practice</span></p>
+            <h1 id="home-title">I design tools for&nbsp;complex work.</h1>
+            <p className="home-intro__proof">I redesign publishing workflows, co-lead design systems, and prototype AI tools that help people learn.</p>
             <div className="home-intro__actions">
               <a className="action-link" href="#work">Explore selected work <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
           </div>
-          <div className="home-intro__experience">
-            <p><strong>8+</strong> years in product design</p>
-            <ul aria-label="Areas of focus">
-              <li>Enterprise publishing</li>
-              <li>AI-powered learning</li>
-              <li>Design systems</li>
+          <nav className="publishing-map" aria-labelledby="publishing-map-title">
+            <div className="publishing-map__header">
+              <p>Egyptian Knowledge Bank</p>
+              <h2 id="publishing-map-title">One publishing platform, three design problems</h2>
+            </div>
+            <ul>
+              {publishingPaths.map(({ slug, title, audience, icon: Icon }) => (
+                <li key={slug}>
+                  <a href={projectHref(slug)}>
+                    <span className="publishing-map__icon"><Icon size={19} aria-hidden="true" /></span>
+                    <span><strong>{title}</strong><small>{audience}</small></span>
+                    <ArrowUpRight className="publishing-map__arrow" size={16} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
             </ul>
-          </div>
+            <a className="publishing-map__all text-link" href={sitePath("/work/ekb/")}>See the full EKB collection</a>
+          </nav>
         </div>
       </section>
       <section id="work" className="home-work shell" aria-labelledby="work-title" tabIndex={-1}>
