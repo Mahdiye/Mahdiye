@@ -1,15 +1,13 @@
-import { ArrowDown } from "lucide-react";
+import { HeroContact } from "@/components/hero-contact";
 import { ProjectPreview } from "@/components/project-preview";
 import { SelectedWork } from "@/components/selected-work";
 import { portfolio } from "@/lib/portfolio";
 import { projects } from "@/lib/projects";
 
 export default function Home() {
-  const leadProject = projects.find(({ featured }) => featured) ?? projects[0];
   const items = projects.map((project, index) => ({
     slug: project.slug,
     tags: project.tags,
-    lead: project === leadProject,
     preview: <ProjectPreview project={project} priority={index === 0} />,
   }));
 
@@ -23,7 +21,7 @@ export default function Home() {
         <div className="home-intro__summary">
           <p>Over the 8+ years of experience in product design, I’ve designed enterprise workflows, AI-powered experiences and design systems.</p>
           <p>I work with teams to understand user needs and business goals, prioritize what to improve, what to build next, and why.</p>
-          <a className="action-link" href="#work">Explore selected work <ArrowDown size={16} aria-hidden="true" /></a>
+          <HeroContact />
         </div>
       </section>
       <section id="work" className="home-work shell" aria-labelledby="work-title">

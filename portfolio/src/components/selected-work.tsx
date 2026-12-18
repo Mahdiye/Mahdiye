@@ -31,7 +31,7 @@ function selectFilter(filter: WorkFilter) {
   window.dispatchEvent(new Event(filterEvent));
 }
 
-type WorkItem = Pick<Project, "slug" | "tags"> & { lead: boolean; preview: ReactNode };
+type WorkItem = Pick<Project, "slug" | "tags"> & { preview: ReactNode };
 
 export function SelectedWork({ items }: { items: WorkItem[] }) {
   const current = useSyncExternalStore(subscribe, getFilter, initialFilter);
@@ -54,9 +54,9 @@ export function SelectedWork({ items }: { items: WorkItem[] }) {
         </div>
       </div>
       {matchingCount === 0 && <p className="lead">No matching projects. Select All to see the full portfolio.</p>}
-      <ul id="work-results" className="work-grid" data-curated={current === "all"} aria-label="Selected projects">
-        {items.map(({ slug, tags, lead, preview }) => (
-          <li key={slug} data-lead={lead || undefined} hidden={current !== "all" && !tags.includes(current)}>
+      <ul id="work-results" className="work-grid" aria-label="Selected projects">
+        {items.map(({ slug, tags, preview }) => (
+          <li key={slug} hidden={current !== "all" && !tags.includes(current)}>
             {preview}
           </li>
         ))}
