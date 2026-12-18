@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CaseNavigation } from "@/components/case-navigation";
 import { EkbContext } from "@/components/ekb-context";
 import { ProjectLinks } from "@/components/project-links";
@@ -19,7 +20,7 @@ export default function ProjectPage({ project }: { project: Project }) {
         <span aria-current="page">{project.name}</span>
       </nav>
       <header className="case-header">
-        <p className="case-header__type">{project.area} <span>{project.format}</span></p>
+        <p className="case-header__type">{project.format} <span>{project.area}</span></p>
         <h1 className="display">{project.title}</h1>
         {isSuperAdmin && (
           <p className="lead case-header__description">
@@ -27,12 +28,12 @@ export default function ProjectPage({ project }: { project: Project }) {
           </p>
         )}
         {!isSuperAdmin && <p className="lead case-header__description">{project.description}</p>}
+        <dl className="case-facts">
+          <div><dt>My role</dt><dd>{project.role}</dd></div>
+          {project.scope && <div><dt>Scope</dt><dd>{project.scope}</dd></div>}
+          {project.collaboration && <div><dt>Collaboration</dt><dd>{project.collaboration}</dd></div>}
+        </dl>
       </header>
-      <dl className="case-facts">
-        <div><dt>My role</dt><dd>{project.role}</dd></div>
-        {project.scope && <div><dt>Scope</dt><dd>{project.scope}</dd></div>}
-        {project.collaboration && <div><dt>Collaboration</dt><dd>{project.collaboration}</dd></div>}
-      </dl>
       {project.sections && <CaseNavigation sections={project.sections} />}
       {isSuperAdmin && <SuperAdminNavigation />}
       {project.introImage && (
@@ -53,11 +54,11 @@ export default function ProjectPage({ project }: { project: Project }) {
           <ProjectEvidence project={project} />
         </section>
       )}
-      {project.sections?.map(({ id, label, heading, paragraphs, images, links, evidenceLayout }) => (
+      {project.sections?.map(({ id, label, heading, paragraphs, images, links, evidenceLayout }, index) => (
         <section key={id} id={id} className="case-focus case-chapter" data-evidence-layout={evidenceLayout} aria-labelledby={`${id}-title`}>
           <div className="case-focus__text">
             <div>
-              <p className="eyebrow case-chapter__label">{label}</p>
+              <p className="eyebrow case-chapter__label"><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{label}</p>
               <h2 id={`${id}-title`} className="section-title">{heading}</h2>
             </div>
             <div className="lead space-y-4">
@@ -72,18 +73,21 @@ export default function ProjectPage({ project }: { project: Project }) {
           ) : null}
         </section>
       ))}
-      <section className="case-related" aria-label={belongsToEkb ? "Related EKB projects" : "More selected work"}>
+      {belongsToEkb && <EkbContext />}
+      <section className="case-related" aria-labelledby="case-related-title">
         {belongsToEkb ? (
           <>
-            <h2 className="section-title">Related EKB projects</h2>
+            <h2 className="section-title" id="case-related-title">Related EKB projects</h2>
             <ProjectLinks exclude={project.slug} />
-            <a href={sitePath("/work/ekb/")} className="action-link case-related__all">Explore the EKB platform</a>
+            <a href={sitePath("/work/ekb/")} className="action-link case-related__all">Explore the EKB collection <ArrowRight size={16} aria-hidden="true" /></a>
           </>
         ) : (
-          <a href={sitePath("/#work")} className="action-link">Back to selected work</a>
+          <>
+            <h2 className="section-title" id="case-related-title">More selected work</h2>
+            <a href={sitePath("/#work")} className="action-link case-related__all"><ArrowLeft size={16} aria-hidden="true" /> Back to selected work</a>
+          </>
         )}
       </section>
-      {belongsToEkb && <EkbContext />}
     </article>
   );
 }

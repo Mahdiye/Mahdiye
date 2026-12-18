@@ -29,10 +29,14 @@ function Decision({ id, title, children, visual }: {
   children: ReactNode;
   visual?: ReactNode;
 }) {
+  const index = sections.findIndex(([sectionId]) => sectionId === id);
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="case-focus case-chapter">
       <div className="case-focus__text">
-        <h2 id={`${id}-title`} className="section-title">{title}</h2>
+        <div>
+          <p className="eyebrow case-chapter__label"><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{sections[index][1]}</p>
+          <h2 id={`${id}-title`} className="section-title">{title}</h2>
+        </div>
         <div className="lead space-y-4">{children}</div>
       </div>
       {visual && <div className="mt-7">{visual}</div>}

@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { workFilters, type Project, type WorkFilter } from "@/lib/projects";
 import { sitePath } from "@/lib/site-path";
@@ -32,7 +33,7 @@ function selectFilter(filter: WorkFilter) {
   window.dispatchEvent(new Event(filterEvent));
 }
 
-type WorkItem = Pick<Project, "slug" | "tags"> & { preview: ReactNode };
+type WorkItem = Pick<Project, "slug" | "tags" | "featured"> & { preview: ReactNode };
 
 export function SelectedWork({ items }: { items: WorkItem[] }) {
   const current = useSyncExternalStore(subscribe, getFilter, initialFilter);
@@ -43,10 +44,12 @@ export function SelectedWork({ items }: { items: WorkItem[] }) {
     <>
       <div className="work-heading">
         <div className="work-heading__title">
-          <h2 id="work-title">Selected work</h2>
-          <p className="work-count" role="status">{count}</p>
+          <h2 id="work-title" className="section-title">Selected work</h2>
+          <p className="work-heading__description">Product decisions, prototypes and the work behind them.</p>
         </div>
-        <a className="text-link work-heading__collection" href={sitePath("/work/ekb/")}>Browse the EKB collection</a>
+        <a className="work-heading__collection" href={sitePath("/work/ekb/")}>Browse the EKB collection <ArrowUpRight size={16} aria-hidden="true" /></a>
+      </div>
+      <div className="work-toolbar">
         <div className="work-filters" role="group" aria-label="Filter projects">
           {workFilters.map(([id, label]) => (
             <button type="button" key={id} aria-controls="work-results" aria-pressed={id === current} onClick={() => selectFilter(id)}>
@@ -54,11 +57,12 @@ export function SelectedWork({ items }: { items: WorkItem[] }) {
             </button>
           ))}
         </div>
+        <p className="work-count" role="status">{count}</p>
       </div>
       {matchingCount === 0 && <p className="lead">No matching projects. Select All to see the full portfolio.</p>}
       <ul id="work-results" className="work-grid" aria-label="Selected projects">
-        {items.map(({ slug, tags, preview }) => (
-          <li key={slug} hidden={current !== "all" && !tags.includes(current)}>
+        {items.map(({ slug, tags, featured, preview }) => (
+          <li key={slug} data-featured={current === "all" && featured ? "" : undefined} hidden={current !== "all" && !tags.includes(current)}>
             {preview}
           </li>
         ))}

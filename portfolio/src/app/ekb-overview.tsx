@@ -12,15 +12,14 @@ export default function EKBOverview() {
         <span aria-current="page">EKB projects</span>
       </nav>
       <header className="case-header">
-        <p className="case-header__type">Egyptian Knowledge Bank <span>Project collection</span></p>
+        <p className="case-header__type">Project collection <span>Egyptian Knowledge Bank</span></p>
         <h1 className="display">From finding journals to running them.</h1>
-        <p className="lead case-header__description">Four projects across the same publishing platform, from discovering a journal to running it.</p>
+        <p className="lead case-header__description">Four projects for the Egyptian Knowledge Bank, spanning the reader experience, journal administration and editorial workflows.</p>
       </header>
       <section className="case-focus" aria-labelledby="ekb-projects">
         <h2 id="ekb-projects" className="section-title">EKB projects</h2>
         <ProjectLinks />
       </section>
-      <EkbContext />
       <section className="case-focus case-focus__text" aria-labelledby="ekb-role">
         <h2 id="ekb-role" className="section-title">My role across EKB</h2>
         <div className="lead space-y-4">
@@ -28,6 +27,7 @@ export default function EKBOverview() {
           <p>I worked with management and the development lead on requirements, workflow analysis and design reviews.</p>
         </div>
       </section>
+      <EkbContext />
       <section className="case-focus case-focus__text" aria-labelledby="publishing-context">
         <h2 id="publishing-context" className="section-title">Publishing context</h2>
         <p className="lead">EKB also supports open-access publishing through wider academic partnerships, including a <a href={ekb.contextUrl} className="text-link">separate family of journals with SpringerOpen</a>.</p>

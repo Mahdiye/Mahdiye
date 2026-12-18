@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { portfolio } from "@/lib/portfolio";
 import { sitePath } from "@/lib/site-path";
@@ -12,7 +13,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <nav aria-label="Primary">
             <a href={sitePath("/#work")}>Work</a>
             <a href={sitePath("/#about")}>About</a>
-            <a href={sitePath("/#contact")}>Contact</a>
+            <a href={sitePath("/#contact")} className="site-header__contact">Contact <ArrowUpRight size={14} aria-hidden="true" /></a>
           </nav>
         </div>
       </header>
