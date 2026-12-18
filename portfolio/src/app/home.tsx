@@ -16,11 +16,12 @@ export default function Home() {
       <section className="home-intro shell" aria-labelledby="home-title">
         <div>
           <p className="home-kicker">Senior product designer</p>
-          <h1 id="home-title">I care about how products work and how they evolve.</h1>
+          <h1 id="home-title">I make complex products easier to use.</h1>
         </div>
         <div className="home-intro__summary">
-          <p>Over the 8+ years of experience in product design, I’ve designed enterprise workflows, AI-powered experiences and design systems.</p>
-          <p>I work with teams to understand user needs and business goals, prioritize what to improve, what to build next, and why.</p>
+          <p>Over 8+ years in product design, I’ve redesigned how publishing teams manage journals, prototyped AI tools for learners, and co-led a design system.</p>
+          <p>I work with teams to decide what to improve first by looking at where people get stuck and what the business needs.</p>
+          <a className="text-link home-work-link" href="#work">Explore selected work</a>
           <HeroContact />
         </div>
       </section>
@@ -36,6 +37,7 @@ export default function Home() {
           </section>
           <section id="contact" aria-labelledby="contact-title">
             <h2 id="contact-title">Contact</h2>
+            <p>Get in touch about a product design role or a project you’d like to work on together.</p>
             <a className="text-link contact-email" href={`mailto:${portfolio.email}`}>{portfolio.email}</a>
             <ul className="contact-links" aria-label="Contact channels">
               <li><a className="text-link" href={portfolio.linkedIn}>LinkedIn</a></li>

@@ -45,7 +45,7 @@ function CaseStudyVideo({ name, caption, transcript }: {
   caption: string;
   transcript: string;
 }) {
-  return <VideoEvidence looping video={{
+  return <VideoEvidence transcriptOpen video={{
     file: `${mediaDirectory}/${name}.mp4`,
     poster: `${mediaDirectory}/${name}.webp`,
     caption,
