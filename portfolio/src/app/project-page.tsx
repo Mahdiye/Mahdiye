@@ -1,3 +1,4 @@
+import { CaseNavigation } from "@/components/case-navigation";
 import { EkbContext } from "@/components/ekb-context";
 import { ProjectLinks } from "@/components/project-links";
 import { ImageEvidence, ProjectEvidence } from "@/components/project-media";
@@ -22,19 +23,18 @@ export default function ProjectPage({ project }: { project: Project }) {
         <h1 className="display">{project.title}</h1>
         {isSuperAdmin && (
           <p className="lead case-header__description">
-            EKB’s platform administrators use Super Admin to manage journals across the publishing platform.
-            I led the redesign, deciding which tasks belonged in the main menu, which belonged beside the journal list, and which needed the context of an individual record.
+            I redesigned EKB’s admin workspace so each task had a clear home: the main menu, the journal list, or the individual journal record.
           </p>
         )}
         {!isSuperAdmin && <p className="lead case-header__description">{project.description}</p>}
       </header>
-      {project.sections && <CaseNavigation sections={project.sections} />}
-      {isSuperAdmin && <SuperAdminNavigation />}
       <dl className="case-facts">
         <div><dt>My role</dt><dd>{project.role}</dd></div>
         {project.scope && <div><dt>Scope</dt><dd>{project.scope}</dd></div>}
         {project.collaboration && <div><dt>Collaboration</dt><dd>{project.collaboration}</dd></div>}
       </dl>
+      {project.sections && <CaseNavigation sections={project.sections} />}
+      {isSuperAdmin && <SuperAdminNavigation />}
       {project.introImage && (
         <div id="design-preview" className="case-intro-image">
           <ImageEvidence image={project.introImage} priority />
@@ -87,4 +87,3 @@ export default function ProjectPage({ project }: { project: Project }) {
     </article>
   );
 }
-import { CaseNavigation } from "@/components/case-navigation";

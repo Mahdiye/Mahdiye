@@ -5,7 +5,7 @@ import { sitePath } from "@/lib/site-path";
 
 export default function EKBOverview() {
   return (
-    <article className="shell case-study" data-ekb>
+    <article className="shell case-study ekb-overview" data-ekb>
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <a href={sitePath("/#work")}>Selected work</a>
         <span aria-hidden="true">/</span>
@@ -13,7 +13,7 @@ export default function EKBOverview() {
       </nav>
       <header className="case-header">
         <p className="case-header__type">Egyptian Knowledge Bank <span>Project collection</span></p>
-        <h1 className="display">Redesigning a journal publishing platform</h1>
+        <h1 className="display">From finding journals to running them.</h1>
         <p className="lead case-header__description">Four projects across the same publishing platform, from discovering a journal to running it.</p>
       </header>
       <section className="case-focus" aria-labelledby="ekb-projects">

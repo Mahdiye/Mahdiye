@@ -118,6 +118,7 @@ export function VideoEvidence({ video, transcriptOpen = false }: { video: Projec
     setEnhanced(true);
     const element = player.current;
     if (!element) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     // Start each demo once, when it enters view. Never retry over a manual pause.
     const start = () => {

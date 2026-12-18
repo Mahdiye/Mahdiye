@@ -1,4 +1,3 @@
-import { HeroContact } from "@/components/hero-contact";
 import { ProjectPreview } from "@/components/project-preview";
 import { SelectedWork } from "@/components/selected-work";
 import { portfolio } from "@/lib/portfolio";
@@ -15,26 +14,24 @@ export default function Home() {
     <>
       <section className="home-intro shell" aria-labelledby="home-title">
         <div>
-          <p className="home-kicker">Senior product designer</p>
-          <h1 id="home-title">I make complex products easier to use.</h1>
+          <h1 id="home-title">I design tools for publishers and learners.</h1>
         </div>
         <div className="home-intro__summary">
-          <p className="home-intro__experience"><strong>8+</strong> years in product design</p>
-          <p className="home-intro__proof">I’ve redesigned how publishing teams manage journals, prototyped AI tools for learners, and co-led a design system.</p>
+          <p className="home-kicker">Senior product designer</p>
+          <p className="home-intro__proof">I’ve redesigned how teams discover and manage academic journals, and prototyped AI tools that help learners explore a topic.</p>
           <div className="home-intro__actions">
             <a className="action-link" href="#work">Explore selected work</a>
-            <HeroContact />
           </div>
         </div>
       </section>
-      <section id="work" className="home-work shell" aria-labelledby="work-title">
+      <section id="work" className="home-work shell" aria-labelledby="work-title" tabIndex={-1}>
         <SelectedWork items={items} />
       </section>
       <div className="home-details">
         <div className="shell home-details__inner">
           <section id="about" aria-labelledby="about-title">
             <h2 id="about-title">About</h2>
-            <p>I enjoy digging into how products work, questioning existing decisions, and working with teams to make thoughtful, consistent improvements.</p>
+            <p>I have 8+ years in product design. I start by learning how people work today, then look for where the product can make that work easier.</p>
             <p>At Notion Wave, I led design for EKB’s admin workspace, journal discovery, and journal homepages, and co-led the design system. I’ve also prototyped AI-powered features that help learners explore topics and keep track of what they’ve covered.</p>
           </section>
           <section id="contact" aria-labelledby="contact-title">

@@ -1,5 +1,6 @@
 import { useSyncExternalStore, type ReactNode } from "react";
 import { workFilters, type Project, type WorkFilter } from "@/lib/projects";
+import { sitePath } from "@/lib/site-path";
 
 const filterEvent = "portfolio-filter-change";
 
@@ -45,6 +46,7 @@ export function SelectedWork({ items }: { items: WorkItem[] }) {
           <h2 id="work-title">Selected work</h2>
           <p className="work-count" role="status">{count}</p>
         </div>
+        <a className="text-link work-heading__collection" href={sitePath("/work/ekb/")}>Browse the EKB collection</a>
         <div className="work-filters" role="group" aria-label="Filter projects">
           {workFilters.map(([id, label]) => (
             <button type="button" key={id} aria-controls="work-results" aria-pressed={id === current} onClick={() => selectFilter(id)}>
