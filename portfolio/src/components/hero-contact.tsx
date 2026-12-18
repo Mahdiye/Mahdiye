@@ -17,7 +17,7 @@ export function HeroContact() {
   return (
     <div className="hero-contact">
       <div className="hero-contact__actions">
-        <button type="button" className="action-link" onClick={copyEmail}>
+        <button type="button" className="action-link action-link--secondary" onClick={copyEmail}>
           <Copy size={16} aria-hidden="true" />
           Email
         </button>

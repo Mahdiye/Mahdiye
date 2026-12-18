@@ -19,10 +19,12 @@ export default function Home() {
           <h1 id="home-title">I make complex products easier to use.</h1>
         </div>
         <div className="home-intro__summary">
-          <p>Over 8+ years in product design, I’ve redesigned how publishing teams manage journals, prototyped AI tools for learners, and co-led a design system.</p>
-          <p>I work with teams to decide what to improve first by looking at where people get stuck and what the business needs.</p>
-          <a className="text-link home-work-link" href="#work">Explore selected work</a>
-          <HeroContact />
+          <p className="home-intro__experience"><strong>8+</strong> years in product design</p>
+          <p className="home-intro__proof">I’ve redesigned how publishing teams manage journals, prototyped AI tools for learners, and co-led a design system.</p>
+          <div className="home-intro__actions">
+            <a className="action-link" href="#work">Explore selected work</a>
+            <HeroContact />
+          </div>
         </div>
       </section>
       <section id="work" className="home-work shell" aria-labelledby="work-title">
