@@ -1,6 +1,16 @@
 # EKB → CS: design system audit and evolution
 
-This is a read-only assessment of the available product evidence and a proposal for the next library review. It is not a Figma inventory, a report of shipped CS changes, or a WCAG conformance assessment.
+This combines a targeted, read-only CS Figma audit with earlier EKB product evidence. It is not an exhaustive audit, a report of shipped changes, or a WCAG conformance assessment. The original Figma file was not edited.
+
+## CS library findings
+
+| Check | Verified evidence | Recommended next step |
+| --- | --- | --- |
+| Foundations | Five local collections: `typography` (56), `dimensions-semantic` (43), `color-primitives` (215), `color-semantic` (144) and `dimensions-primitives` (68). Semantic dimensions have Desktop, Tablet and Mobile modes; semantic color has Light and Dark. Primitive collections and typography each have one Value mode. | Preserve the split. Check actual reflow and mode selection in consuming files before claiming responsive or theme coverage. |
+| Color bindings | The sampled Primary button binds its fill to `bg/brand/primary/solid/base` (`brand/primary/500` in Light, `brand/primary/400` in Dark). `text/on-brand` aliases `base/white` and `grayscale/950`, respectively. Neither sampled role had Web code syntax set. | P2: verify the existing code mapping and add Web syntax only if it matches the implementation. Check every relevant state and background, not just this pair. |
+| Button architecture | The set `163:2772` contains 364 variant components across five axes: size, hierarchy, icon, state and surface; it also exposes a text label and left/right icon toggles. Its set-level description is empty. | P2: add a concise selection rule and a reference to existing guidance if the owner approves. Surface (`Default`/`onBrand`) and state are separate; don't assume every combination is supported. |
+| Button loading | For the sampled medium Primary trailing-icon variant on the Default surface, Default is 173 × 40 and Loading is 155 × 40. | P1 candidate, not a defect: verify that the running interface doesn't shift neighboring actions, lose focus, or allow accidental duplicate submission. Severity depends on runtime evidence. |
+| Rules | The Rule page records concrete choices for reader-facing versus admin sorting, naming, pagination and number formatting. | Keep those rules as the reference; link the applicable rules from high-use components where discoverability is missing. Validate with designer-labeled tool tasks before claiming an improvement. |
 
 ## Current state and evidence
 
@@ -10,7 +20,7 @@ This is a read-only assessment of the available product evidence and a proposal 
 | `journal-list-quick-view.mp4` (~1.1s, 2.9s and 4.6s) and `quick-view.png` | Journal List separates publication timing from availability. Quick View puts schedule context beside the list and links to the editable record. | Whether the preview or labels bind to named library components, and their keyboard, responsive and state contracts. |
 | `journal-details.mp4` and `journal-navigation.mp4` | The product walkthrough distinguishes a list preview from the editable record; the navigation before/after is an EKB product decision. | A Figma component change or any AI intervention. |
 | `ekb-discovery-featured-2048.webp` | An EKB discovery design contains Arabic and English journal titles in one grid; title lengths and directions vary. | Mirroring, full RTL, responsive variants, reading order or assistive technology behavior. |
-| Figma libraries, variable exports and prior AI feedback | Not available through authenticated access in this session. Existing descriptions are author-reported, not independently inspected. | The state of the original foundations, variants, documentation, code mappings or fixes. No library was modified. |
+| Other files and prior AI feedback | The CS library was inspected via the official Figma MCP. The EKB source library, other CS product files and prior AI review transcripts were not audited. | Library parity, runtime behavior, documentation coverage and the exact impact of historical AI feedback. |
 
 Preserve the established EKB visual identity and the distinction between timing and availability. On access, inventory the existing library and documentation first. Record the collection/component ID, version, current guidance and existing product instances; compare EKB and CS explicitly before proposing any consolidation or new token. Keep already approved descriptions where they answer the review questions.
 
@@ -38,7 +48,7 @@ Use the following fields on an existing component record, not a second hand-main
 | Publication timing and journal availability labels | Timing answers whether an issue is delayed; availability answers whether a journal is enabled. Keep the two signals in their own fields. Don’t infer one from the other or choose a token because the current color looks similar. | Vocabulary and data mapping, component properties, semantic aliases, non-color cues, rendered contrast and handling of missing data. |
 | Featured Journals card pattern | A preview that helps a reader compare titles before opening a journal page. Show the journal identity and available summary information; don’t turn the card into a replacement for the journal homepage. The existing example contains Arabic and English titles. | Actual required metadata, link semantics, variants, reading order, long-title behavior, direction, breakpoints and empty / loading cases where applicable. |
 
-**Visual boards:** the portfolio page contains a Quick View anatomy/usage example built around an existing EKB crop, an EKB multilingual content example, and a proposed AI review flow. The navigation video is a real before/after of product information architecture, not a library-change specimen. With access, produce a foundation specimen from actual variables (including typography, spacing and grid); a variant/state board from actual instances; responsive and LTR/RTL pairs with the same content; and a dependency map from collection/aliases through component bindings to product instances. Record before/after pairs only for verified library changes. Do not reconstruct missing values or variants from screenshots.
+**Visual boards:** the portfolio page uses a real CS Button crop, an interactive view of five Figma state crops, a diagram using verified aliases and a proposed AI review flow. EKB product media remain in the EKB case studies. Further evidence should pair actual responsive and LTR/RTL instances with matching runtime screens. Record before/after pairs only for verified library changes; do not reconstruct missing values or variants from screenshots.
 
 ## AI review protocol
 

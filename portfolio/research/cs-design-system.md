@@ -13,7 +13,7 @@ This review informed the portfolio draft. It is not a record of what Mahdieh res
 | [Kevin Quiec — Uizard Alchemy](https://kevin-quiec.fr/project/uizard-designsystem) | A preview gallery leads into the specific problem that light and dark greys could not simply be inverted. | Explains naming tokens by use and how designers in multiple squads could contribute while keeping review ownership explicit. |
 | [Adham Dannaway — William Hill Lean Design System](https://www.adhamdannaway.com/portfolio/creating-a-lean-design-system) | Uses the absence of a dedicated team as a constraint; a button audit and composed screens show the work. | Old-to-new mapping and incremental replacement show migration judgment. A planned coded system is distinguished from the delivered library. |
 
-For CS, lead with actual ownership and a product decision, not a generic process timeline. The updated case study uses an existing EKB Quick View crop to ground an example of component guidance. The [follow-up audit](cs-system-audit.md) separates product-level observations from pending library checks.
+For CS, lead with actual ownership and one specific decision, not a generic process timeline. The updated case study uses a genuine CS Button set and a verified alias trace. The [follow-up audit](cs-system-audit.md) separates CS library findings, EKB product context and pending runtime checks.
 
 ## Architecture benchmark
 
@@ -28,6 +28,6 @@ For CS, lead with actual ownership and a product decision, not a generic process
 ## Evidence status
 
 - **Author-provided:** EKB’s production design system and the later CS evolution; research on token naming and structure (including YouTube and established systems); Untitled UI as a reference; AI-oriented component descriptions; iterative AI review and feedback.
-- **New for the portfolio:** cover, an EKB-backed component guidance example, external benchmark, and proposed AI review and validation workflows. The product screenshots do not document CS bindings or adoption.
-- **Not inspected:** the CS library and related product files. The session had no authenticated Figma connector, and unauthenticated requests did not return file content. No original file was modified. Internal Figma links are not reproduced here.
-- **Open audit items:** foundation inventory, collections and modes, naming and aliases, component bindings/variants/states, contrast, documentation, reuse across screens, scaling trade-offs and code mapping. Obtain read-only access or approved exports, then follow a real component from palette to product before replacing the illustration or building a playground.
+- **Verified in CS Figma:** local collections and modes, sampled color alias chains, Button properties and states, and examples from the Rule page.
+- **New for the portfolio:** a curated crop of the Button set, a variant explorer using actual CS exports, an alias diagram, and a proposed AI review workflow.
+- **Still open:** related product files, EKB–CS library parity, actual runtime accessibility and localization, and AI review outcomes. No original Figma file was modified.

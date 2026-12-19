@@ -1,6 +1,15 @@
-import { featuredJournalCards } from "./ekb-discovery";
-import type { Project } from "./projects";
-import { projectHref, sitePath } from "./site-path";
+import type { Project, ProjectImage } from "./projects";
+import { sitePath } from "./site-path";
+
+const primaryStates = {
+  file: "cs-design-system/primary-states",
+  width: 1050,
+  height: 372,
+  alt: "CS primary buttons in four sizes, with labeled and icon-only variants across default, hover, focused, disabled and loading states.",
+  caption: "From the CS Figma library: primary buttons on the Default surface. This crop shows four sizes and five states, not the entire component set.",
+  source: "https://www.figma.com/design/Yx9bCVc9J9AzAHLVqKo3B3/CS-Design-System?node-id=163-2772",
+  sourceLabel: "View Button in Figma (access required)",
+} satisfies ProjectImage;
 
 export const csDesignSystem = {
   slug: "cs-design-system",
@@ -11,7 +20,7 @@ export const csDesignSystem = {
   role: "EKB design system co-lead; token research, documentation and AI-assisted review for CS",
   scope: "Figma libraries, token semantics and component usage",
   tags: ["design-systems", "Design Tokens", "Systems Thinking", "AI-Assisted Design", "ai"],
-  cover: "cs-tokens",
+  cover: primaryStates,
   format: "Case study",
   draft: true,
   sections: [
@@ -26,22 +35,32 @@ export const csDesignSystem = {
       links: [{ label: "Explore the original EKB product work", href: sitePath("/work/ekb/") }],
     },
     {
+      id: "foundations",
+      label: "Foundations",
+      heading: "Keep the role stable as the value changes",
+      paragraphs: [
+        "CS separates primitive values from the semantic roles that components use. The primary button fill binds to bg/brand/primary/solid/base. The role maps to brand/primary/500 in Light and brand/primary/400 in Dark. The label’s text/on-brand role changes too: white in Light and grayscale/950 in Dark.",
+        "The file uses separate Desktop, Tablet and Mobile modes for semantic dimensions, including layout and max-width rules. That keeps viewport choices separate from color modes. These are Figma definitions, not proof of responsive behavior in the running product.",
+      ],
+      illustration: "cs-token-trace",
+    },
+    {
       id: "component-guidance",
       label: "Component deep dive",
-      heading: "Quick View is for checking, not editing",
+      heading: "A button’s surface is separate from its state",
       paragraphs: [
-        "In EKB Super Admin, the journal list lets administrators scan for delays. Quick View explains the schedule without taking them out of the list. Editing belongs in Journal Details. Keeping the full schedule off the table saves space, but comparing delayed-issue counts means opening individual previews.",
-        "A description that only says “side panel” misses that distinction. The example below documents when to use the pattern and when to choose another one. It also keeps journal availability separate from publication timing: a journal can be Enabled and Significantly Delayed at the same time.",
+        "The CS Button set separates size, hierarchy, icon configuration, state and surface. For example, Default and onBrand describe where the button sits, not how someone is interacting with it. Focused and Loading are states, independent of that surface choice.",
+        "The sampled Button set has no set-level description. The variant names identify the available choices but don’t tell someone when to select one. I’d add a short usage rule there and link to the existing guidance, rather than repeat it across variants.",
       ],
-      links: [{ label: "Watch the EKB journal management walkthrough", href: `${projectHref("ekb-super-admin")}#journal-list` }],
-      illustration: "cs-quick-view",
+      images: [primaryStates],
+      illustration: "cs-button-explorer",
     },
     {
       id: "ai-review",
       label: "AI review",
       heading: "Ask for evidence, not a redesign",
       paragraphs: [
-        "In the original work I used AI as a second reader for my tokens, asking it to flag unclear structure or naming. For a repeatable review, I’d give it a screen, the approved component and token references, and the expected states. For example, “Delayed” describes the publication schedule; a matching color alone is not a reason to reuse an availability token.",
+        "In the original work I used AI as a second reader for my tokens. The CS file also contains product guidance that a screenshot can’t explain: its sorting rules distinguish a simple reader-facing discovery experience from the more technical options needed in Super Admin. For a repeatable review, I’d give the tool the user task, the screen, the applicable rule and the approved component references.",
         "I’d ask the reviewer to distinguish a system violation from a UX suggestion or a question it cannot verify. A designer checks the evidence and approves any change. An AI tool can suggest a correction; it doesn’t publish to the library.",
       ],
       illustration: "cs-review-loop",
@@ -49,22 +68,18 @@ export const csDesignSystem = {
     {
       id: "design-to-code",
       label: "Proposed validation",
-      heading: "Validate a pattern in the product, not just in Figma",
+      heading: "Check what changes between Figma and code",
       paragraphs: [
-        "EKB’s Featured Journals shows Arabic and English content in the same grid. That’s a reason to test mixed-direction text and long titles, not evidence that the whole layout supports RTL. I’d verify wrapping, reading and focus order, and which icons should mirror in actual English and Arabic views at supported widths.",
-        "On the admin side, I’d start by tracing a publication status from its Figma variable to its rendered style. Then I’d check contrast, whether the text carries the meaning without color, and how Quick View opens and closes by keyboard. Version the guidance only after those checks pass.",
+        "The sampled medium Primary button is 173 px wide with the default label and 155 px in its Loading variant; both are 40 px tall. That’s a useful handoff check, not a confirmed product defect. I’d test whether the live button moves neighboring controls on submit, preserves focus appropriately and communicates progress without color alone.",
+        "I’d also verify icon-only names, keyboard focus, contrast on the intended surfaces and label wrapping in English and Arabic. A Focused variant documents a visual state; it doesn’t prove the runtime interaction meets accessibility requirements.",
       ],
-      images: [{
-        ...featuredJournalCards,
-        caption: "EKB product context: Featured Journals displays Arabic and English titles in one grid. This does not demonstrate a mirrored layout or CS component bindings.",
-      }],
     },
     {
       id: "evidence",
       label: "Evidence and limits",
       heading: "What changed, and what still needs proof",
       paragraphs: [
-        "The original CS work added guidance for AI tools and used AI feedback during token review. The EKB screens show the product context; the Quick View documentation example and review workflow are new portfolio examples, not published CS specifications. Without the source library and validation results, this case study does not claim library parity, WCAG conformance or measured gains from AI.",
+        "The components, variant names, token aliases and Rules examples here come from the CS Figma file. The state explorer and QA workflow were made for this case study. I haven’t verified how CS compares to every EKB component, whether these behaviors shipped, or whether AI review improved speed or accuracy.",
       ],
     },
   ],

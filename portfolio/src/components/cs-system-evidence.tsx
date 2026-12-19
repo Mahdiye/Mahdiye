@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { useState } from "react";
 import { sitePath } from "@/lib/site-path";
 
 const reviewSteps = [
@@ -7,43 +8,62 @@ const reviewSteps = [
   { role: "Designer review", name: "Verify before changing", note: "Check the evidence, approve the correction and decide whether to publish." },
 ] as const;
 
-export function CsSystemCover() {
+const colorModes = [
+  { label: "Light", fill: "#703de5", text: "#ffffff", fillAlias: "brand/primary/500", textAlias: "base/white" },
+  { label: "Dark", fill: "#8f63fa", text: "#030712", fillAlias: "brand/primary/400", textAlias: "grayscale/950" },
+] as const;
+
+const states = [
+  { id: "default", name: "Default", width: 183, detail: "The resting appearance." },
+  { id: "hover", name: "Hover", width: 183, detail: "The fill darkens on pointer hover." },
+  { id: "focused", name: "Focused", width: 183, detail: "The design adds an outline around the button." },
+  { id: "disabled", name: "Disabled", width: 183, detail: "The variant uses a muted foreground and fill." },
+  { id: "loading", name: "Loading", width: 165, detail: "A spinner and “Submitting…” replace the default content." },
+] as const;
+
+export function CsTokenTrace() {
   return (
-    <div className="cs-cover">
-      <p className="eyebrow">Portfolio illustration</p>
-      <p className="cs-cover__title">A system that<br />explains itself</p>
-      <div className="cs-cover__trace">
-        <span><i aria-hidden="true" />EKB</span>
-        <ArrowRight size={16} aria-hidden="true" />
-        <span>CS</span>
+    <figure className="project-evidence">
+      <div className="cs-pattern-board sm:grid-cols-2">
+        {colorModes.map(({ label, fill, text, fillAlias, textAlias }) => (
+          <div key={label} className="min-w-0 rounded-lg border border-border bg-card p-4 sm:p-5">
+            <p className="eyebrow">{label} mode</p>
+            <p className="mt-3 rounded-md px-4 py-3 font-semibold" style={{ background: fill, color: text }}>Primary action</p>
+            <dl className="cs-pattern-board__guidance text-sm">
+              <div><dt>Fill alias</dt><dd><code>{fillAlias}</code> · {fill}</dd></div>
+              <div><dt>Label alias</dt><dd><code>{textAlias}</code> · {text}</dd></div>
+            </dl>
+          </div>
+        ))}
       </div>
-    </div>
+      <figcaption className="evidence-caption">Portfolio diagram using verified CS token values. The swatches show the resolved foreground and fill, not the full Figma component.</figcaption>
+    </figure>
   );
 }
 
-export function CsQuickView() {
-  const image = sitePath("/work-media/ekb-super-admin/quick-view.png");
+export function CsButtonExplorer() {
+  const [state, setState] = useState<(typeof states)[number]>(states[0]);
 
   return (
     <figure className="project-evidence">
-      <div className="cs-pattern-board">
-        <div>
-          <p className="eyebrow">EKB · Super Admin</p>
-          <img className="mt-3 w-full rounded-md border border-border" src={image} alt="Quick View shows the next issue period marked Delayed, the last issue, delayed-issue count and frequency. The bottom action opens the editable record." width={351} height={267} loading="lazy" decoding="async" />
-        </div>
-        <div>
-          <p className="eyebrow">Portfolio example · Usage guidance</p>
-          <dl className="cs-pattern-board__guidance">
-            <div><dt>Use it to check</dt><dd>Give an administrator the expected issue period, the last issue and the delayed-issue count without leaving the journal list.</dd></div>
-            <div><dt>Don’t use it to edit</dt><dd>Open Journal Details to change the record. Keep the editing workflow out of the preview.</dd></div>
-            <div><dt>Keep the two statuses distinct</dt><dd>Delayed describes publication timing. Enabled describes the journal’s availability. One does not replace the other.</dd></div>
-          </dl>
+      <div className="cs-review-board">
+        <fieldset className="cs-state-picker">
+          <legend className="eyebrow">Portfolio demo · Compare CS button states</legend>
+          <div className="cs-state-picker__choices">
+            {states.map((option) => (
+              <label key={option.id}>
+                <input name="cs-state" type="radio" checked={state.id === option.id} onChange={() => setState(option)} />
+                {option.name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div className="cs-state-picker__preview">
+          <img src={sitePath(`/work-media/cs-design-system/${state.id}.webp`)} width={state.width} height={50} alt="" />
+          <p aria-live="polite"><strong>{state.name}.</strong> {state.detail}</p>
         </div>
       </div>
-      <figcaption className="evidence-caption">
-        The EKB Quick View crop shows the existing pattern. The usage guidance was written for this case study; it isn’t a CS library export.{" "}
-        <a className="text-link" href={image}>View the original crop</a>
-      </figcaption>
+      <figcaption className="evidence-caption">One medium Primary button on the Default surface. The controls switch between actual Figma variant crops; the sample is not a production component.</figcaption>
     </figure>
   );
 }

@@ -50,7 +50,7 @@ type ProjectSection = {
   paragraphs: readonly string[];
   images?: readonly ProjectImage[];
   evidenceLayout?: "split";
-  illustration?: "cs-quick-view" | "cs-review-loop";
+  illustration?: "cs-token-trace" | "cs-button-explorer" | "cs-review-loop";
   links?: readonly ProjectLink[];
 };
 
@@ -62,7 +62,7 @@ export type Project = {
   description: string;
   role: string;
   tags: readonly ProjectTag[];
-  cover: "journal-operations" | "editorial" | "cs-tokens" | ProjectImage;
+  cover: "journal-operations" | "editorial" | ProjectImage;
   introImage?: ProjectImage;
   video?: ProjectVideo;
   format: "Case study" | "Project brief" | "Project snapshot";
