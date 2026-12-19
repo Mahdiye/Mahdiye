@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CaseNavigation } from "@/components/case-navigation";
-import { CsTokenModel } from "@/components/cs-token-model";
+import { CsQuickView, CsReviewLoop } from "@/components/cs-system-evidence";
 import { EkbContext } from "@/components/ekb-context";
 import { ProjectLinks } from "@/components/project-links";
 import { ImageEvidence, ProjectEvidence } from "@/components/project-media";
@@ -72,7 +72,8 @@ export default function ProjectPage({ project }: { project: Project }) {
               {images.map((image) => <ImageEvidence key={image.file} image={image} />)}
             </div>
           ) : null}
-          {illustration === "cs-token-model" && <CsTokenModel />}
+          {illustration === "cs-quick-view" && <CsQuickView />}
+          {illustration === "cs-review-loop" && <CsReviewLoop />}
         </section>
       ))}
       {belongsToEkb && <EkbContext />}

@@ -1,7 +1,8 @@
 import { EkbContext } from "@/components/ekb-context";
 import { ProjectLinks } from "@/components/project-links";
+import { csDesignSystem } from "@/lib/cs-design-system";
 import { ekb } from "@/lib/portfolio";
-import { sitePath } from "@/lib/site-path";
+import { projectHref, sitePath } from "@/lib/site-path";
 
 export default function EKBOverview() {
   return (
@@ -25,6 +26,7 @@ export default function EKBOverview() {
         <div className="lead space-y-4">
           <p>I led design for Super Admin, the journal discovery platform and the individual journal homepage. I designed parts of the editorial and journal administration workflows before collaborating with a second designer, and co-led the design system.</p>
           <p>I worked with management and the development lead on requirements, workflow analysis and design reviews.</p>
+          <p><a className="text-link" href={projectHref(csDesignSystem.slug)}>See how the system approach evolved in CS</a></p>
         </div>
       </section>
       <EkbContext />

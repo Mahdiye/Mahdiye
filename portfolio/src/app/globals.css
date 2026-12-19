@@ -450,14 +450,25 @@ button.action-link { cursor: pointer; }
 .video-transcript summary:hover { color: var(--accent); text-decoration: underline; }
 .video-transcript p { max-width: 62ch; }
 .evidence-caption { margin-top: 0.8rem; border-inline-start: 2px solid var(--primary); padding-inline-start: 0.8rem; max-width: 75ch; font-size: 0.875rem; line-height: 1.5; color: var(--muted-foreground); }
-.cs-token-model {
+.cs-pattern-board, .cs-review-board {
   padding: clamp(1rem, 3vw, 2rem);
   border: 1px solid var(--border);
   border-radius: var(--surface-radius);
   background: var(--muted);
 }
-.cs-token-model__steps { display: grid; gap: 2rem; margin-top: 0.9rem; }
-.cs-token-model__step {
+.cs-pattern-board {
+  display: grid;
+  justify-content: center;
+  align-items: start;
+  gap: clamp(1rem, 4vw, 3.5rem);
+}
+.cs-pattern-board img { max-width: 351px; height: auto; }
+.cs-pattern-board__guidance { margin-top: 0.75rem; }
+.cs-pattern-board__guidance div { padding-block: 0.75rem; border-top: 1px solid var(--border); }
+.cs-pattern-board__guidance dt { font-weight: 650; }
+.cs-pattern-board__guidance dd { margin-top: 0.25rem; color: var(--muted-foreground); }
+.cs-review-board__steps { display: grid; gap: 2rem; margin-top: 0.9rem; }
+.cs-review-board__step {
   position: relative;
   display: grid;
   align-content: start;
@@ -469,9 +480,9 @@ button.action-link { cursor: pointer; }
   color: var(--muted-foreground);
   font-size: 0.875rem;
 }
-.cs-token-model__step strong { color: var(--foreground); font-size: 1rem; overflow-wrap: anywhere; }
-.cs-token-model__role { color: var(--accent); font-weight: 650; }
-.cs-token-model__connector {
+.cs-review-board__step strong { color: var(--foreground); font-size: 1rem; overflow-wrap: anywhere; }
+.cs-review-board__role { color: var(--accent); font-weight: 650; }
+.cs-review-board__connector {
   position: absolute;
   bottom: -1.6rem;
   left: calc(50% - 9px);
@@ -492,8 +503,9 @@ button.action-link { cursor: pointer; }
 }
 
 @media (min-width: 48rem) {
-  .cs-token-model__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cs-token-model__connector { inset: calc(50% - 9px) -1.6rem auto auto; transform: none; }
+  .cs-pattern-board { grid-template-columns: minmax(0, 351px) minmax(0, 31rem); }
+  .cs-review-board__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cs-review-board__connector { inset: calc(50% - 9px) -1.6rem auto auto; transform: none; }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-details__inner { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
   .case-focus__text { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); }

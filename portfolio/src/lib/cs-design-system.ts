@@ -1,13 +1,15 @@
+import { featuredJournalCards } from "./ekb-discovery";
 import type { Project } from "./projects";
+import { projectHref, sitePath } from "./site-path";
 
 export const csDesignSystem = {
   slug: "cs-design-system",
   name: "CS Design System",
-  area: "Token architecture",
-  title: "Design tokens that explain what they’re for",
-  description: "How I explored naming and organizing design tokens so their purpose would be clearer to designers and to AI tools.",
-  role: "Design token research and architecture exploration",
-  scope: "Figma · Token naming, structure and AI-assisted review",
+  area: "Design system evolution",
+  title: "Evolving a production design system for AI-assisted design",
+  description: "I co-led the Egyptian Knowledge Bank design system and helped evolve its approach in CS, with clearer token names and component descriptions for designers and AI tools.",
+  role: "EKB design system co-lead; token research, documentation and AI-assisted review for CS",
+  scope: "Figma libraries, token semantics and component usage",
   tags: ["design-systems", "Design Tokens", "Systems Thinking", "AI-Assisted Design", "ai"],
   cover: "cs-tokens",
   format: "Case study",
@@ -15,40 +17,54 @@ export const csDesignSystem = {
   sections: [
     {
       id: "original-exploration",
-      label: "Original exploration",
-      heading: "Start with what a name needs to tell you",
+      label: "EKB → CS",
+      heading: "Keep the design language. Make its rules easier to find.",
       paragraphs: [
-        "I studied how designers structure and name tokens, using YouTube tutorials and established design systems. Untitled UI was one of my references. I wanted to understand how to name a token so you can tell where to use it without knowing its current value.",
-        "I also wanted to see whether the structure made sense to an AI tool. I used AI iteratively to review my tokens and surface potential issues. That was a way to get feedback on the structure, not proof that the tokens were correct or that an AI could use them reliably.",
+        "EKB already had a production design system for academic publishing. CS came later and built on a similar design-system approach. The focus shifted from making patterns reusable to also making their purpose explicit enough that an AI tool would not have to infer it from appearance.",
+        "I studied how other designers structure and name tokens through YouTube tutorials and established systems, including Untitled UI. In CS, we added component descriptions to explain intended use, and I used AI iteratively to review token structure and naming. That work made the system’s rules the focus, rather than a new visual identity.",
       ],
-      links: [{ label: "See the Untitled UI color reference", href: "https://www.untitledui.com/components/color-styles" }],
+      links: [{ label: "Explore the original EKB product work", href: sitePath("/work/ekb/") }],
     },
     {
-      id: "token-model",
-      label: "Portfolio example",
-      heading: "Separate the value from the reason to use it",
+      id: "component-guidance",
+      label: "Component deep dive",
+      heading: "Quick View is for checking, not editing",
       paragraphs: [
-        "A palette entry tells you which color it holds. A semantic token tells you what job that color does. In the example below, the button uses a role for primary actions. If the palette changes, the role can point to a different value without the button having to choose a new color.",
-        "I’d start with a shared role and add a button-specific token only if that component needed to change independently. Another layer can make overrides safer, but it also gives designers another name to learn and another reference to trace.",
+        "In EKB Super Admin, the journal list lets administrators scan for delays. Quick View explains the schedule without taking them out of the list. Editing belongs in Journal Details. Keeping the full schedule off the table saves space, but comparing delayed-issue counts means opening individual previews.",
+        "A description that only says “side panel” misses that distinction. The example below documents when to use the pattern and when to choose another one. It also keeps journal availability separate from publication timing: a journal can be Enabled and Significantly Delayed at the same time.",
       ],
-      links: [{ label: "Compare how Adobe Spectrum separates token roles", href: "https://spectrum.adobe.com/page/design-tokens" }],
-      illustration: "cs-token-model",
+      links: [{ label: "Watch the EKB journal management walkthrough", href: `${projectHref("ekb-super-admin")}#journal-list` }],
+      illustration: "cs-quick-view",
+    },
+    {
+      id: "ai-review",
+      label: "AI review",
+      heading: "Ask for evidence, not a redesign",
+      paragraphs: [
+        "In the original work I used AI as a second reader for my tokens, asking it to flag unclear structure or naming. For a repeatable review, I’d give it a screen, the approved component and token references, and the expected states. For example, “Delayed” describes the publication schedule; a matching color alone is not a reason to reuse an availability token.",
+        "I’d ask the reviewer to distinguish a system violation from a UX suggestion or a question it cannot verify. A designer checks the evidence and approves any change. An AI tool can suggest a correction; it doesn’t publish to the library.",
+      ],
+      illustration: "cs-review-loop",
     },
     {
       id: "design-to-code",
       label: "Proposed validation",
-      heading: "Trace one component before expanding the system",
+      heading: "Validate a pattern in the product, not just in Figma",
       paragraphs: [
-        "I’d start with one button in a product flow. For each state, I’d trace its foreground, background and focus indicator back through the Figma variables, then verify the resolved contrast in each supported mode. I’d also check keyboard focus and disabled behavior in code; contrast alone can’t validate either.",
-        "For handoff, I’d map the verified semantic names to CSS custom properties and compare the computed styles with Figma. AI can flag ambiguous names or references for review, but the variable bindings and rendered component are what I’d use to confirm them.",
+        "EKB’s Featured Journals shows Arabic and English content in the same grid. That’s a reason to test mixed-direction text and long titles, not evidence that the whole layout supports RTL. I’d verify wrapping, reading and focus order, and which icons should mirror in actual English and Arabic views at supported widths.",
+        "On the admin side, I’d start by tracing a publication status from its Figma variable to its rendered style. Then I’d check contrast, whether the text carries the meaning without color, and how Quick View opens and closes by keyboard. Version the guidance only after those checks pass.",
       ],
+      images: [{
+        ...featuredJournalCards,
+        caption: "EKB product context: Featured Journals displays Arabic and English titles in one grid. This does not demonstrate a mirrored layout or CS component bindings.",
+      }],
     },
     {
       id: "evidence",
       label: "Evidence and limits",
-      heading: "What this case study can show",
+      heading: "What changed, and what still needs proof",
       paragraphs: [
-        "This case study documents my token research and AI-assisted review. The diagram is new and uses example names; it isn’t an export from CS. The original bindings, component states and product applications haven’t been independently verified here, so I’m not claiming production adoption, accessibility conformance or measured impact.",
+        "The original CS work added guidance for AI tools and used AI feedback during token review. The EKB screens show the product context; the Quick View documentation example and review workflow are new portfolio examples, not published CS specifications. Without the source library and validation results, this case study does not claim library parity, WCAG conformance or measured gains from AI.",
       ],
     },
   ],
