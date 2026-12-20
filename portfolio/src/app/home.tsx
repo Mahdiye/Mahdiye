@@ -9,7 +9,6 @@ export default function Home() {
   const items = projects.map((project, index) => ({
     slug: project.slug,
     tags: project.tags,
-    featured: project.featured,
     preview: <ProjectPreview project={project} priority={index === 0} />,
   }));
 

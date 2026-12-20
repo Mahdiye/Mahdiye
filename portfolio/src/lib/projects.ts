@@ -72,7 +72,6 @@ export type Project = {
   sections?: readonly ProjectSection[];
   collaboration?: string;
   links?: readonly ProjectLink[];
-  featured?: boolean;
   draft?: boolean;
 };
 
@@ -91,13 +90,12 @@ export const superAdmin = {
   format: "Case study",
   scope: "Dashboard, journal management, publisher hierarchy, journal creation, navigation and reporting",
   collaboration: ekbCollaboration,
-  featured: true,
 } satisfies Project;
 
 export const projects: readonly Project[] = [
   superAdmin,
-  gokiSpaces,
   adaptiveLearning,
+  gokiSpaces,
   csDesignSystem,
   ekbDiscovery,
   {
