@@ -3,7 +3,6 @@ import { ProjectPreview } from "@/components/project-preview";
 import { SelectedWork } from "@/components/selected-work";
 import { portfolio } from "@/lib/portfolio";
 import { projects } from "@/lib/projects";
-import { projectHref, sitePath } from "@/lib/site-path";
 
 export default function Home() {
   const items = projects.map((project, index) => ({
@@ -17,17 +16,21 @@ export default function Home() {
       <section className="shell" aria-labelledby="home-title">
         <div className="home-intro">
           <div className="home-intro__main">
-            <p className="home-kicker">Senior product designer · 8+ years</p>
-            <h1 id="home-title">Making complex work easier to navigate.</h1>
-            <p className="home-intro__proof">I design tools for people who run journals, teach courses and manage properties. My work starts with a practical question: what does this person need to decide next?</p>
+            <p className="home-kicker">Senior product designer</p>
+            <h1 id="home-title">Designing tools for <em>publishers and learners.</em></h1>
+            <p className="home-intro__proof">I redesign complex publishing workflows, build design systems, and prototype ways AI can help people learn.</p>
             <div className="home-intro__actions">
               <a className="action-link" href="#work">Explore selected work <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
           </div>
-          <figure className="home-fieldnote">
-            <img src={sitePath("/work-media/ekb-super-admin/quick-view.png")} width="351" height="267" alt="Journal preview showing the expected issue date, delay and publication frequency." />
-            <figcaption><a href={`${projectHref("ekb-super-admin")}#journal-list`}>Inside EKB: check a publishing delay without leaving the journal list.</a></figcaption>
-          </figure>
+          <div className="home-intro__experience">
+            <p><strong>8+</strong> years in product design</p>
+            <ul aria-label="Areas of focus">
+              <li>Enterprise publishing</li>
+              <li>AI-powered learning</li>
+              <li>Design systems</li>
+            </ul>
+          </div>
         </div>
       </section>
       <section id="work" className="home-work shell" aria-labelledby="work-title" tabIndex={-1}>
