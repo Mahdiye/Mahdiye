@@ -175,15 +175,20 @@ button.action-link { cursor: pointer; }
   line-height: 0.94;
   text-wrap: pretty;
 }
-.home-fieldnote { max-width: 22rem; justify-self: start; }
-.home-fieldnote img { display: block; width: 100%; height: auto; border-radius: .65rem; }
-.home-fieldnote figcaption { max-width: 35ch; margin-top: .75rem; font-size: .9rem; line-height: 1.55; color: #e1ece1; }
-.home-fieldnote a { text-decoration: underline; text-underline-offset: .22em; }
+.home-intro h1 em { display: block; color: #d3ebca; }
 
 .home-intro__proof { max-width: 47ch; margin-top: clamp(1rem, 2vw, 1.55rem); color: #e1ece1; font-size: clamp(1rem, 1.55vw, 1.15rem); line-height: 1.6; }
 .home-intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.25rem; margin-top: 1.25rem; }
 .home-intro__actions .action-link { border-color: #e8f4dd; background: #e8f4dd; color: var(--foreground); }
 .home-intro__actions .action-link:hover { border-color: #c7e6bd; background: #c7e6bd; }
+.home-intro__experience {
+  padding-block-start: 1.2rem;
+  border-block-start: 1px solid #ffffff47;
+  font-size: 0.9375rem;
+  color: #e1ece1;
+}
+.home-intro__experience strong { margin-inline-end: 0.35rem; color: #d3ebca; font: 400 clamp(2.4rem, 5.5vw, 4.5rem)/0.95 var(--font-display); }
+.home-intro__experience ul { display: none; }
 .hero-contact__actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
 .hero-contact__status { font-size: 0.875rem; overflow-wrap: anywhere; }
 .hero-contact__status:not(:empty) { margin-top: 0.35rem; }
@@ -506,8 +511,10 @@ button.action-link { cursor: pointer; }
 }
 
 @media (min-width: 56rem) {
-  .home-intro { grid-template-columns: minmax(0, 1fr) minmax(15rem, .52fr); align-items: center; }
-  .home-fieldnote { justify-self: end; }
+  .home-intro { grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.33fr); }
+  .home-intro h1 { max-width: none; }
+  .home-intro__experience ul { display: grid; gap: 0.3rem; margin-top: 0.7rem; font-size: 0.8125rem; }
+  .home-intro__experience li + li { border-top: 1px solid #ffffff36; padding-top: 0.3rem; }
   .ekb-overview > .case-focus:first-of-type { display: grid; grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr); gap: 2rem; }
   .ekb-overview > .case-focus:first-of-type .related-projects { margin-top: 0; }
 }
