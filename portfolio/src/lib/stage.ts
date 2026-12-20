@@ -29,6 +29,7 @@ export const stage = {
   cover: mobileDesign,
   introImage: mobileDesign,
   format: "Case study",
+  finding: { text: "We chose Add to List over Buy in the featured feed design. Shoppers could keep the exact item for later, and merchants kept a route from a product demonstration to its listing.", label: "Compare the shopping actions", href: "#video-first" },
   draft: true,
   sections: [
     {

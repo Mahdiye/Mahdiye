@@ -18,6 +18,7 @@ export const adaptiveLearning = {
   collaboration: "Product manager, CTO, R&D, engineering, QA and sales",
   tags: ["ai", "analytics", "discovery", "Web & Mobile"],
   format: "Case study",
+  finding: { text: "Interviews with learners who left the live MVP changed our priorities. We revised the first session to explain where to start and why a recommendation was worth following.", label: "See what the MVP taught us", href: "#mvp-validation" },
   featured: true,
   cover: {
     file: "ai-topic-explorer",

@@ -29,6 +29,10 @@ export default function ProjectPage({ project }: { project: Project }) {
           </p>
         )}
         {!isSuperAdmin && <p className="lead case-header__description">{project.description}</p>}
+        <div className="case-finding">
+          <p>{project.finding.text}</p>
+          <a className="text-link" href={project.finding.href}>{project.finding.label}</a>
+        </div>
         <dl className="case-facts">
           <div><dt>My role</dt><dd>{project.role}</dd></div>
           {project.scope && <div><dt>Scope</dt><dd>{project.scope}</dd></div>}
@@ -55,11 +59,11 @@ export default function ProjectPage({ project }: { project: Project }) {
           <ProjectEvidence project={project} />
         </section>
       )}
-      {project.sections?.map(({ id, label, heading, paragraphs, images, links, evidenceLayout, illustration }, index) => (
+      {project.sections?.map(({ id, label, heading, paragraphs, images, links, evidenceLayout, illustration }) => (
         <section key={id} id={id} className="case-focus case-chapter" data-evidence-layout={evidenceLayout} aria-labelledby={`${id}-title`}>
           <div className="case-focus__text">
             <div>
-              <p className="eyebrow case-chapter__label"><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{label}</p>
+              <p className="eyebrow case-chapter__label">{label}</p>
               <h2 id={`${id}-title`} className="section-title">{heading}</h2>
             </div>
             <div className="lead space-y-4">

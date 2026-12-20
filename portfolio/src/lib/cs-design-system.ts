@@ -22,6 +22,7 @@ export const csDesignSystem = {
   tags: ["design-systems", "Design Tokens", "Systems Thinking", "AI-Assisted Design", "ai"],
   cover: primaryStates,
   format: "Case study",
+  finding: { text: "A button can look right and still use the wrong token. The CS rules give a designer or AI reviewer enough information to explain the difference before handoff.", label: "Follow a worked review", href: "#ai-review" },
   sections: [
     {
       id: "original-exploration",
