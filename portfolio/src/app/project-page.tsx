@@ -5,12 +5,14 @@ import { EkbContext } from "@/components/ekb-context";
 import { ProjectLinks } from "@/components/project-links";
 import { ImageEvidence, ProjectEvidence } from "@/components/project-media";
 import { SuperAdminDecisions, SuperAdminNavigation } from "@/components/super-admin";
+import { ekb } from "@/lib/portfolio";
 import { isEkb, superAdmin, type Project } from "@/lib/projects";
 import { sitePath } from "@/lib/site-path";
 
 export default function ProjectPage({ project }: { project: Project }) {
   const belongsToEkb = isEkb(project);
   const isSuperAdmin = project.slug === superAdmin.slug;
+  const journalCount = isSuperAdmin && ekb.scale.metrics.find(metric => metric.label === "Journals")?.value;
 
   return (
     <article className="shell case-study" data-ekb={belongsToEkb || undefined}>
@@ -25,16 +27,17 @@ export default function ProjectPage({ project }: { project: Project }) {
         <h1 className="display">{project.title}</h1>
         {isSuperAdmin && (
           <p className="lead case-header__description">
-            I redesigned EKB’s admin workspace so each task had a clear home: the main menu, the journal list, or the individual journal record.
+            I redesigned EKB’s administration workspace to simplify journal management, reorganize complex workflows, and make operational information easier to find and interpret.
           </p>
         )}
         {!isSuperAdmin && <p className="lead case-header__description">{project.description}</p>}
+        {journalCount && <p className="ekb-context__source">The <a className="text-link" href={ekb.scale.sourceUrl}>{ekb.scale.sourceLabel}</a> lists <strong>{journalCount} journals</strong> on the platform.</p>}
         <div className="case-finding">
           <p>{project.finding.text}</p>
           <a className="text-link" href={project.finding.href}>{project.finding.label}</a>
         </div>
         <dl className="case-facts">
-          <div><dt>My role</dt><dd>{project.role}</dd></div>
+          <div><dt>My role</dt><dd>{project.role}{project.ownership && <p className="mt-2">{project.ownership}</p>}</dd></div>
           {project.scope && <div><dt>Scope</dt><dd>{project.scope}</dd></div>}
           {project.collaboration && <div><dt>Collaboration</dt><dd>{project.collaboration}</dd></div>}
         </dl>
@@ -81,7 +84,7 @@ export default function ProjectPage({ project }: { project: Project }) {
           {illustration === "cs-review-loop" && <CsReviewLoop />}
         </section>
       ))}
-      {belongsToEkb && <EkbContext />}
+      {belongsToEkb && <EkbContext label={isSuperAdmin ? "Platform context" : undefined} />}
       <section className="case-related" aria-labelledby="case-related-title">
         {belongsToEkb ? (
           <>

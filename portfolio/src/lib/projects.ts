@@ -62,6 +62,7 @@ export type Project = {
   description: string;
   finding: { text: string; label: string; href: string };
   role: string;
+  ownership?: string;
   tags: readonly ProjectTag[];
   cover: "journal-operations" | "editorial" | ProjectImage;
   introImage?: ProjectImage;
@@ -75,21 +76,20 @@ export type Project = {
   draft?: boolean;
 };
 
-const ekbCollaboration = "I worked with management and the development lead to understand requirements, review workflows and refine the designs.";
-
 export const superAdmin = {
   slug: "ekb-super-admin",
   name: "Super Admin",
   area: "Enterprise publishing",
-  title: "Managing journals from the list, not the menu",
+  title: "Rethinking journal administration at scale",
   finding: { text: "The redesign reduced the main menu from 14 entries to nine. Registering a journal now starts beside the journal list; changing a journal starts in its record.", label: "Compare the two menus", href: "#navigation" },
   description: "How I redesigned the tools platform administrators use to manage journals, investigate publishing delays and review performance.",
-  role: "Design lead",
+  role: "Design Lead & Senior Product Designer",
+  ownership: "I set the initial design direction and designed the core Super Admin experience. When a second designer joined, we designed subsequent workflows together and kept the interface consistent.",
   tags: ["ekb", "enterprise", "analytics", "Complex Workflows"],
   cover: "journal-operations",
   format: "Case study",
-  scope: "Dashboard, journal management, publisher hierarchy, journal creation, navigation and reporting",
-  collaboration: ekbCollaboration,
+  scope: "Dashboard and navigation, journal management and publication monitoring, journal creation and publisher assignment, subject management and assignment, and reporting and analytics.",
+  collaboration: "I worked with the product owner to understand legacy decisions and client requirements. During delivery, I reviewed the implementation with developers and worked with them to resolve design issues.",
 } satisfies Project;
 
 export const projects: readonly Project[] = [

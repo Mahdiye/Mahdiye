@@ -1,10 +1,10 @@
 import { ekb } from "@/lib/portfolio";
 
-export function EkbContext() {
+export function EkbContext({ label = "Egyptian Knowledge Bank" }: { label?: string }) {
   return (
     <aside className="ekb-context" aria-label="Egyptian Knowledge Bank platform context">
       <div>
-        <p className="eyebrow">Egyptian Knowledge Bank</p>
+        <p className="eyebrow">{label}</p>
         <p className="ekb-context__intro">{ekb.introduction}</p>
       </div>
       <div>
