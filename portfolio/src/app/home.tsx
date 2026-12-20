@@ -19,7 +19,7 @@ export default function Home() {
           <div className="home-intro__main">
             <p className="home-kicker">Senior Product Designer · Berlin, Germany</p>
             <h1 id="home-title">I start with <em>how people work.</em></h1>
-            <p className="home-intro__proof">I work with product managers and engineers to decide what’s worth changing. At the Egyptian Knowledge Bank, that meant helping journal teams spot publishing delays without opening every journal record.</p>
+            <p className="home-intro__proof">I work with product and engineering teams to understand where people get stuck, decide what’s worth changing, and design workflows that support both user needs and business goals.</p>
             <HeroContact />
           </div>
           <div className="home-intro__experience">
