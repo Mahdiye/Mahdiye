@@ -15,7 +15,8 @@ export default function EKBOverview() {
       <header className="case-header">
         <p className="case-header__type">Project collection <span>Egyptian Knowledge Bank</span></p>
         <h1 className="display">From finding journals to running them.</h1>
-        <p className="lead case-header__description">Four projects for the Egyptian Knowledge Bank, spanning the reader experience, journal administration and editorial workflows.</p>
+        <p className="lead case-header__description">Readers come to EKB to find research. Journal teams come to publish it. I led design for the collection, journal homepages and platform administration, and shared responsibility for the editorial tools and design system.</p>
+        <p className="case-finding">Start with <a className="text-link" href={projectHref("ekb-super-admin")}>Super Admin</a> for the operational work, or <a className="text-link" href={projectHref("ekb-discovery")}>Journal Discovery</a> for the trade-off between reader needs and platform visibility.</p>
       </header>
       <section className="case-focus" aria-labelledby="ekb-projects">
         <h2 id="ekb-projects" className="section-title">EKB projects</h2>

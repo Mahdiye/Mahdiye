@@ -14,7 +14,7 @@ export function ProjectPreview({ project, priority }: { project: Project; priori
           <p className="project-category">{project.area}</p>
         </div>
         <h3><a href={projectHref(project.slug)} className="project-preview__link">{projectLabel(project)}</a></h3>
-        <p className="project-preview__description">{project.description}</p>
+        <p className="project-preview__description">{project.finding.text}</p>
         <p className="project-preview__role">{project.role}</p>
       </div>
       <div className="project-preview__end">

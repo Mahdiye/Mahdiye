@@ -38,6 +38,7 @@ export const pnashr = {
   },
   introImage: preview,
   format: "Case study",
+  finding: { text: "A free 15-minute preview sits beside the paid offer in the redesign. Medical learners can judge an instructor’s teaching before spending money on a course.", label: "See the preview and purchase design", href: "#browse-and-preview" },
   draft: true,
   sections: [
     {

@@ -28,7 +28,7 @@ should not read like a measured case study.
 ## Page patterns
 
 - **Home:** state the focus and experience first. Follow with filterable
-  projects and one featured card in the unfiltered desktop view. Show project
+  projects in two equal columns on desktop and one on mobile. Show project
   format, design contribution and real product visuals. Close with About and
   a clear contact panel.
 - **Project:** introduce the challenge (or prototype direction) and the scope

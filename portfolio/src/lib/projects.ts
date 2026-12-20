@@ -60,6 +60,7 @@ export type Project = {
   area: string;
   title: string;
   description: string;
+  finding: { text: string; label: string; href: string };
   role: string;
   tags: readonly ProjectTag[];
   cover: "journal-operations" | "editorial" | ProjectImage;
@@ -71,7 +72,6 @@ export type Project = {
   sections?: readonly ProjectSection[];
   collaboration?: string;
   links?: readonly ProjectLink[];
-  featured?: boolean;
   draft?: boolean;
 };
 
@@ -81,7 +81,8 @@ export const superAdmin = {
   slug: "ekb-super-admin",
   name: "Super Admin",
   area: "Enterprise publishing",
-  title: "Rethinking journal administration",
+  title: "Managing journals from the list, not the menu",
+  finding: { text: "The redesign reduced the main menu from 14 entries to nine. Registering a journal now starts beside the journal list; changing a journal starts in its record.", label: "Compare the two menus", href: "#navigation" },
   description: "How I redesigned the tools platform administrators use to manage journals, investigate publishing delays and review performance.",
   role: "Design lead",
   tags: ["ekb", "enterprise", "analytics", "Complex Workflows"],
@@ -89,12 +90,12 @@ export const superAdmin = {
   format: "Case study",
   scope: "Dashboard, journal management, publisher hierarchy, journal creation, navigation and reporting",
   collaboration: ekbCollaboration,
-  featured: true,
 } satisfies Project;
 
 export const projects: readonly Project[] = [
   superAdmin,
   adaptiveLearning,
+  gokiSpaces,
   csDesignSystem,
   ekbDiscovery,
   {
@@ -102,6 +103,7 @@ export const projects: readonly Project[] = [
     name: "Editorial & Journal Administration",
     area: "Editorial workflows",
     title: "Editorial & Journal Administration",
+    finding: { text: "Editors, technical editors and page designers work on the same manuscript at different stages. Their workspaces surface the actions each role owns.", label: "See the responsibilities I designed for", href: "#project-focus" },
     description: "Role-specific publishing tools for editors, journal administrators and page designers.",
     role: "Product designer across selected workflows and design system co-lead",
     tags: ["ekb", "enterprise", "design-systems", "Complex Workflows"],
@@ -117,7 +119,6 @@ export const projects: readonly Project[] = [
     },
   },
   ekbJournalHomepage,
-  gokiSpaces,
   stage,
   pnashr,
 ];
