@@ -3,9 +3,9 @@ import { useState } from "react";
 import { sitePath } from "@/lib/site-path";
 
 const reviewSteps = [
-  { role: "Input", name: "Supply approved references", note: "Include the screen, component spec, token bindings and expected state." },
-  { role: "AI review", name: "Classify each finding", note: "Separate a rule violation, a UX suggestion and a question that needs evidence." },
-  { role: "Designer review", name: "Verify before changing", note: "Check the evidence, approve the correction and decide whether to publish." },
+  { role: "Candidate binding", name: "Direct to the palette", note: "This example binds the Primary fill to brand/primary/500. In Light mode it matches the approved button exactly." },
+  { role: "AI reading", name: "Correct color, wrong binding", note: "The CS fill role resolves to brand/primary/400 in Dark. A direct binding to 500 bypasses that switch." },
+  { role: "Designer check", name: "Restore the semantic role", note: "Inspect the fill binding in Figma. If it points directly to 500, bind it to bg/brand/primary/solid/base and check both modes." },
 ] as const;
 
 const colorModes = [
@@ -72,8 +72,8 @@ export function CsReviewLoop() {
   return (
     <figure className="project-evidence">
       <div className="cs-review-board">
-        <p className="eyebrow">Proposed workflow · AI-assisted QA</p>
-        <ol className="cs-review-board__steps" role="list" aria-label="Proposed review steps">
+        <p className="eyebrow">Worked example · Primary button fill</p>
+        <ol className="cs-review-board__steps" role="list" aria-label="Example binding review">
           {reviewSteps.map(({ role, name, note }, index) => (
             <li key={role} className="cs-review-board__step">
               <span className="cs-review-board__role">{role}</span>
@@ -85,7 +85,7 @@ export function CsReviewLoop() {
         </ol>
       </div>
       <figcaption className="evidence-caption">
-        Record the issue, evidence, severity, affected component or token, recommended correction and whether designer approval is required.
+        Created for this case study using the documented CS aliases. The candidate is hypothetical; the original library button uses the semantic role.
       </figcaption>
     </figure>
   );
