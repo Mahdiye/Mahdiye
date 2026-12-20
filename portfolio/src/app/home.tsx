@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { HeroContact } from "@/components/hero-contact";
 import { ProjectPreview } from "@/components/project-preview";
 import { SelectedWork } from "@/components/selected-work";
 import { portfolio } from "@/lib/portfolio";
@@ -16,18 +17,16 @@ export default function Home() {
       <section className="shell" aria-labelledby="home-title">
         <div className="home-intro">
           <div className="home-intro__main">
-            <p className="home-kicker">Senior product designer</p>
-            <h1 id="home-title">Designing tools for <em>publishers and learners.</em></h1>
-            <p className="home-intro__proof">I redesign complex publishing workflows, build design systems, and prototype ways AI can help people learn.</p>
-            <div className="home-intro__actions">
-              <a className="action-link" href="#work">Explore selected work <ArrowDown size={16} aria-hidden="true" /></a>
-            </div>
+            <p className="home-kicker">Senior Product Designer · Berlin, Germany</p>
+            <h1 id="home-title">I start with <em>how people work.</em></h1>
+            <p className="home-intro__proof">I work with product managers and engineers to decide what’s worth changing. At the Egyptian Knowledge Bank, that meant helping journal teams spot publishing delays without opening every journal record.</p>
+            <HeroContact />
           </div>
           <div className="home-intro__experience">
             <p><strong>8+</strong> years in product design</p>
             <ul aria-label="Areas of focus">
-              <li>Enterprise publishing</li>
-              <li>AI-powered learning</li>
+              <li>Enterprise workflows</li>
+              <li>AI interaction design</li>
               <li>Design systems</li>
             </ul>
           </div>
@@ -40,7 +39,7 @@ export default function Home() {
         <div className="shell home-details__inner">
           <section id="about" aria-labelledby="about-title" tabIndex={-1}>
             <p className="home-kicker">About me</p>
-            <h2 id="about-title">I start with how people work today.</h2>
+            <h2 id="about-title">My work in publishing and learning</h2>
             <p>At Notion Wave, I led design for EKB’s admin workspace, journal discovery and journal homepages, and co-led the design system. I worked with management and the development lead to understand existing workflows and review the designs.</p>
             <p>At Lernito, learners in moderated sessions understood our recommendations, but few finished the flow on their own. Interviews with people who stopped helped us rethink onboarding. That distinction matters to me: a promising prototype and a useful product aren’t always the same thing.</p>
           </section>
