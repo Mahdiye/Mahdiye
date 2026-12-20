@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Copy, MessageCircle } from "lucide-react";
+import { ArrowDown, Copy } from "lucide-react";
 import { portfolio } from "@/lib/portfolio";
 
 export function HeroContact() {
@@ -16,19 +16,16 @@ export function HeroContact() {
 
   return (
     <div className="hero-contact">
-      <div className="hero-contact__actions">
-        <button type="button" className="action-link action-link--secondary" onClick={copyEmail}>
+      <div className="home-intro__actions">
+        <a className="action-link" href="#work">View selected work <ArrowDown size={16} aria-hidden="true" /></a>
+        <button type="button" className="hero-contact__copy" onClick={copyEmail}>
           <Copy size={16} aria-hidden="true" />
-          Email
+          Copy email
         </button>
-        <a className="action-link action-link--secondary" href={portfolio.whatsApp}>
-          <MessageCircle size={16} aria-hidden="true" />
-          WhatsApp
-        </a>
       </div>
       <p className="hero-contact__status" role="status">
         {status === "copied" && "Email copied"}
-        {status === "failed" && <>Couldn’t copy. Email: <a className="text-link" href={`mailto:${portfolio.email}`}>{portfolio.email}</a></>}
+        {status === "failed" && <>Couldn’t copy. Email: <a className="underline" href={`mailto:${portfolio.email}`}>{portfolio.email}</a></>}
       </p>
     </div>
   );

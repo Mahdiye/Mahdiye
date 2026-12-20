@@ -188,8 +188,8 @@ button.action-link { cursor: pointer; }
   color: #e1ece1;
 }
 .home-intro__experience strong { margin-inline-end: 0.35rem; color: #d3ebca; font: 400 clamp(2.4rem, 5.5vw, 4.5rem)/0.95 var(--font-display); }
-.home-intro__experience ul { display: none; }
-.hero-contact__actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.home-intro__experience ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .7rem; font-size: .8125rem; }
+.hero-contact__copy { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 .hero-contact__status { font-size: 0.875rem; overflow-wrap: anywhere; }
 .hero-contact__status:not(:empty) { margin-top: 0.35rem; }
 
