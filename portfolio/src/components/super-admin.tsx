@@ -14,9 +14,9 @@ const sections = [
 ] as const;
 
 const navigationChanges = [
-  ["Add a New Journal and List of Journals were separate links", "Add Journal sits beside the list in Journal Management"],
-  ["Subjects and Assign Journals to Subjects were both top-level links", "Subjects stays in the main menu; assignments move to Journal Details → Subjects"],
-  ["Reporting was split across several menu entries", "Reports & Analytics gives analytics topics a shared home"],
+  ["Add a journal", "Add a New Journal and List of Journals were separate menu links.", "Add Journal sits beside the list in Journal Management."],
+  ["Find a report", "Reporting was split across several menu entries.", "Reports & Analytics groups reports by topic."],
+  ["Assign a subject", "Subjects and Assign Journals to Subjects were both in the main menu.", "Subjects stays in the menu. Assignments move to Journal Details → Subjects."],
 ];
 
 export function SuperAdminNavigation() {
@@ -44,12 +44,14 @@ function Decision({ id, title, children, visual }: {
   );
 }
 
-function CaseStudyVideo({ name, caption, transcript }: {
+function CaseStudyVideo({ name, title, descriptionLabel, caption, transcript }: {
+  descriptionLabel: string;
+  title: string;
   name: string;
   caption: string;
   transcript: string;
 }) {
-  return <VideoEvidence transcriptOpen video={{
+  return <VideoEvidence title={title} descriptionLabel={descriptionLabel} video={{
     file: `${mediaDirectory}/${name}.mp4`,
     poster: `${mediaDirectory}/${name}.webp`,
     caption,
@@ -59,25 +61,26 @@ function CaseStudyVideo({ name, caption, transcript }: {
 
 function NavigationComparison() {
   return (
-    <figure className="rounded-2xl border border-border bg-card p-3 sm:p-5">
-      <table className="w-full table-fixed border-separate border-spacing-1 text-left text-sm sm:border-spacing-2">
-        <thead>
-          <tr>
-            <th scope="col" className="px-2 py-1 sm:px-3">Before</th>
-            <th scope="col" className="w-[53%] px-2 py-1 text-accent sm:px-3">After</th>
-          </tr>
-        </thead>
-        <tbody>
-          {navigationChanges.map(([before, after]) => (
-            <tr key={before}>
-              <td className="rounded-lg bg-[#f4f2f5] p-2 align-top wrap-break-word sm:p-3">{before}</td>
-              <td className="rounded-lg bg-muted p-2 align-top wrap-break-word sm:p-3">{after}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <figcaption className="mt-2 px-2 pb-1 text-sm text-muted-foreground">Where each task starts before and after the redesign.</figcaption>
-    </figure>
+    <div className="menu-comparison">
+      <CaseStudyVideo
+        name="journal-navigation"
+        descriptionLabel="Read the menu walkthrough"
+        title="Navigation · From 14 menu items to nine"
+        caption="Watch Add Journal move beside the list and four reporting topics appear under Reports & Analytics."
+        transcript="The old menu shows 14 entries, including separate report links. In the new menu, Add Journal appears above the journal list. Reports & Analytics expands to show Performance, Articles, Submissions and AI Usage. Audit Logs sits under System Administration."
+      />
+      <h3>Where the tasks moved</h3>
+      <p>The first two changes are shown in the animation. Assigning a subject follows the same rule for a single journal.</p>
+      <ul className="menu-changes">
+        {navigationChanges.map(([task, before, after]) => (
+          <li key={task}>
+            <h4>{task}</h4>
+            <p><strong>Before</strong>{before}</p>
+            <p><strong>After</strong>{after}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -101,6 +104,8 @@ function JournalWalkthrough() {
         <div className="[&>.project-evidence]:mt-0">
           <CaseStudyVideo
             name="journal-list-quick-view"
+            descriptionLabel="Read the Quick View walkthrough"
+            title="Journal list · Checking a delay in Quick View"
             caption="Spot a delay and open Quick View without leaving the directory."
             transcript="The Journal List shows Significantly Delayed under Publish Info, separate from Enabled under Status. Quick View opens alongside the list to show more about the selected journal."
           />
@@ -112,6 +117,8 @@ function JournalWalkthrough() {
       </div>
       <CaseStudyVideo
         name="journal-details"
+        descriptionLabel="Read the Journal Details walkthrough"
+        title="Journal details · Editing a journal record"
         caption="Journal Details opens the editable record."
         transcript="The record opens on General Info, with tabs for Subjects, Publisher, and Settings & Permissions. The walkthrough shows the contact fields in General Info and selected controls in Settings & Permissions."
       />
@@ -183,16 +190,7 @@ function ReportingNavigationComparison() {
 export function SuperAdminDecisions() {
   return (
     <>
-      <Decision id="navigation" title="Put actions where the work happens" visual={
-        <>
-          <NavigationComparison />
-          <CaseStudyVideo
-            name="journal-navigation"
-            caption="The navigation comparison shows 14 top-level items reorganized into nine."
-            transcript="Add Journal moves beside the Journal List. Reports & Analytics groups Performance, Articles, Submissions and AI Usage. Audit Logs sits under System Administration."
-          />
-        </>
-      }>
+      <Decision id="navigation" title="Put actions where the work happens" visual={<NavigationComparison />}>
         <p>The legacy menu gave similar prominence to workspaces, occasional actions and reporting tools. Opening the journal directory, adding a journal and choosing a report all started at the same level.</p>
         <p>I kept shared destinations in the main menu and moved actions closer to what they affected: the journal collection or a single record.</p>
       </Decision>

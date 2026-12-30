@@ -1,10 +1,8 @@
 import { Signature } from "@/components/signature";
-import { ArrowUpRight } from "lucide-react";
-import { HeroContact } from "@/components/hero-contact";
+import { Contact, HeroContact } from "@/components/hero-contact";
 import { LabConcepts } from "@/components/lab-concepts";
 import { ProjectPreview } from "@/components/project-preview";
 import { SelectedWork } from "@/components/selected-work";
-import { portfolio } from "@/lib/portfolio";
 import { projects } from "@/lib/projects";
 
 export default function Home() {
@@ -22,7 +20,7 @@ export default function Home() {
           <div className="home-intro__main">
             <p className="home-kicker">Senior Product Designer</p>
             <h1 id="home-title">I care about how products work, <em>down to the details.</em></h1>
-            <p className="home-intro__proof">I start with how people work and what the business needs. With product managers and engineers, I identify where people get stuck, weigh the trade-offs and decide what to change first.</p>
+            <p className="home-intro__proof">Where do people get stuck? What does that mean for the business? I work with product managers and engineers to answer both questions and decide what to change first.</p>
             <HeroContact />
           </div>
           <Signature />
@@ -41,22 +39,7 @@ export default function Home() {
             <p>At Lernito, learners in moderated sessions understood our recommendations, but few finished the flow on their own. Interviews with people who stopped helped us rethink onboarding. That distinction matters to me: a promising prototype and a useful product aren’t always the same thing.</p>
             <p>I like working with people who make it easy to ask hard questions.</p>
           </section>
-          <section id="contact" aria-labelledby="contact-title" tabIndex={-1}>
-            <p className="home-kicker">Contact</p>
-            <h2 id="contact-title">Have a product team in mind?</h2>
-            <p>I’d welcome a conversation about senior product design roles, especially where research, interaction design and shared systems meet.</p>
-            <a className="text-link contact-email" href={`mailto:${portfolio.email}`}>{portfolio.email}<ArrowUpRight size={16} aria-hidden="true" /></a>
-            <ul className="contact-links" aria-label="Contact channels">
-              <li><a className="text-link" href={portfolio.linkedIn}>LinkedIn</a></li>
-              <li><a className="text-link" href={portfolio.telegram}>Telegram</a></li>
-              <li><a className="text-link" href={portfolio.whatsApp}>WhatsApp</a></li>
-            </ul>
-            <h3 className="profile-heading" id="profiles-title">Design and code</h3>
-            <ul className="contact-links" aria-labelledby="profiles-title">
-              <li><a className="text-link" href={portfolio.dribbble}>Dribbble</a></li>
-              <li><a className="text-link" href={portfolio.gitHub}>GitHub</a></li>
-            </ul>
-          </section>
+          <Contact />
         </div>
       </div>
     </>

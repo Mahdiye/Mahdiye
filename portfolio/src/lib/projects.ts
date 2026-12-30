@@ -52,6 +52,7 @@ type ProjectSection = {
   paragraphs: readonly string[];
   images?: readonly ProjectImage[];
   evidenceLayout?: "split";
+  afterIllustration?: string;
   illustration?: "cs-input-explorer" | "cs-token-trace" | "cs-button-explorer" | "cs-review-loop";
   links?: readonly ProjectLink[];
 };

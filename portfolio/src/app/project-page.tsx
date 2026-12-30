@@ -54,7 +54,7 @@ export default function ProjectPage({ project }: { project: Project }) {
           <ProjectEvidence project={project} />
         </section>
       )}
-      {project.sections?.map(({ id, label, heading, paragraphs, images, links, evidenceLayout, illustration }) => (
+      {project.sections?.map(({ id, label, heading, paragraphs, images, links, evidenceLayout, illustration, afterIllustration }) => (
         <section key={id} id={id} className="case-focus case-chapter" data-evidence-layout={evidenceLayout} aria-labelledby={`${id}-title`}>
           <div className="case-focus__text">
             <div>
@@ -75,6 +75,7 @@ export default function ProjectPage({ project }: { project: Project }) {
           {illustration === "cs-token-trace" && <CsTokenTrace />}
           {illustration === "cs-button-explorer" && <CsButtonExplorer />}
           {illustration === "cs-review-loop" && <CsReviewLoop />}
+          {afterIllustration && <p className="lead mt-6">{afterIllustration}</p>}
         </section>
       ))}
       {belongsToEkb && <EkbContext />}

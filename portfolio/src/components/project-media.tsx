@@ -1,5 +1,5 @@
 import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useId, useEffect, useRef, useState } from "react";
 import { publicAsset, type Project, type ProjectImage, type ProjectVideo } from "@/lib/projects";
 
 export function ProjectPicture({ image, priority = false, decorative = false }: {
@@ -108,7 +108,8 @@ function CoverEvidence({ project }: { project: Project }) {
   );
 }
 
-export function VideoEvidence({ video, transcriptOpen = false }: { video: ProjectVideo; transcriptOpen?: boolean }) {
+export function VideoEvidence({ video, title, descriptionLabel }: { video: ProjectVideo; title?: string; descriptionLabel?: string }) {
+  const descriptionId = useId();
   const player = useRef<HTMLVideoElement>(null);
   const userInteracted = useRef(false);
   const [enhanced, setEnhanced] = useState(false);
@@ -147,6 +148,7 @@ export function VideoEvidence({ video, transcriptOpen = false }: { video: Projec
 
   return (
     <figure className="project-evidence">
+      {title && <h3 className="video-heading">{title}</h3>}
       <div className="project-player">
         <video
           ref={player}
@@ -156,7 +158,8 @@ export function VideoEvidence({ video, transcriptOpen = false }: { video: Projec
           muted
           preload="none"
           poster={publicAsset(video.poster)}
-          aria-label={video.caption}
+          aria-label={title ?? video.caption}
+          aria-describedby={descriptionId}
           className="project-video"
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
@@ -167,7 +170,7 @@ export function VideoEvidence({ video, transcriptOpen = false }: { video: Projec
           <a href={publicAsset(video.file)}>Download the recording</a>
         </video>
         {enhanced && !video.captionsFile && (
-          <button type="button" className="project-player__toggle" onClick={togglePlayback} aria-label={`${playing ? "Pause" : "Play"} video: ${video.caption}`}>
+          <button type="button" className="project-player__toggle" onClick={togglePlayback} aria-label={`${playing ? "Pause" : "Play"} video: ${title ?? video.caption}`}>
             <span className="project-player__chip">
               {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
               {playing ? "Pause" : "Play"}
@@ -176,9 +179,9 @@ export function VideoEvidence({ video, transcriptOpen = false }: { video: Projec
         )}
       </div>
       <figcaption className="evidence-caption">{video.caption}</figcaption>
-      <details open={transcriptOpen || undefined} className="video-transcript">
-        <summary className={transcriptOpen ? "text-sm font-semibold" : undefined}>Video transcript</summary>
-        <p className={transcriptOpen ? "text-sm leading-relaxed text-muted-foreground" : undefined}>{video.transcript}</p>
+      <details className="video-transcript">
+        <summary>{descriptionLabel ?? "Video transcript"}</summary>
+        <p id={descriptionId}>{video.transcript}</p>
       </details>
     </figure>
   );

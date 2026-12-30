@@ -81,6 +81,7 @@ export const csDesignSystem = {
         "Here’s a check I’d ask it to run. Which fill belongs on a focused Primary button? The answer depends on the surface, even when the size and hierarchy stay the same.",
       ],
       illustration: "cs-review-loop",
+      afterIllustration: "I’d give the AI reviewer three examples. One button uses the correct token, one uses the wrong token, and one is a screenshot with no token data. I’d check whether it catches the mismatch, avoids flagging the correct button and asks for the missing binding before making a judgment.",
     },
     {
       id: "design-to-code",
@@ -89,6 +90,7 @@ export const csDesignSystem = {
       paragraphs: [
         "First, submit an invalid address and tab back into the field. I’d check that the address is preserved, the focus indicator is visible and a screen reader associates the correction with the field.",
         "Then submit a valid address. In Figma, the medium Primary button goes from 173 to 155 px wide while staying 40 px tall. I’d check whether the neighboring action moves, whether progress is announced and whether a second submission is prevented.",
+        "I’d repeat both checks in English and Arabic. When the layout switches to right-to-left, I’d check that the error message stays with its field, the label still fits and the keyboard follows the order of the form.",
       ],
       images: [primaryStates],
     },
