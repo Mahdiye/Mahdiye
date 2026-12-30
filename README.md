@@ -2,11 +2,15 @@
 
 [View my product design portfolio](https://mahdiye.github.io/Mahdiye/)
 
-### Vibe Coding Lab · Sorting on a small screen
+### Vibe Coding Lab
 
-When a table turns into a mobile list, how do you keep the sort order visible? I recreated one interaction with fictional stories in React and TypeScript. Try sorting by ID and watch where #9 lands.
+I use AI-assisted coding to turn design decisions into working React prototypes. The sorting demo recreates one interaction from my product work. The other four are concepts I built for the lab with fictional data.
 
-[Try the demo](https://mahdiye.github.io/vibe-coding-lab/) · [View the code and how I used AI](https://github.com/Mahdiye/vibe-coding-lab) · [Watch the 18-second video](https://mahdiye.github.io/vibe-coding-lab/mobile-sorting.mp4)
+[![Five interactive prototypes by Mahdieh Hosseini Zadeh](https://raw.githubusercontent.com/Mahdiye/vibe-coding-lab/main/public/lab.png)](https://mahdiye.github.io/vibe-coding-lab/)
+
+[Mobile sorting](https://mahdiye.github.io/vibe-coding-lab/#sorting) · [AI review](https://mahdiye.github.io/vibe-coding-lab/#ai-review) · [Team access](https://mahdiye.github.io/vibe-coding-lab/#team-access) · [Color contrast](https://mahdiye.github.io/vibe-coding-lab/#contrast) · [Cinema seats](https://mahdiye.github.io/vibe-coding-lab/#cinema)
+
+[View the code, tests and design decisions](https://github.com/Mahdiye/vibe-coding-lab) · [Watch the mobile sorting demo](https://mahdiye.github.io/vibe-coding-lab/mobile-sorting.mp4)
 
 <!--
 **Mahdiye/Mahdiye** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.

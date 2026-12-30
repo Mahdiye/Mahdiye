@@ -105,7 +105,7 @@ export function MobileSortDemo({ standalone = false }: { standalone?: boolean })
   return (
     <section className="shell sort-demo" id="vibe-coding" aria-labelledby="sort-title" tabIndex={-1}>
       <div className="sort-demo__copy">
-        <p className="home-kicker">Vibe coding · Interactive prototype</p>
+        <p className="home-kicker">Vibe Coding Lab · 1 of 5</p>
         <Heading id="sort-title">Sorting on a <em>small screen</em></Heading>
         <p>On mobile, the list lost its column headers. How could people tell which way it was sorted?</p>
         <p>I used AI to help code a menu that shows the current order even when closed. I also made sorting by ID follow the numbers people see on screen.</p>
@@ -113,7 +113,7 @@ export function MobileSortDemo({ standalone = false }: { standalone?: boolean })
         <p className="sort-demo__note">I recreated this interaction with fictional stories to keep the original project private.</p>
         <div className="sort-demo__links">
           <a className="text-link" href="https://github.com/Mahdiye/vibe-coding-lab">Code and AI workflow ↗</a>
-          <a className="text-link" href="https://mahdiye.github.io/vibe-coding-lab/">Open standalone demo ↗</a>
+          <a className="text-link" href="https://mahdiye.github.io/vibe-coding-lab/">Explore all five ↗</a>
         </div>
       </div>
       <div className="sort-demo__stage">
