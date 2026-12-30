@@ -31,3 +31,17 @@ For CS, lead with actual ownership and one specific decision, not a generic proc
 - **Verified in CS Figma:** local collections and modes, sampled color alias chains, Button properties and states, and examples from the Rule page.
 - **New for the portfolio:** a curated crop of the Button set, a variant explorer using actual CS exports, an alias diagram, and a proposed AI review workflow.
 - **Still open:** related product files, EKB–CS library parity, actual runtime accessibility and localization, and AI review outcomes. No original Figma file was modified.
+
+## Input field and token examples
+
+- Mahdieh described studying Untitled UI’s React buttons and Figma styles, adapting these to CS and using shadcn/ui as the implementation starting point. The portfolio demo illustrates the design decisions. It does not establish how any specific production form behaves.
+- On the [Inputs page](https://www.figma.com/design/Yx9bCVc9J9AzAHLVqKo3B3/CS-Design-System?node-id=126-2), the base set `135:7873` has 18 variants across nine types and two Destructive values. Each of the 74 components in `135:7991` contains a nested instance from that base. The set adds State. Avoid assuming that all possible property combinations exist.
+- The demo uses the Default base variants `135:7874` and `135:7892`. Filled and Focused-Filled correspond to `135:8120` and `135:8184` with Destructive off, and `135:8124` and `135:8188` with it on. The examples use new copy and hide the optional counter.
+- [Token examples](../src/lib/cs-tokens.json) contain selected Figma bindings and verified Light and Dark alias paths. The JSON structure, sample conditions, usage guidance and focused button review were created for the portfolio. The examples cover a subset of valid uses.
+
+
+## Shared system and button colors
+
+Mahdieh confirmed that both EKB and CS used the design system, with small refinements for CS. The specific examples and color values here are from CS. No equivalence between the two libraries’ individual bindings is assumed.
+
+The [CS Button set](https://www.figma.com/design/Yx9bCVc9J9AzAHLVqKo3B3/CS-Design-System?node-id=163-2772) was checked at Size md, Hierarchy Primary and Icon Trailing. In order of Default, Hover, Focused, Disabled and Loading, the Default surface nodes are `163:3109`, `163:3253`, `163:3205`, `163:3157` and `194:9120`. The onBrand nodes are `1236:1286`, `1236:1304`, `1236:1298`, `1236:1292` and `1236:1308`. The Focused onBrand stroke uses the same token as its fill. Both Loading variants use the solid hover fill.

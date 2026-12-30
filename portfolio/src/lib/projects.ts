@@ -5,6 +5,7 @@ import { ekbJournalHomepage } from "./ekb-journal-homepage";
 import { gokiSpaces } from "./goki-spaces";
 import { pnashr } from "./pnashr";
 import { sitePath } from "./site-path";
+import { scinito } from "./scinito";
 import { stage } from "./stage";
 
 export { projectHref, projectPath } from "./site-path";
@@ -50,7 +51,7 @@ type ProjectSection = {
   paragraphs: readonly string[];
   images?: readonly ProjectImage[];
   evidenceLayout?: "split";
-  illustration?: "cs-token-trace" | "cs-button-explorer" | "cs-review-loop";
+  illustration?: "cs-input-explorer" | "cs-token-trace" | "cs-button-explorer" | "cs-review-loop";
   links?: readonly ProjectLink[];
 };
 
@@ -94,6 +95,7 @@ export const superAdmin = {
 
 export const projects: readonly Project[] = [
   superAdmin,
+  scinito,
   adaptiveLearning,
   gokiSpaces,
   csDesignSystem,
