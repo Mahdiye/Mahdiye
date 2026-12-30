@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./signature.css";
+@import "./gallery.css";
 
 @font-face {
   font-family: "Instrument Serif";

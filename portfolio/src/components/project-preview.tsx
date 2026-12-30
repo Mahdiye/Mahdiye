@@ -1,12 +1,13 @@
+import { ProjectGallery, hasGallery } from "./project-gallery";
 import { ArrowRight } from "lucide-react";
 import { ProjectCover } from "@/components/project-media";
 import { filterLabels, projectHref, projectLabel, type Project } from "@/lib/projects";
 
 export function ProjectPreview({ project, priority }: { project: Project; priority?: boolean }) {
   return (
-    <article className="project-preview">
+    <article className="project-preview" data-featured={hasGallery(project.slug) || project.slug === "cs-design-system" || undefined}>
       <div className="project-preview__frame">
-        <ProjectCover project={project} decorative priority={priority} />
+        {hasGallery(project.slug) ? <ProjectGallery slug={project.slug} name={project.name} /> : <ProjectCover project={project} decorative priority={priority} />}
       </div>
       <div className="project-preview__content">
         <div className="project-preview__meta">
