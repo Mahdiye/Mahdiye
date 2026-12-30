@@ -48,6 +48,7 @@ body:has(.signature-hero) .site-name::before {
 .portrait-toggle { display: grid; place-items: center; position: absolute; bottom: 2.2rem; right: -.3rem; width: 2rem; height: 2rem; background: var(--accent); color: white; border-radius: 50%; font-size: 1.3rem; font-weight: 400; }
 .wave { display: inline-block; transform-origin: 70% 85%; }
 .experience { font-size: .935rem; line-height: 1.55; }
+.experience p { text-wrap: balance; }
 .experience strong { display: block; font-size: 3rem; font-weight: 540; letter-spacing: -.065em; line-height: 1.1; }
 .experience ul { margin-top: 1rem; line-height: 2; color: var(--muted-foreground); }
 #portrait-styles { border-left: 1px dashed var(--accent); padding-left: .65rem; font-size: .8rem; }
