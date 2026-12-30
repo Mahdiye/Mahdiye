@@ -55,27 +55,12 @@ function JournalOperationsArtwork({ priority }: { priority: boolean }) {
   );
 }
 
-function EditorialArtwork() {
-  return (
-    <div className="editorial-art">
-      <p>Editorial workspaces</p>
-      <div>
-        <span>Journal Admin</span>
-        <span>Editor-in-Chief</span>
-        <span>Technical Editor</span>
-        <span>Page Designer</span>
-      </div>
-    </div>
-  );
-}
-
 export function ProjectCover({ project, decorative = false, priority = false }: { project: Project; decorative?: boolean; priority?: boolean }) {
   const artwork = typeof project.cover === "string" ? project.cover : undefined;
 
   return (
     <div className="project-cover" data-art={artwork ?? project.slug} aria-hidden={decorative || undefined}>
       {project.cover === "journal-operations" && <JournalOperationsArtwork priority={priority} />}
-      {project.cover === "editorial" && <EditorialArtwork />}
       {typeof project.cover !== "string" && (
         <ProjectPicture image={project.cover} priority={priority} decorative={decorative} />
       )}
@@ -85,17 +70,6 @@ export function ProjectCover({ project, decorative = false, priority = false }: 
 
 function CoverEvidence({ project }: { project: Project }) {
   if (project.cover === "journal-operations") return null;
-
-  if (project.cover === "editorial") {
-    return (
-      <figure className="project-evidence">
-        <ProjectCover project={project} />
-        <figcaption className="evidence-caption">
-          Roles I designed for within the editorial and journal administration project.
-        </figcaption>
-      </figure>
-    );
-  }
 
   return (
     <figure className="project-evidence">

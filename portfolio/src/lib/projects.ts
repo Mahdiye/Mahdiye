@@ -1,6 +1,7 @@
 import { adaptiveLearning } from "./adaptive-learning";
 import { csDesignSystem } from "./cs-design-system";
 import { ekbDiscovery } from "./ekb-discovery";
+import { ekbEditorial } from "./ekb-editorial";
 import { ekbJournalHomepage } from "./ekb-journal-homepage";
 import { gokiSpaces } from "./goki-spaces";
 import { pnashr } from "./pnashr";
@@ -53,7 +54,7 @@ type ProjectSection = {
   images?: readonly ProjectImage[];
   evidenceLayout?: "split";
   afterIllustration?: string;
-  illustration?: "cs-input-explorer" | "cs-token-trace" | "cs-button-explorer" | "cs-review-loop";
+  illustration?: "cs-input-explorer" | "cs-token-trace" | "cs-button-explorer" | "cs-review-loop" | "revision-request" | "last-comment";
   links?: readonly ProjectLink[];
 };
 
@@ -66,7 +67,8 @@ export type Project = {
   finding: { text: string; label: string; href: string };
   role: string;
   tags: readonly ProjectTag[];
-  cover: "journal-operations" | "editorial" | ProjectImage;
+  cover: "journal-operations" | ProjectImage;
+  introPlacement?: "header" | "after-navigation";
   introImage?: ProjectImage;
   video?: ProjectVideo;
   format: "Case study" | "Project brief" | "Project snapshot";
@@ -102,26 +104,7 @@ export const projects: readonly Project[] = [
   gokiSpaces,
   csDesignSystem,
   ekbDiscovery,
-  {
-    slug: "ekb-editorial",
-    name: "Editorial & Journal Administration",
-    area: "Editorial workflows",
-    title: "Editorial & Journal Administration",
-    finding: { text: "Editors, technical editors and page designers work on the same manuscript at different stages. Their workspaces surface the actions each role owns.", label: "See the responsibilities I designed for", href: "#project-focus" },
-    description: "Role-specific publishing tools for editors, journal administrators and page designers.",
-    role: "Product designer across selected workflows and design system co-lead",
-    tags: ["ekb", "enterprise", "design-systems", "Complex Workflows"],
-    cover: "editorial",
-    format: "Project brief",
-    collaboration: "I collaborated with management and the development lead on requirements and workflow reviews. A second designer joined as the scope expanded. We collaborated on the remaining role-specific work and co-led the design system.",
-    focus: {
-      heading: "Design for the work each role owns",
-      paragraphs: [
-        "I designed parts of the Journal Admin, Editor-in-Chief, Technical Editor and Page Designer experiences. The work covered selected manuscript actions, reviewer management and role-specific reporting.",
-        "The roles shared a publishing platform, with different responsibilities at each step. My design work focused on the tools each role needed in its own workspace.",
-      ],
-    },
-  },
+  ekbEditorial,
   ekbJournalHomepage,
   stage,
   pnashr,

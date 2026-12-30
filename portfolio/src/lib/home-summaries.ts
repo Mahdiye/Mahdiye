@@ -31,8 +31,8 @@ export const homeSummaries: Partial<Record<string, Summary>> = {
     role: "Design lead · Collection homepage",
   },
   "ekb-editorial": {
-    description: "I designed selected manuscript actions, reviewer management and reports across four editorial roles. A second designer joined as the work grew, and we co-led the design system.",
-    role: "Product designer & design system co-lead · Project brief",
+    description: "I designed the dashboard and decision flow for journal editors. They can see which papers still need reviewers, check the history of a submission and choose what to share with the author.",
+    role: "Product designer · Editorial workflows & design system co-lead",
   },
   "ekb-journal-homepage": {
     description: "I designed a shared homepage for individual journals. Readers could go straight to the archive, while prospective authors could check indexing and the editorial board before deciding where to submit.",

@@ -4,6 +4,7 @@ import { CsButtonExplorer, CsInputExplorer, CsReviewLoop, CsTokenTrace } from "@
 import { EkbContext } from "@/components/ekb-context";
 import { ProjectLinks } from "@/components/project-links";
 import { ImageEvidence, ProjectEvidence } from "@/components/project-media";
+import { LastComment, RevisionRequest } from "@/components/revision-request";
 import { SuperAdminDecisions, SuperAdminNavigation } from "@/components/super-admin";
 import { isEkb, superAdmin, type Project } from "@/lib/projects";
 import { sitePath } from "@/lib/site-path";
@@ -11,6 +12,12 @@ import { sitePath } from "@/lib/site-path";
 export default function ProjectPage({ project }: { project: Project }) {
   const belongsToEkb = isEkb(project);
   const isSuperAdmin = project.slug === superAdmin.slug;
+  const inHeader = project.introPlacement === "header";
+  const preview = project.introImage && (
+    <div id="design-preview" className={inHeader ? "case-header__image" : "case-intro-image"}>
+      <ImageEvidence image={project.introImage} priority />
+    </div>
+  );
 
   return (
     <article className="shell case-study" data-product={project.slug} data-ekb={belongsToEkb || undefined}>
@@ -24,6 +31,7 @@ export default function ProjectPage({ project }: { project: Project }) {
         <p className="case-header__type">{project.format} <span>{project.area}</span></p>
         <h1 className="display">{project.title}</h1>
         <p className="lead case-header__description">{project.description}</p>
+        {inHeader && preview}
         <div className="case-finding">
           <p>{project.finding.text}</p>
           <a className="text-link" href={project.finding.href}>{project.finding.label}</a>
@@ -36,11 +44,7 @@ export default function ProjectPage({ project }: { project: Project }) {
       </header>
       {project.sections && <CaseNavigation sections={project.sections} />}
       {isSuperAdmin && <SuperAdminNavigation />}
-      {project.introImage && (
-        <div id="design-preview" className="case-intro-image">
-          <ImageEvidence image={project.introImage} priority />
-        </div>
-      )}
+      {!inHeader && preview}
       {isSuperAdmin && <SuperAdminDecisions />}
       {project.focus && (
         <section className="case-focus" aria-labelledby="project-focus">
@@ -75,6 +79,8 @@ export default function ProjectPage({ project }: { project: Project }) {
           {illustration === "cs-token-trace" && <CsTokenTrace />}
           {illustration === "cs-button-explorer" && <CsButtonExplorer />}
           {illustration === "cs-review-loop" && <CsReviewLoop />}
+          {illustration === "last-comment" && <LastComment />}
+          {illustration === "revision-request" && <RevisionRequest />}
           {afterIllustration && <p className="lead mt-6">{afterIllustration}</p>}
         </section>
       ))}

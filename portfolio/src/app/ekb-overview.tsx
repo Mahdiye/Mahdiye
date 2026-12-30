@@ -25,8 +25,8 @@ export default function EKBOverview() {
       <section className="case-focus case-focus__text" aria-labelledby="ekb-role">
         <h2 id="ekb-role" className="section-title">My role across EKB</h2>
         <div className="lead space-y-4">
-          <p>I led design for Super Admin, the journal discovery platform and the individual journal homepage. I designed parts of the editorial and journal administration workflows before collaborating with a second designer, and co-led the design system.</p>
-          <p>I worked with management and the development lead on requirements, workflow analysis and design reviews.</p>
+          <p>I led design for Super Admin, the journal discovery platform and the individual journal homepage. I also designed the <a className="text-link" href={projectHref("ekb-editorial")}>Editor-in-Chief dashboard</a> and parts of the Journal Admin, Technical Editor and Page Designer workflows.</p>
+          <p>I worked with management and the development lead on requirements, workflow analysis and design reviews. A second designer joined as the editorial work grew, and we co-led the design system.</p>
           <p><a className="text-link" href={projectHref(csDesignSystem.slug)}>Explore the design system used in EKB and CS</a></p>
         </div>
       </section>
