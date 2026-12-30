@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDown, Copy } from "lucide-react";
+import { ArrowDown, Copy, MousePointerClick } from "lucide-react";
 import { portfolio } from "@/lib/portfolio";
 
 export function HeroContact() {
@@ -18,6 +18,7 @@ export function HeroContact() {
     <div className="hero-contact">
       <div className="home-intro__actions">
         <a className="action-link" href="#work">View selected work <ArrowDown size={16} aria-hidden="true" /></a>
+        <a className="hero-contact__copy" href="#vibe-coding"><MousePointerClick size={17} aria-hidden="true" />Try the sorting demo</a>
         <button type="button" className="hero-contact__copy" onClick={copyEmail}>
           <Copy size={16} aria-hidden="true" />
           Copy email

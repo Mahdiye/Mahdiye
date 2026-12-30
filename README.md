@@ -2,6 +2,12 @@
 
 [View my product design portfolio](https://mahdiye.github.io/Mahdiye/)
 
+### Vibe Coding Lab · Sorting on a small screen
+
+When a table turns into a mobile list, how do you keep the sort order visible? I recreated one interaction with fictional stories in React and TypeScript. Try sorting by ID and watch where #9 lands.
+
+[Try the demo](https://mahdiye.github.io/vibe-coding-lab/) · [View the code and how I used AI](https://github.com/Mahdiye/vibe-coding-lab) · [Watch the 18-second video](https://mahdiye.github.io/vibe-coding-lab/mobile-sorting.mp4)
+
 <!--
 **Mahdiye/Mahdiye** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
