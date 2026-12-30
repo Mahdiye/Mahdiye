@@ -1,3 +1,4 @@
+import { Signature } from "@/components/signature";
 import { ArrowUpRight } from "lucide-react";
 import { HeroContact } from "@/components/hero-contact";
 import { LabConcepts } from "@/components/lab-concepts";
@@ -15,22 +16,15 @@ export default function Home() {
 
   return (
     <>
-      <section className="shell" aria-labelledby="home-title">
-        <div className="home-intro">
+      <section className="signature-hero" aria-labelledby="home-title">
+        <div className="shell home-intro">
           <div className="home-intro__main">
-            <p className="home-kicker">Senior Product Designer · Berlin, Germany</p>
-            <h1 id="home-title">I start with <em>how people work.</em></h1>
-            <p className="home-intro__proof">I work with product and engineering teams to understand where people get stuck, decide what’s worth changing, and design workflows that support both user needs and business goals.</p>
+            <p className="home-kicker">Senior Product Designer</p>
+            <h1 id="home-title">I care about how products work, <em>down to the details.</em></h1>
+            <p className="home-intro__proof">I start with how people work. I partner with product managers and engineers to find where people get stuck and decide what’s worth changing.</p>
             <HeroContact />
           </div>
-          <div className="home-intro__experience">
-            <p><strong>8+</strong> years in product design</p>
-            <ul aria-label="Areas of focus">
-              <li>Enterprise workflows</li>
-              <li>AI interaction design</li>
-              <li>Design systems</li>
-            </ul>
-          </div>
+          <Signature />
         </div>
       </section>
       <section id="work" className="home-work shell" aria-labelledby="work-title" tabIndex={-1}>
@@ -44,6 +38,7 @@ export default function Home() {
             <h2 id="about-title">My work in publishing and learning</h2>
             <p>At Notion Wave, I led design for EKB’s admin workspace, journal discovery and journal homepages, and co-led the design system. I worked with management and the development lead to understand existing workflows and review the designs.</p>
             <p>At Lernito, learners in moderated sessions understood our recommendations, but few finished the flow on their own. Interviews with people who stopped helped us rethink onboarding. That distinction matters to me: a promising prototype and a useful product aren’t always the same thing.</p>
+            <p>I like working with people who make it easy to ask hard questions.</p>
           </section>
           <section id="contact" aria-labelledby="contact-title" tabIndex={-1}>
             <p className="home-kicker">Contact</p>
