@@ -15,10 +15,10 @@ export const homeSummaries: Partial<Record<string, Summary>> = {
     role: "Senior Product Designer · Discovery, interaction design & MVP validation",
   },
   "cs-design-system": {
-    name: "CS Design System",
-    heading: "When is the right purple the wrong choice?",
-    description: "I co-led the EKB design system. For CS, I researched token names and documented how to choose a button’s fill. A color can match in light mode and still point to the wrong token when the theme changes.",
-    role: "CS · Token research, documentation & AI-assisted review",
+    name: "EKB & CS Design System",
+    heading: "One design system across two products",
+    description: "I co-led the system used in EKB and helped refine it for CS. I designed how buttons adapt to different backgrounds and how fields keep errors visible during editing. Design tokens carry those choices across light and dark themes.",
+    role: "Product designer · Component architecture, tokens & AI-assisted review",
   },
   "goki-spaces": {
     description: "I co-designed the Android setup flow and led usability testing. Staff had to switch between the lock and the app, so we made the order explicit, even though that gave experienced staff less flexibility.",

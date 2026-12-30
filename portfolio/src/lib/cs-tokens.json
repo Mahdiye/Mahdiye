@@ -1,0 +1,466 @@
+{
+  "bg/brand/primary/solid/base": {
+    "label": "Primary fill",
+    "type": "color",
+    "component": "Button",
+    "property": "fill",
+    "when": {
+      "Hierarchy": "Primary",
+      "Size": "md",
+      "Icon": "Trailing",
+      "statesBySurface": {
+        "Default": [
+          "Default",
+          "Focused"
+        ],
+        "onBrand": []
+      }
+    },
+    "usage": "Keep the resting fill on focus for the Default surface. The ring indicates focus.",
+    "Light": {
+      "primitive": "brand/primary/500",
+      "value": "#703de5"
+    },
+    "Dark": {
+      "primitive": "brand/primary/400",
+      "value": "#8f63fa"
+    }
+  },
+  "text/on-brand": {
+    "label": "Label on solid fill",
+    "type": "color",
+    "component": "Button",
+    "property": "label",
+    "when": {
+      "Hierarchy": "Primary",
+      "Size": "md",
+      "Icon": "Trailing",
+      "statesBySurface": {
+        "Default": [
+          "Default",
+          "Hover",
+          "Focused",
+          "Loading"
+        ],
+        "onBrand": [
+          "Loading"
+        ]
+      }
+    },
+    "usage": "Use for the label on a solid brand fill, including Loading on both surfaces.",
+    "Light": {
+      "primitive": "base/white",
+      "value": "#ffffff"
+    },
+    "Dark": {
+      "primitive": "grayscale/950",
+      "value": "#030712"
+    }
+  },
+  "bg/brand/primary/solid/hover": {
+    "label": "Solid hover and loading fill",
+    "type": "color",
+    "component": "Button",
+    "property": "fill",
+    "when": {
+      "Hierarchy": "Primary",
+      "Size": "md",
+      "Icon": "Trailing",
+      "statesBySurface": {
+        "Default": [
+          "Hover",
+          "Loading"
+        ],
+        "onBrand": [
+          "Loading"
+        ]
+      }
+    },
+    "usage": "Use for Hover on the Default surface and Loading on both surfaces.",
+    "Light": {
+      "primitive": "brand/primary/600",
+      "value": "#5c2ec7"
+    },
+    "Dark": {
+      "primitive": "brand/primary/300",
+      "value": "#b594ff"
+    }
+  },
+  "bg/neutral/surface/1/base": {
+    "label": "Resting fill on brand",
+    "type": "color",
+    "component": "Button",
+    "property": "fill",
+    "when": {
+      "Hierarchy": "Primary",
+      "Size": "md",
+      "Icon": "Trailing",
+      "statesBySurface": {
+        "Default": [],
+        "onBrand": [
+          "Default"
+        ]
+      }
+    },
+    "usage": "Use a neutral fill at rest on the onBrand surface.",
+    "Light": {
+      "primitive": "base/white",
+      "value": "#ffffff"
+    },
+    "Dark": {
+      "primitive": "grayscale/950",
+      "value": "#030712"
+    }
+  },
+  "text/brand/primary/on-subtle": {
+    "label": "Label on light or subtle fill",
+    "type": "color",
+    "component": "Button",
+    "property": "label",
+    "when": {
+      "Hierarchy": "Primary",
+      "Size": "md",
+      "Icon": "Trailing",
+      "statesBySurface": {
+        "Default": [],
+        "onBrand": [
+          "Default",
+          "Hover",
+          "Focused"
+        ]
+      }
+    },
+    "usage": "Use for the onBrand label at rest, on hover and on focus.",
+    "Light": {
+      "primitive": "brand/primary/500",
+      "value": "#703de5"
+    },
+    "Dark": {
+      "primitive": "brand/primary/400",
+      "value": "#8f63fa"
+    }
+  },
+  "bg/brand/primary/subtle/hover": {
+    "label": "Subtle hover and focus fill",
+    "type": "color",
+    "component": "Button",
+    "property": "fill",
+    "when": {
+      "Hierarchy": "Primary",
+      "Size": "md",
+      "Icon": "Trailing",
+      "statesBySurface": {
+        "Default": [],
+        "onBrand": [
+          "Hover",
+          "Focused"
+        ]
+      }
+    },
+    "usage": "On the onBrand surface, Hover and Focused share this fill. Focused also binds the stroke to this role.",
+    "Light": {
+      "primitive": "brand/primary/100",
+      "value": "#ebe0ff"
+    },
+    "Dark": {
+      "primitive": "brand/primary/800",
+      "value": "#381a80"
+    },
+    "additionalBinding": {
+      "property": "border",
+      "Surface": "onBrand",
+      "State": "Focused"
+    }
+  },
+  "bg/neutral/field/disabled": {
+    "label": "Disabled fill",
+    "type": "color",
+    "component": "Button",
+    "property": "fill",
+    "when": {
+      "Hierarchy": "Primary",
+      "Size": "md",
+      "Icon": "Trailing",
+      "statesBySurface": {
+        "Default": [
+          "Disabled"
+        ],
+        "onBrand": [
+          "Disabled"
+        ]
+      }
+    },
+    "usage": "Both surfaces use the same disabled fill.",
+    "Light": {
+      "primitive": "grayscale/200",
+      "value": "#e5e7eb"
+    },
+    "Dark": {
+      "primitive": "grayscale/700",
+      "value": "#374151"
+    }
+  },
+  "text/neutral/disabled": {
+    "label": "Disabled label",
+    "type": "color",
+    "component": "Button",
+    "property": "label",
+    "when": {
+      "Hierarchy": "Primary",
+      "Size": "md",
+      "Icon": "Trailing",
+      "statesBySurface": {
+        "Default": [
+          "Disabled"
+        ],
+        "onBrand": [
+          "Disabled"
+        ]
+      }
+    },
+    "usage": "Use the disabled label on both surfaces.",
+    "Light": {
+      "primitive": "grayscale/400",
+      "value": "#9ca3af"
+    },
+    "Dark": {
+      "primitive": "grayscale/500",
+      "value": "#6b7280"
+    }
+  },
+  "border/brand/primary/base": {
+    "label": "Outer focus ring",
+    "type": "color",
+    "component": "Button",
+    "property": "outer ring",
+    "when": {
+      "Hierarchy": "Primary",
+      "Size": "md",
+      "Icon": "Trailing",
+      "statesBySurface": {
+        "Default": [
+          "Focused"
+        ],
+        "onBrand": [
+          "Focused"
+        ]
+      }
+    },
+    "usage": "Use for the outer focus ring on both surfaces.",
+    "Light": {
+      "primitive": "brand/primary/400",
+      "value": "#8f63fa"
+    },
+    "Dark": {
+      "primitive": "brand/primary/500",
+      "value": "#703de5"
+    }
+  },
+  "border/on-brand": {
+    "label": "Inner focus ring",
+    "type": "color",
+    "component": "Button",
+    "property": "inner ring",
+    "when": {
+      "Hierarchy": "Primary",
+      "Size": "md",
+      "Icon": "Trailing",
+      "statesBySurface": {
+        "Default": [
+          "Focused"
+        ],
+        "onBrand": [
+          "Focused"
+        ]
+      }
+    },
+    "usage": "Use between the control and the outer focus ring on both surfaces.",
+    "Light": {
+      "primitive": "base/white",
+      "value": "#ffffff"
+    },
+    "Dark": {
+      "primitive": "grayscale/950",
+      "value": "#030712"
+    }
+  },
+  "border/neutral/field/disabled": {
+    "label": "Disabled border",
+    "type": "color",
+    "component": "Button",
+    "property": "border",
+    "when": {
+      "Hierarchy": "Primary",
+      "Size": "md",
+      "Icon": "Trailing",
+      "statesBySurface": {
+        "Default": [
+          "Disabled"
+        ],
+        "onBrand": [
+          "Disabled"
+        ]
+      }
+    },
+    "usage": "Use for the disabled stroke on both surfaces.",
+    "Light": {
+      "primitive": "grayscale/300",
+      "value": "#d1d5db"
+    },
+    "Dark": {
+      "primitive": "grayscale/600",
+      "value": "#4b5563"
+    }
+  },
+  "border/transparent": {
+    "label": "Translucent border",
+    "type": "color",
+    "component": "Button",
+    "property": "border",
+    "when": {
+      "Hierarchy": "Primary",
+      "Size": "md",
+      "Icon": "Trailing",
+      "statesBySurface": {
+        "Default": [
+          "Default",
+          "Hover",
+          "Focused",
+          "Loading"
+        ],
+        "onBrand": [
+          "Default",
+          "Hover",
+          "Loading"
+        ]
+      }
+    },
+    "usage": "Use for enabled strokes except Focused on the onBrand surface.",
+    "Light": {
+      "primitive": "alpha/white/0",
+      "value": "#ffffff1a"
+    },
+    "Dark": {
+      "primitive": "alpha/black/10",
+      "value": "#0307121a"
+    }
+  },
+  "input/border/error": {
+    "label": "Error border",
+    "type": "color",
+    "component": "Input field",
+    "property": "border",
+    "when": {
+      "Type": "Default",
+      "Destructive": true,
+      "State": [
+        "Filled",
+        "Focused-Filled"
+      ]
+    },
+    "usage": "Use on a Default input with Destructive=True, including Focused-Filled.",
+    "alias": "border/error/on-subtle",
+    "Light": {
+      "primitive": "error/200",
+      "value": "#fecaca"
+    },
+    "Dark": {
+      "primitive": "error/700",
+      "value": "#b91c1c"
+    }
+  },
+  "input/text/error": {
+    "label": "Error message",
+    "type": "color",
+    "component": "Input field",
+    "property": "message text",
+    "when": {
+      "Type": "Default",
+      "Destructive": true,
+      "State": [
+        "Filled",
+        "Focused-Filled"
+      ]
+    },
+    "usage": "Use for the correction when Destructive=True. Keep it visible on focus.",
+    "alias": "text/error/on-subtle",
+    "Light": {
+      "primitive": "error/700",
+      "value": "#b91c1c"
+    },
+    "Dark": {
+      "primitive": "error/200",
+      "value": "#fecaca"
+    }
+  },
+  "input/border/base": {
+    "label": "Resting border",
+    "type": "color",
+    "component": "Input field",
+    "property": "border",
+    "when": {
+      "Type": "Default",
+      "Destructive": false,
+      "State": [
+        "Placeholder",
+        "Filled"
+      ]
+    },
+    "usage": "Use on a Default input in Filled or Placeholder with Destructive=False.",
+    "alias": "border/neutral/field/base",
+    "Light": {
+      "primitive": "grayscale/200",
+      "value": "#e5e7eb"
+    },
+    "Dark": {
+      "primitive": "grayscale/700",
+      "value": "#374151"
+    }
+  },
+  "border/brand/primary/on-subtle": {
+    "label": "Focus border",
+    "type": "color",
+    "component": "Input field",
+    "property": "border",
+    "when": {
+      "Type": "Default",
+      "Destructive": false,
+      "State": [
+        "Focused-Filled"
+      ]
+    },
+    "usage": "Use on a Default input in Focused-Filled with Destructive=False.",
+    "Light": {
+      "primitive": "brand/primary/200",
+      "value": "#d6c4ff"
+    },
+    "Dark": {
+      "primitive": "brand/primary/700",
+      "value": "#4721a3"
+    }
+  },
+  "input/text/helper": {
+    "label": "Helper text",
+    "type": "color",
+    "component": "Input field",
+    "property": "helper text",
+    "when": {
+      "Type": "Default",
+      "Destructive": false,
+      "State": [
+        "Filled",
+        "Focused-Filled"
+      ]
+    },
+    "usage": "Use for supporting guidance when Destructive=False.",
+    "alias": "text/neutral/tertiary",
+    "Light": {
+      "primitive": "grayscale/500",
+      "value": "#6b7280"
+    },
+    "Dark": {
+      "primitive": "grayscale/400",
+      "value": "#9ca3af"
+    }
+  }
+}
