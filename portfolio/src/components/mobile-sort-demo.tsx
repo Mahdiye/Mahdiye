@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowDownWideNarrow, ArrowUpNarrowWide, Check, ChevronDown, RotateCcw, X } from "lucide-react";
 import { options, orderJournals, type SortOption, journals } from "../lib/journal-sorting";
 import { JournalCover } from "./journal-cover";
+import "./ekb.css";
 import "./mobile-sort-demo.css";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -54,7 +55,7 @@ export function MobileSortDemo() {
         if (open && event.key === "Escape") choose(sort);
       }}>
         <div className="reading-list__header">
-          <p>Journals</p>
+          <p>Journal List</p>
           <button type="button" className="reading-list__reset" onClick={() => choose(options[0])}
             disabled={sort === options[0]}><RotateCcw size={15} aria-hidden="true" />Reset</button>
         </div>
@@ -71,7 +72,7 @@ export function MobileSortDemo() {
               <JournalCover journal={journal} />
               <div>
                 <strong>{journal.title}</strong>
-                <p>Vol. {journal.volume}, No. {journal.issue}</p>
+                <p>Vol. {journal.volume}, Issue {journal.issue}</p>
                 <div className="journal-meta">
                   <span>#{journal.id}</span><time dateTime={journal.date}>{dateFormat.format(new Date(journal.date))}</time>
                 </div>

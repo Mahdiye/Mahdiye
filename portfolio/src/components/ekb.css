@@ -1,0 +1,18 @@
+/* Shared by the journal studies and the portfolio embed. */
+:is(.edition, .journal-lab) {
+  --brand: #6f3bff;
+  --accent: #5325c5;
+  --feature: #f1ebfc;
+  --foreground: #111827;
+  --muted-foreground: #525c6b;
+  --border: #e2e5eb;
+  --surface: #f8f9fb;
+  --shadow: 0 2px 4px #231c450a, 0 12px 36px #3120630d;
+  color: var(--foreground);
+  font-family: Inter, Arial, sans-serif;
+  letter-spacing: -.012em;
+}
+:is(.edition, .journal-lab) :where(button, a, input, select):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

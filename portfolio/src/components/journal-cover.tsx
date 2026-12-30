@@ -1,10 +1,10 @@
 import type { Journal } from "../lib/journal-sorting";
 
 const inks = {
-  42: ["#264ecd", "#f3f3de"],
-  103: ["#ff5a32", "#281d1c"],
-  9: ["#18493b", "#d9ee92"],
-  17: ["#f7ca38", "#2a2a25"],
+  42: ["#35219d", "#f2ecff"],
+  103: ["#c4dafa", "#153f8f"],
+  9: ["#105855", "#c7f6ee"],
+  17: ["#ffde9d", "#593219"],
 };
 
 // Each cover is drawn in the same print area, from the thumbnail to the full sheet.

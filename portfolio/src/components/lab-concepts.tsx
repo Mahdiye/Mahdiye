@@ -1,10 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
+import { projectHref, sitePath } from "@/lib/site-path";
 import { MobileSortDemo } from "./mobile-sort-demo";
 import "./lab-concepts.css";
 
 const studies = [
-  { id: "publication-tracker", role: "Administrator", title: "Spot overdue issues" },
-  { id: "article-search", role: "Researcher", title: "Shortlist articles" },
+  { id: "publication-tracker", role: "Administrator", title: "Track delayed issues" },
+  { id: "article-search", role: "Researcher", title: "Find and save articles" },
   { id: "peer-review", role: "Editor", title: "Select peer reviewers" },
   { id: "journal-fit", role: "Author", title: "Compare journal requirements" },
 ];
@@ -21,9 +22,14 @@ export function LabConcepts() {
       <div className="lab-lead">
         <div className="lab-copy">
           <h2 id="lab-title">Journal studies</h2>
-          <p>I used AI to help build five prototypes around decisions I’ve worked on in academic publishing. The journals, articles and people are fictional.</p>
+          <p>I used AI to help turn five design questions from my publishing work into interactive prototypes. Each one pairs a public EKB design with a new example using fictional data.</p>
           <a className="study-link" href={lab + "#sorting"}><span>01</span> Mobile sorting <ArrowUpRight size={16} aria-hidden="true" /></a>
-          <p>When a table becomes a mobile list, the column headers disappear. I kept the sort order on the button. Try sorting by ID to see where #9 lands.</p>
+          <p>On EKB’s Featured Journals page, the active tab shows how the list is sorted. On mobile, I kept the same information on the button. Try sorting by ID.</p>
+          <a className="lab-original" href={projectHref("ekb-discovery")}>
+            <img src={sitePath("/work-media/ekb-discovery-featured-480.webp")} width={480} height={334}
+              alt="EKB journal cards with sorting tabs" loading="lazy" />
+            <span>My EKB design<strong>Featured Journals <ArrowUpRight size={15} aria-hidden="true" /></strong></span>
+          </a>
         </div>
         <MobileSortDemo />
       </div>

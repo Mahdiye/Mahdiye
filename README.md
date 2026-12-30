@@ -4,9 +4,9 @@
 
 ### Vibe Coding Lab · Journal studies
 
-I’m a product designer working on publishing and research tools. I used AI-assisted coding to explore five decisions readers, administrators, researchers, editors and authors make. All sample data is fictional.
+I designed journal discovery and administration tools for the [Egyptian Knowledge Bank (EKB)](https://mahdiye.github.io/Mahdiye/work/ekb/). I used AI-assisted coding to explore five publishing workflows in React. Each prototype uses fictional data and includes a public design from my portfolio for comparison.
 
-[![Journal studies by Mahdieh Hosseini Zadeh](https://raw.githubusercontent.com/Mahdiye/vibe-coding-lab/main/public/lab.png)](https://mahdiye.github.io/vibe-coding-lab/)
+[![EKB Featured Journals beside my mobile sorting prototype](https://raw.githubusercontent.com/Mahdiye/vibe-coding-lab/main/public/lab.png?v=ekb)](https://mahdiye.github.io/vibe-coding-lab/)
 
 [Mobile sorting](https://mahdiye.github.io/vibe-coding-lab/#sorting) · [Issue tracker](https://mahdiye.github.io/vibe-coding-lab/#publication-tracker) · [Article search](https://mahdiye.github.io/vibe-coding-lab/#article-search) · [Peer review](https://mahdiye.github.io/vibe-coding-lab/#peer-review) · [Journal fit](https://mahdiye.github.io/vibe-coding-lab/#journal-fit)
 
