@@ -4,6 +4,7 @@ import { projectLabel, projectPath, projects } from "@/lib/projects";
 import { sitePath } from "@/lib/site-path";
 import EKBOverview from "./ekb-overview";
 import Home from "./home";
+import ScinitoPage from "./scinito-page";
 import PreviousSuperAdminPath from "./previous-super-admin-path";
 import ProjectPage from "./project-page";
 
@@ -41,7 +42,7 @@ export const routes: Route[] = [
     title: projectLabel(project),
     description: project.description,
     noIndex: project.draft || project.format === "Project brief",
-    content: <ProjectPage project={project} />,
+    content: project.slug === "scinito" ? <ScinitoPage /> : <ProjectPage project={project} />,
   })),
   notFound,
 ];

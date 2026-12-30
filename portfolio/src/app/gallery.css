@@ -53,3 +53,14 @@
 .gallery dialog button { min-height: 44px; }
 .gallery dialog a { text-decoration: underline; text-underline-offset: .2rem; }
 .gallery dialog img { width: 100%; max-height: 75dvh; object-fit: contain; }
+.gallery[data-project="scinito"] .gallery-art { background: linear-gradient(125deg,#e3e2ff,#ccc3fa); }
+.gallery[data-project="scinito"] .gallery-art span { inset: 8% auto; left: 50%; height: 84%; translate: -50% 0; }
+.gallery[data-project="scinito"] .gallery-art img { position: static; width: auto; max-width: none; height: 100%; }
+.gallery[data-project="scinito"] .gallery-art[data-shot="AI reference"] span { aspect-ratio: 360/284; }
+.gallery[data-project="scinito"] .gallery-art[data-shot="Mobile result"] span { aspect-ratio: 350/410; }
+.gallery[data-project="scinito"] .gallery-art[data-shot="Search"] span { inset: 0; translate: none; height: 100%; box-shadow: none; }
+.gallery[data-project="scinito"] .gallery-art[data-shot="Search"] img { width: 100%; }
+.scinito-actions { position: relative; display: flex; flex-wrap: wrap; gap: 0 1.35rem; margin-top: .6rem; }
+.scinito-actions a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .925rem; font-weight: 580; }
+.scinito-actions a:last-child { color: var(--accent); }
+.scinito-actions a:hover { text-decoration: underline; text-underline-offset: .22em; }

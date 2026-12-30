@@ -8,7 +8,7 @@ import { portfolio } from "@/lib/portfolio";
 import { projects } from "@/lib/projects";
 
 export default function Home() {
-  const order = ["ekb-super-admin", "ai-powered-adaptive-learning", "cs-design-system", "goki-spaces", "stage", "ekb-discovery", "pnashr", "ekb-editorial", "ekb-journal-homepage"];
+  const order = ["ekb-super-admin", "scinito", "ai-powered-adaptive-learning", "cs-design-system", "goki-spaces", "stage", "ekb-discovery", "pnashr", "ekb-editorial", "ekb-journal-homepage"];
   const items = [...projects].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug)).map((project, index) => ({
     slug: project.slug,
     tags: project.tags,

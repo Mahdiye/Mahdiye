@@ -8,6 +8,11 @@ const galleries: Record<string, { label: string; file: string; alt: string }[]> 
     { label: "Journal list", file: "ekb-super-admin/journal-list-quick-view", alt: "Journal directory with the selected journal’s Quick View" },
     { label: "Record", file: "ekb-super-admin/journal-details", alt: "Journal record with subjects, publisher, settings and permissions" },
   ],
+  scinito: [
+    { label: "Search", file: "scinito/cover-1200", alt: "Field selector and source preview from two SCiNiTO design explorations" },
+    { label: "Mobile result", file: "scinito/mobile.png", alt: "Paper result on mobile with more authors available on demand" },
+    { label: "AI reference", file: "scinito/source.png", alt: "Numbered source preview inside an AI response" },
+  ],
   "ai-powered-adaptive-learning": [
     { label: "Concept", file: "ai-topic-explorer-1600", alt: "AI Topic Explorer concept with four starting topics" },
     { label: "Live MVP", file: "adaptive-learning/heatmap-1500", alt: "Desktop click heatmap from the Persian MVP" },
@@ -20,7 +25,7 @@ export function ProjectGallery({ slug, name }: { slug: string; name: string }) {
   const modal = useRef<HTMLDialogElement>(null);
   const images = galleries[slug];
   const { file, alt, label } = images[index];
-  const src = sitePath("/work-media/" + file + ".webp");
+  const src = sitePath("/work-media/" + (file.endsWith(".png") ? file : file + ".webp"));
   return (
     <div className="gallery" data-project={slug}>
       <button className="gallery-art" type="button" onClick={() => modal.current?.showModal()}
