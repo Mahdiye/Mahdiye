@@ -63,7 +63,7 @@ export function LabConcepts() {
       </div>
       <div className="lab-lead">
         <div className="lab-copy">
-          <h2 id="lab-title">Journal studies</h2>
+          <h2 className="section-title" id="lab-title">Journal studies</h2>
           <p>I used AI to explore five design questions from my publishing work. Try sorting the journal list, then browse four design previews with sample data.</p>
           <ol className="study-index" aria-label="Choose a study">
             {studies.map(({ id, title }, i) => (

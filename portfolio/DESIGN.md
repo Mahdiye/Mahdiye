@@ -14,17 +14,39 @@ should not read like a measured case study.
   per section and a quieter canvas for product evidence. Keep the portfolio’s
   own palette, typography and imagery.
 
-## Visual system
+## Portfolio tokens
 
-| Role | Treatment |
-| --- | --- |
-| Canvas and ink | Warm white `#fffdf9`, brown ink `#332820` |
-| Media | Use the Goki blue-gray `#e5e9f1` behind cover artwork and evidence images. Preserve colors inside the product screenshots. |
-| Action and focus | Terracotta `#a1391c` with accessible accents for each product |
-| EKB | Preserve `#6F3BFF` as the project accent, with darker violet for links and small text |
-| Typography | Inter for headings, reading and interface text on every route |
-| Layout | Fluid gutters, 76rem shell, responsive 2.5–5rem section rhythm and one-column reading order on small screens |
-| Shape | Pill actions and filters; 0.875rem media corners and 1.25rem panel corners |
+[Working token definitions](src/app/tokens.css) drive the homepage, project collection and case studies. Use the same names in CSS and the Tailwind aliases in `@theme inline`. The CS project’s [exported JSON](src/lib/cs-tokens.json) belongs to its interactive examples.
+
+### Color
+
+| Role | Token | Use |
+| --- | --- | --- |
+| Paper | `--background` | Warm white page canvas |
+| Ink | `--foreground` | Headings and high-emphasis copy |
+| Umber | `--muted-foreground` | Reading text, metadata and captions |
+| Espresso | `--primary`, `--primary-foreground` | Primary buttons, contact panel and code sample backgrounds with light type |
+| Terracotta | `--accent`, `--accent-foreground` | Labels, selected controls, hover, caption rules and links |
+| Focus | `--ring`, `--inverse-accent` | Terracotta on light surfaces, peach on espresso |
+| Sand | `--neutral`, `--border`, `--control-border` | Tags, separators and outlined actions |
+| Clay | `--feature`, `--muted` | Supporting panels and selected options |
+| Mist | `--media-surface` | Product frames across work cards, chapters and galleries |
+| Product identity | `--ekb-violet` | The #6F3BFF rule on EKB’s platform context panel |
+
+Keep the portfolio palette consistent across routes. Keep the artwork, Figma frames, mobile demos and CS specimens in their original colors. Product identity belongs to those examples. A new case study inherits the same text, navigation and focus styles without its own color overrides.
+
+### Type and layout
+
+Use Inter for all portfolio text and monospace for code. The type scale is fluid. Use `.display` for one page title, `.section-title` for chapter headings, `.lead` for reading text and `.evidence-caption` for figures. Use `--type-title` for card headings and `--type-label` for project metadata. The home hero and project introductions share the display size, weight and tracking.
+
+Keep content within the 76rem `.shell`. Use `--page-space` between major regions, `--section-space` between chapters, `--column-gap` across split layouts and `--frame-padding` around evidence. On narrow screens, stack the image below the introduction and keep the reading order in the DOM.
+
+### Controls and surfaces
+
+- Use `.action-link` for an espresso primary action or add `.action-link--secondary` for an outlined one. Use `--control-radius` for both.
+- Use pill shapes for filters, chapter shortcuts and radio options. Keep selected states visible through the current label, native radio or pressed state. Use the 44px `--target-size` for touch controls.
+- Use `--surface-radius` for media frames and `--panel-radius` for larger groups. Use the same neutral media surface in the work grid and at full size.
+- Keep keyboard focus visible on light and dark backgrounds. Verify text at 4.5 to 1 contrast or higher, desktop and phone wrapping, native keyboard controls and reduced motion when changing tokens.
 
 ## Page patterns
 
@@ -33,8 +55,8 @@ should not read like a measured case study.
   Stack images above the copy in a single column on mobile. Show project
   format, design contribution and real product visuals. Close with About and
   a clear contact panel.
-- **Project:** introduce the challenge (or prototype direction) and the scope
-  of Mahdieh’s contribution before opening the evidence. Use chapter links
+- **Project:** pair the challenge with an opening image, then show role, scope and collaboration.
+  Use the cover by default or set `introImage` for a different opening image. Use chapter links
   where there are several sections. Keep images, demos and captions with the
   decisions they support.
 - **EKB collection:** give the four projects a common entry point. Keep

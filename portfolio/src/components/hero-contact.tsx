@@ -55,7 +55,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" tabIndex={-1}>
       <p className="home-kicker">Contact</p>
-      <h2 id="contact-title">Let’s connect</h2>
+      <h2 className="section-title" id="contact-title">Let’s connect</h2>
       <p>I’d welcome a conversation about senior product design roles, especially where research, interaction design and shared systems meet.</p>
       <ul className="contact-methods" ref={methods} aria-label="Contact channels">
         <li>

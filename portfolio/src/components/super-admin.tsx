@@ -94,7 +94,7 @@ function JournalWalkthrough() {
     <>
       <ol aria-label="Journal management walkthrough" className="grid gap-2 sm:grid-cols-3">
         {steps.map(([label, detail], index) => (
-          <li key={label} className="rounded-xl bg-muted p-4">
+          <li key={label} className="rounded-surface bg-muted p-4">
             <strong className="text-sm"><span aria-hidden="true" className="mr-2 text-accent">{index + 1}.</span>{label}</strong>
             <p className="mt-1 text-sm text-muted-foreground">{detail}</p>
           </li>
@@ -111,7 +111,7 @@ function JournalWalkthrough() {
           />
         </div>
         <figure>
-          <img className="rounded-md border border-border" src={publicAsset(`${mediaDirectory}/quick-view.png`)} alt="Quick View’s Publish Info shows the Next Issue Period marked Delayed, the Last Issue, the Number of Delayed Issue(s), Frequency, and View & Edit More Details." width={351} height={267} loading="lazy" />
+          <img className="rounded-control border border-border" src={publicAsset(`${mediaDirectory}/quick-view.png`)} alt="Quick View’s Publish Info shows the Next Issue Period marked Delayed, the Last Issue, the Number of Delayed Issue(s), Frequency, and View & Edit More Details." width={351} height={267} loading="lazy" />
           <figcaption className="evidence-caption">Quick View close-up: check the schedule here, or choose <strong>View &amp; Edit More Details</strong> to open the record.</figcaption>
         </figure>
       </div>
@@ -122,7 +122,7 @@ function JournalWalkthrough() {
         caption="Journal Details opens the editable record."
         transcript="The record opens on General Info, with tabs for Subjects, Publisher, and Settings & Permissions. The walkthrough shows the contact fields in General Info and selected controls in Settings & Permissions."
       />
-      <div className="mt-8 border-l-2 border-primary pl-4">
+      <div className="mt-8 border-l-2 border-accent pl-4">
         <h3 className="font-semibold">A separate step for Publisher</h3>
         <p className="mt-1 max-w-[64ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
           When EKB introduced publisher assignment, we broke the old journal creation form into stages.
@@ -137,7 +137,7 @@ function ReportEvidence() {
   const table = publicAsset(`${mediaDirectory}/performance-review.png`);
   return (
     <figure className="project-evidence max-w-[810px]">
-      <img className="rounded-md border border-border" src={table} alt="By Journal table headers. Editorial Metrics: Acceptance Rate, Avg Time to First Response (days), No. of Editors, No. of Reviewers. Usage Metrics (Traffic): Total Articles, Article Views, PDF Download." width={810} height={127} loading="lazy" />
+      <img className="rounded-control border border-border" src={table} alt="By Journal table headers. Editorial Metrics: Acceptance Rate, Avg Time to First Response (days), No. of Editors, No. of Reviewers. Usage Metrics (Traffic): Total Articles, Article Views, PDF Download." width={810} height={127} loading="lazy" />
       <figcaption className="evidence-caption">
         In <strong>Performance → By Journal</strong>, <strong>Editorial Metrics</strong> groups measures like acceptance rate and time to first response. <strong>Usage Metrics (Traffic)</strong> groups measures like article views and PDF downloads.{" "}
         <a className="text-link" href={table}>View the full-size table crop</a>
@@ -148,9 +148,9 @@ function ReportEvidence() {
 
 function ReportingNavigationComparison() {
   return (
-    <figure className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+    <figure className="rounded-panel border border-border bg-card p-4 sm:p-5">
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl bg-[#f4f2f5] p-4">
+        <div className="rounded-surface bg-neutral p-4">
           <h3 className="font-semibold">Before: separate report menus</h3>
           <dl className="mt-3 space-y-3 text-sm">
             <div>
@@ -171,7 +171,7 @@ function ReportingNavigationComparison() {
             </div>
           </dl>
         </div>
-        <div className="rounded-xl bg-muted p-4">
+        <div className="rounded-surface bg-muted p-4">
           <h3 className="font-semibold text-accent">After: analytics by topic</h3>
           <p className="mt-3 text-sm font-semibold">Reports &amp; Analytics</p>
           <ul className="mt-2 list-disc space-y-2 pl-5 text-sm marker:text-accent">

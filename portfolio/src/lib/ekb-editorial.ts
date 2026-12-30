@@ -29,8 +29,6 @@ export const ekbEditorial = {
   collaboration: "I reviewed workflows with management and the development lead. A second designer later joined the wider editorial project and we co-led the design system.",
   tags: ["ekb", "enterprise", "design-systems", "Complex Workflows"],
   cover: overview,
-  introImage: overview,
-  introPlacement: "header",
   format: "Case study",
   sections: [
     {
@@ -94,10 +92,10 @@ export const ekbEditorial = {
       id: "revision",
       illustration: "revision-request",
       label: "05 · Mobile decisions",
-      heading: "A final check before requesting a revision",
+      heading: "Why we added mobile after desktop",
       paragraphs: [
-        "On a phone, the editor can reach the end of a long form with the manuscript title and deadline out of view. I kept “Send Request” at the bottom of the screen and added a confirmation with the manuscript ID, revision type, deadline and email status.",
-        "That adds a tap. It also gives the editor a chance to catch a wrong deadline or an unintended email while the draft is still editable.",
+        "We started with desktop. When we looked at usage by role, mobile already accounted for at least a fifth of activity in four editorial roles. That helped us prioritize mobile design.",
+        "On a phone, the manuscript title and deadline can scroll out of view. I kept the action within reach and added a confirmation step. The extra tap gives each person a chance to check what they’re about to send.",
       ],
     },
     {

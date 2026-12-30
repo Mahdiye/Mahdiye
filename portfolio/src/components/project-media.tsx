@@ -2,25 +2,30 @@ import { Pause, Play } from "lucide-react";
 import { useId, useEffect, useRef, useState } from "react";
 import { publicAsset, type Project, type ProjectImage, type ProjectVideo } from "@/lib/projects";
 
+function imagePath(image: ProjectImage, width = image.width) {
+  const file = image.file.endsWith(".webp") ? image.file : `${image.file}-${width}.webp`;
+  return publicAsset(`/work-media/${file}`);
+}
+
 export function ProjectPicture({ image, priority = false, decorative = false }: {
   image: ProjectImage;
   priority?: boolean;
   decorative?: boolean;
 }) {
-  const sources = [480, 800, 1200, image.width]
+  const sources = image.file.endsWith(".webp") ? undefined : [480, 800, 1200, image.width]
     .filter((width, index, widths) => width <= image.width && widths.indexOf(width) === index)
-    .map((width) => `${publicAsset(`/work-media/${image.file}-${width}.webp`)} ${width}w`)
+    .map((width) => `${imagePath(image, width)} ${width}w`)
     .join(", ");
 
   return (
     <picture>
-      <source
+      {sources && <source
         type="image/webp"
         srcSet={sources}
-        sizes={decorative ? "(min-width: 90rem) 720px, (min-width: 48rem) 51vw, 94vw" : "(min-width: 80rem) 1184px, 94vw"}
-      />
+        sizes={decorative || priority ? "(min-width: 90rem) 720px, (min-width: 48rem) 51vw, 94vw" : "(min-width: 80rem) 1184px, 94vw"}
+      />}
       <img
-        src={publicAsset(`/work-media/${image.file}-${image.width}.webp`)}
+        src={imagePath(image)}
         alt={decorative ? "" : image.alt}
         width={image.width}
         height={image.height}
@@ -40,7 +45,7 @@ export function ImageEvidence({ image, priority }: { image: ProjectImage; priori
       </div>
       <figcaption className="evidence-caption">
         {image.caption}{" "}
-        <a href={publicAsset(`/work-media/${image.originalFile ?? `${image.file}-${image.width}.webp`}`)} className="text-link">
+        <a href={image.originalFile ? publicAsset(`/work-media/${image.originalFile}`) : imagePath(image)} className="text-link">
           Open full-size image<span className="sr-only">: {image.alt}</span>
         </a>
         {image.sourceLabel && <>{" · "}<a href={image.source} className="text-link">{image.sourceLabel}</a></>}
@@ -49,36 +54,11 @@ export function ImageEvidence({ image, priority }: { image: ProjectImage; priori
   );
 }
 
-function JournalOperationsArtwork({ priority }: { priority: boolean }) {
-  return (
-    <img src={publicAsset("/work-media/ekb-super-admin/journal-list-quick-view.webp")} alt="" width={1600} height={1000} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" />
-  );
-}
-
 export function ProjectCover({ project, decorative = false, priority = false }: { project: Project; decorative?: boolean; priority?: boolean }) {
-  const artwork = typeof project.cover === "string" ? project.cover : undefined;
-
   return (
-    <div className="project-cover" data-art={artwork ?? project.slug} aria-hidden={decorative || undefined}>
-      {project.cover === "journal-operations" && <JournalOperationsArtwork priority={priority} />}
-      {typeof project.cover !== "string" && (
-        <ProjectPicture image={project.cover} priority={priority} decorative={decorative} />
-      )}
+    <div className="project-cover" data-art={project.slug} aria-hidden={decorative || undefined}>
+      <ProjectPicture image={project.cover} priority={priority} decorative={decorative} />
     </div>
-  );
-}
-
-function CoverEvidence({ project }: { project: Project }) {
-  if (project.cover === "journal-operations") return null;
-
-  return (
-    <figure className="project-evidence">
-      <ProjectCover project={project} />
-      <figcaption className="evidence-caption">
-        {project.cover.caption}{" "}
-        <a href={publicAsset(`/work-media/${project.cover.file}-${project.cover.width}.webp`)} className="text-link">Open full-size image</a>
-      </figcaption>
-    </figure>
   );
 }
 
@@ -158,14 +138,5 @@ export function VideoEvidence({ video, title, descriptionLabel }: { video: Proje
         <p id={descriptionId}>{video.transcript}</p>
       </details>
     </figure>
-  );
-}
-
-export function ProjectEvidence({ project }: { project: Project }) {
-  return (
-    <>
-      <CoverEvidence project={project} />
-      {project.video && <VideoEvidence video={project.video} />}
-    </>
   );
 }

@@ -67,8 +67,7 @@ export type Project = {
   finding: { text: string; label: string; href: string };
   role: string;
   tags: readonly ProjectTag[];
-  cover: "journal-operations" | ProjectImage;
-  introPlacement?: "header" | "after-navigation";
+  cover: ProjectImage;
   introImage?: ProjectImage;
   video?: ProjectVideo;
   format: "Case study" | "Project brief" | "Project snapshot";
@@ -91,7 +90,12 @@ export const superAdmin = {
   description: "Most journals were already registered. I led the redesign around the work admins did next. They could check publishing delays in the directory, open a record to make changes, and find reports by topic.",
   role: "Design lead",
   tags: ["ekb", "enterprise", "analytics", "Complex Workflows"],
-  cover: "journal-operations",
+  cover: {
+    file: "ekb-super-admin/journal-list-quick-view.webp", width: 1600, height: 1000,
+    alt: "Journal list with the selected journal’s publishing schedule open in Quick View.",
+    caption: "Admins can check a delayed issue without leaving the journal list.",
+    source: "#journal-list",
+  },
   format: "Case study",
   scope: "Dashboard, journal management, publisher hierarchy, journal creation, navigation and reporting",
   collaboration: ekbCollaboration,

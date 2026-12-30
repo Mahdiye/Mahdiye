@@ -4,7 +4,8 @@ body .site-name::before {
   height: 1.5rem;
   margin-right: .55rem;
   transform: rotate(-6deg);
-  background: url("./glasses.svg") center/contain no-repeat;
+  mask: url("./glasses.svg") center/contain no-repeat;
+  background: var(--accent);
 }
 .signature-hero { position: relative; isolation: isolate; overflow: hidden; }
 .home-intro {
@@ -15,13 +16,10 @@ body .site-name::before {
   padding-block: clamp(3rem, 6vw, 5rem) clamp(8rem, 13vw, 12rem);
 }
 .home-kicker { margin-bottom: 1rem; color: var(--accent); font-weight: 560; }
-.home-intro h1 { text-wrap: pretty; font-size: clamp(2.15rem, 3.38vw, 2.95rem); font-weight: 560; line-height: 1.1; letter-spacing: -.055em; }
+.home-intro h1 { text-wrap: pretty; }
 .home-intro h1 em { color: var(--accent); font-style: normal; }
-.home-intro__proof { max-width: 49ch; margin-top: 1.35rem; color: var(--muted-foreground); font-size: clamp(1rem, 1.4vw, 1.17rem); line-height: 1.58; }
+.home-intro__proof { max-width: 49ch; margin-top: 1.35rem; color: var(--muted-foreground); font-size: var(--type-lead); line-height: var(--leading-copy); }
 .home-intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-top: 1.65rem; font-size: .92rem; }
-.home-intro__actions .action-link { background: #3d3026; color: #fffdf9; border: 0; border-radius: .6rem; }
-.home-intro__actions .action-link--secondary { color: var(--foreground); background: transparent; border: 1px solid #b7aaa0; }
-.home-intro__actions .action-link:hover { color: white; background: var(--accent); border-color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   html:has(#contact:target) { scroll-behavior: smooth; }
 }
@@ -34,7 +32,7 @@ body .site-name::before {
 .contact-methods svg { flex: none; }
 .contact-methods button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
 .contact-methods button:hover { background: #ffffff18; }
-.contact-methods [role="status"]:not(:empty) { flex-basis: 100%; color: #ffe1cb; font-size: .9rem; padding-bottom: .6rem; }
+.contact-methods [role="status"]:not(:empty) { flex-basis: 100%; color: var(--inverse-accent); font-size: .9rem; padding-bottom: .6rem; }
 @media (max-width: 23rem) {
   .contact-methods li:first-child a svg { display: none; }
   .contact-methods li:first-child a { font-size: .81rem; }
@@ -44,7 +42,7 @@ body .site-name::before {
 .portrait img { width: 100%; height: auto; aspect-ratio: 1/1.12; object-fit: cover; object-position: top; border-radius: 47% 47% 13% 47%; transform: rotate(3deg); margin-bottom: .8rem; transition: transform .35s; }
 .portrait:is(:hover, :focus-visible, [aria-expanded=true]) img { transform: none; }
 .portrait[aria-expanded=true] img { outline: 1px dashed var(--accent); outline-offset: 3px; }
-.portrait-toggle { display: grid; place-items: center; position: absolute; bottom: 2.2rem; right: -.3rem; width: 2rem; height: 2rem; background: var(--accent); color: white; border-radius: 50%; font-size: 1.3rem; font-weight: 400; }
+.portrait-toggle { display: grid; place-items: center; position: absolute; bottom: 2.2rem; right: -.3rem; width: 2rem; height: 2rem; background: var(--accent); color: var(--accent-foreground); border-radius: 50%; font-size: 1.3rem; font-weight: 400; }
 .wave { display: inline-block; transform-origin: 70% 85%; }
 .experience { font-size: .935rem; line-height: 1.55; }
 .experience p { text-wrap: balance; }
@@ -91,16 +89,9 @@ body .site-name::before {
 @media (max-width: 23rem) {
   .home-intro__actions .action-link { width: 100%; justify-content: center; }
 }
-.home-work .section-title, .home-details section h2 {
-  font: 560 clamp(1.65rem, 2.6vw, 2.2rem)/1.16 Inter, sans-serif;
-  letter-spacing: -.04em;
-}
-.home-details section#contact { --ring: #ffe1cb; background: #3d3026; }
-.home-details #contact .home-kicker { color: #ffd9bf; }
-.home-details section#contact a:hover { color: #ffe1cb; }
+.home-details #contact .home-kicker { color: var(--inverse-accent); }
 @media (max-width: 22rem) {
   body .site-name { font-size: .76rem; }
   body .site-header nav { gap: .5rem; font-size: .76rem; }
   body .site-name::before { width: 1.2rem; }
-  .home-intro h1 { font-size: 1.9rem; }
 }

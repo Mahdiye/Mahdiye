@@ -41,13 +41,61 @@ const states = [
   },
 ];
 
+const mobileShare = [
+  ["Editor", 27],
+  ["Language Editor", 26],
+  ["Section Editor", 21],
+  ["Editorial Office", 20],
+] as const;
+
+function MobileComparison() {
+  return (
+    <div className="mobile-comparison">
+      <aside aria-labelledby="mobile-share-title" className="mobile-share">
+        <h3 id="mobile-share-title">Mobile share by role</h3>
+        <dl>
+          {mobileShare.map(([role, share]) => (
+            <div key={role}><dt>{role}</dt><dd>{share}%</dd></div>
+          ))}
+        </dl>
+        <p>Each percentage is the mobile share within that role. This comparison excludes authors and reviewers.</p>
+      </aside>
+      <figure>
+        <h3>Editor-in-Chief</h3>
+        <div className="decision-crop">
+          <img src={sitePath("/work-media/ekb-editorial/confirm-375.webp")} width={375} height={812}
+            loading="lazy" alt="Confirmation for a 15-day major revision with author notification enabled." />
+        </div>
+        <figcaption className="evidence-caption">The editor checks the paper, revision deadline and whether the author will receive an email.</figcaption>
+      </figure>
+      <figure>
+        <h3>Page Designer</h3>
+        <div className="decision-crop">
+          <img src={sitePath("/work-media/ekb-editorial/page-designer-373.webp")} width={373} height={840}
+            loading="lazy" alt="Confirmation that the decision, comments and attachments will go to the Editor-in-Chief or production manager." />
+        </div>
+        <figcaption className="evidence-caption">The Page Designer sends comments and files to the Editor-in-Chief or production manager. Language Editors and Technical Editors use the same handoff.</figcaption>
+      </figure>
+    </div>
+  );
+}
+
 export function RevisionRequest() {
+  return (
+    <>
+      <MobileComparison />
+      <RevisionScreens />
+    </>
+  );
+}
+
+function RevisionScreens() {
   const [selected, setSelected] = useState(0);
   const state = states[selected];
   return (
     <div className="revision-states">
       <fieldset>
-        <legend>Compare the mobile screens</legend>
+        <legend>Explore the Editor-in-Chief flow</legend>
         <div className="revision-options">
           {states.map(({ label, file }, index) => (
             <label key={file}>

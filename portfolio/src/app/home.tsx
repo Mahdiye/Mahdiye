@@ -19,7 +19,7 @@ export default function Home() {
         <div className="shell home-intro">
           <div className="home-intro__main">
             <p className="home-kicker">Senior Product Designer</p>
-            <h1 id="home-title">I care about how products work, <em>down to the details.</em></h1>
+            <h1 className="display" id="home-title">I care about how products work, <em>down to the details.</em></h1>
             <p className="home-intro__proof">Where do people get stuck? What does that mean for the business? I work with product managers and engineers to answer both questions and decide what to change first.</p>
             <HeroContact />
           </div>
@@ -34,7 +34,7 @@ export default function Home() {
         <div className="shell home-details__inner">
           <section id="about" aria-labelledby="about-title" tabIndex={-1}>
             <p className="home-kicker">About me</p>
-            <h2 id="about-title">My work in publishing and learning</h2>
+            <h2 className="section-title" id="about-title">My work in publishing and learning</h2>
             <p>At Notion Wave, I led design for EKB’s admin workspace, journal discovery and journal homepages, and co-led the design system. I worked with management and the development lead to understand existing workflows and review the designs.</p>
             <p>At Lernito, learners in moderated sessions understood our recommendations, but few finished the flow on their own. Interviews with people who stopped helped us rethink onboarding. That distinction matters to me: a promising prototype and a useful product aren’t always the same thing.</p>
             <p>I like working with people who make it easy to ask hard questions.</p>

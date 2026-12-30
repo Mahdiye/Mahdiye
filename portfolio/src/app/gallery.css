@@ -3,12 +3,11 @@
 .home-work .project-preview__frame { padding: 0; }
 .home-work .project-preview__content { padding: 1.3rem 0 .9rem; }
 .home-work .project-preview__end { margin: 0; }
-.home-work .project-preview h3 { font: 550 clamp(1.45rem, 2vw, 1.7rem)/1.16 Inter, Arial, sans-serif; letter-spacing: -.038em; }
-.home-work .project-preview[data-featured] h3 { font-size: clamp(1.65rem, 2.6vw, 2.3rem); }
+.home-work .project-preview[data-featured] h3 { font-size: var(--type-section); }
 .home-work .project-preview__description { font-size: 1.05rem; }
 .home-work .project-preview__role { margin-top: 1rem; font-weight: 550; }
 .home-work .project-tags { gap: .4rem; }
-.home-work .project-tags li { padding: .25rem .55rem; border-radius: .4rem; background: #f6f1eb; }
+.home-work .project-tags li { padding: .25rem .55rem; border-radius: .4rem; background: var(--neutral); }
 .home-work .project-preview:not([data-featured]) .project-preview__content { padding-block: clamp(1.5rem, 3vw, 2rem) 1.6rem; }
 .home-work .project-preview:not([data-featured]) .project-preview__meta { margin-bottom: .9rem; }
 .home-work .project-preview:not([data-featured]) .project-preview__description { margin-top: .95rem; max-width: 48ch; line-height: 1.65; text-wrap: pretty; }
@@ -34,11 +33,11 @@
 }
 .gallery { position: relative; z-index: 1; }
 .gallery button { cursor: pointer; }
-.gallery .gallery-art { position: relative; overflow: hidden; width: 100%; display: block; aspect-ratio: 1.5; background: var(--media-surface); border-radius: .7rem; cursor: zoom-in; }
-.gallery-art span { position: absolute; inset: 12% 6%; overflow: hidden; border-radius: .45rem; box-shadow: 0 12px 32px #2b22461c; transition: transform .32s; }
+.gallery .gallery-art { position: relative; overflow: hidden; width: 100%; display: block; aspect-ratio: 1.5; background: var(--media-surface); border-radius: var(--surface-radius); cursor: zoom-in; }
+.gallery-art span { position: absolute; inset: 12% 6%; overflow: hidden; border-radius: .45rem; box-shadow: var(--media-shadow); transition: transform .32s; }
 .gallery-art:hover span { transform: translateY(-1%); }
 .gallery-art img { position: absolute; max-width: none; width: 100%; height: 100%; object-fit: contain; }
-.gallery-art svg { position: absolute; bottom: 4%; right: 3%; padding: 8px; background: white; border-radius: 50%; box-shadow: 0 3px 9px #201b361a; }
+.gallery-art svg { position: absolute; bottom: 4%; right: 3%; padding: 8px; background: var(--card); border-radius: 50%; box-shadow: 0 3px 9px #201b361a; }
 .gallery-art[data-shot="Overview"] span { inset: 15% 6%; }
 .gallery-art[data-shot="Overview"] img { width: 110.2%; height: auto; top: -38.9%; left: -5.1%; }
 .gallery-art[data-shot="Journal list"] span { inset: 13.9% 5.5%; }
@@ -48,11 +47,11 @@
 .gallery-art[data-shot="Concept"] span { inset: 9.6% 6%; }
 .gallery-art[data-shot="Concept"] img { width: 110%; height: auto; top: -32.4%; left: -9.5%; }
 .gallery-art[data-shot="Iteration"] span { inset: 0; box-shadow: none; }
-.gallery-art[data-shot="Live MVP"] span { background: white; }
+.gallery-art[data-shot="Live MVP"] span { background: var(--card); }
 .gallery-options { display: flex; justify-content: center; gap: clamp(.8rem, 2vw, 1.6rem); color: var(--muted-foreground); font-size: .875rem; margin-top: .45rem; }
 .gallery-options button { min-height: 44px; border-bottom: 2px solid transparent; }
 .gallery-options button[aria-pressed=true] { color: var(--accent); border-color: currentColor; font-weight: 560; }
-.gallery dialog { width: min(94vw, 80rem); margin: auto; background: var(--background); color: var(--foreground); border-radius: .65rem; }
+.gallery dialog { width: min(94vw, 80rem); margin: auto; background: var(--background); color: var(--foreground); border-radius: var(--surface-radius); }
 .gallery dialog::backdrop { background: #241f1ac9; }
 .gallery dialog div, .gallery dialog button { display: flex; align-items: center; gap: .5rem; }
 .gallery dialog div { justify-content: space-between; padding: .55rem 1rem; }
@@ -70,8 +69,8 @@
   width: 70%;
   left: 7%;
   top: 13%;
-  border-radius: .6rem;
-  box-shadow: 0 .6rem 1.7rem #20294d26;
+  border-radius: var(--control-radius);
+  box-shadow: var(--media-shadow);
 }
 .gallery[data-project="scinito"] .gallery-art[data-shot="Search"] img + img {
   width: 44%;

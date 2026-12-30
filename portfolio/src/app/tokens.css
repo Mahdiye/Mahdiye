@@ -1,0 +1,87 @@
+/* Portfolio foundations. Product examples keep their original palettes. */
+:root {
+  --paper: #fffdf9;
+  --ink: #332820;
+  --umber: #5e5146;
+  --espresso: #3d3026;
+  --terracotta: #a1391c;
+  --peach: #ffe1cb;
+  --clay-100: #f8ede4;
+  --clay-50: #faf3eb;
+  --sand-100: #f6f1eb;
+  --sand-200: #ded5ca;
+  --sand-400: #b7aaa0;
+  --mist: #e5e9f1;
+  --white: #fff;
+  --ekb-violet: #6f3bff;
+
+  /* Roles shared by the React templates and Tailwind utilities. */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --muted-foreground: var(--umber);
+  --card: var(--white);
+  --card-foreground: var(--foreground);
+  --primary: var(--espresso);
+  --primary-foreground: var(--paper);
+  --accent: var(--terracotta);
+  --accent-foreground: var(--white);
+  --ring: var(--accent);
+  --inverse-accent: var(--peach);
+  --border: var(--sand-200);
+  --control-border: var(--sand-400);
+  --neutral: var(--sand-100);
+  --muted: var(--clay-100);
+  --feature: var(--clay-50);
+  --media-surface: var(--mist);
+  --media-shadow: 0 .65rem 2rem rgb(51 40 32 / 9%);
+
+  --font-display: Inter, Arial, sans-serif;
+  --type-display: clamp(2.15rem, 3.38vw, 2.95rem);
+  --type-section: clamp(1.65rem, 2.6vw, 2.2rem);
+  --type-title: clamp(1.4rem, 2vw, 1.7rem);
+  --type-lead: clamp(1rem, 1.4vw, 1.17rem);
+  --type-body: clamp(1rem, 1.3vw, 1.125rem);
+  --type-control: .9375rem;
+  --type-caption: .875rem;
+  --type-label: .75rem;
+  --weight-heading: 560;
+  --weight-label: 650;
+  --tracking-display: -.055em;
+  --tracking-section: -.04em;
+  --leading-copy: 1.6;
+
+  --shell-width: 76rem;
+  --page-space: clamp(2.5rem, 6vw, 5rem);
+  --section-space: clamp(1.65rem, 4.1vw, 3.6rem);
+  --column-gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  --frame-padding: clamp(.65rem, 2.5vw, 1.75rem);
+  --target-size: 2.75rem;
+  --control-radius: .6rem;
+  --surface-radius: .875rem;
+  --panel-radius: 1.25rem;
+  --pill-radius: 999px;
+}
+
+@media (max-width: 22rem) {
+  :root { --type-display: 1.9rem; }
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-neutral: var(--neutral);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-control-border: var(--control-border);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-display);
+  --radius-control: var(--control-radius);
+  --radius-surface: var(--surface-radius);
+  --radius-panel: var(--panel-radius);
+}

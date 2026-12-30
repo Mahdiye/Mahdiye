@@ -1,43 +1,32 @@
-.sci-case { padding-bottom: 3rem; font-size: 1.05rem; line-height: 1.65; }
-.sci-case :is(section, .sci-role) { display: grid; gap: 6%; align-items: center; }
-.sci-case section { padding-block: clamp(2.6rem, 5vw, 4.6rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; }
-.sci-case p, .sci-case figcaption { color: var(--muted-foreground); text-wrap: pretty; }
+.sci-case section {
+  display: grid;
+  gap: 1.5rem var(--column-gap);
+  align-items: center;
+  padding-block: var(--section-space);
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 1rem;
+}
+.sci-case .section-title { margin-bottom: 1.1rem; }
+.sci-case p:not(.eyebrow) { font-size: var(--type-body); line-height: var(--leading-copy); color: var(--muted-foreground); text-wrap: pretty; }
 .sci-case p + p { margin-top: 1rem; }
-.sci-case .sci-label { color: #6143a1; font-size: .93rem; font-weight: 580; }
-.sci-case h1, .sci-case h2 { font-weight: 555; line-height: 1.1; letter-spacing: -.05em; margin: .65rem 0 1.1rem; }
-.sci-case h1 { font-size: clamp(2.4rem, 5.25vw, 4.5rem); letter-spacing: -.062em; }
-.sci-case h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
-.sci-nav, .sci-nav a, .sci-back, .sci-product { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; min-height: 44px; font-size: .925rem; font-weight: 540; }
-.sci-nav { border-top: 1px solid var(--border); padding: .6rem 0; gap: 0 1.4rem; }
-.sci-nav a:first-child { margin-right: auto; }
-.sci-nav a:hover, .sci-back:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
-.sci-intro { text-align: center; padding: clamp(1.7rem, 4vw, 4rem) 0 2.2rem; }
-.sci-intro p { max-width: 62ch; margin-inline: auto; font-size: clamp(1.05rem, 1.45vw, 1.22rem); }
-.sci-product { display: inline-flex; padding: .74rem 1.15rem; margin-top: 1.4rem; background: var(--foreground); color: var(--background); border-radius: .6rem; }
-.sci-product:hover { background: var(--accent); }
-.sci-role { padding-block: 2rem 3.5rem; grid-template-columns: 1fr 1.65fr; }
-.sci-role strong { font-weight: 580; font-size: 1.15rem; }
-.sci-art { display: grid; padding: 7%; gap: 1.25rem; place-items: center; border-radius: 1rem; background: var(--media-surface); }
-.sci-result { padding: 5% 7%; }
-.sci-art img { border-radius: .6rem; max-width: 100%; box-shadow: 0 .65rem 2rem #31235c13; }
+.sci-art {
+  display: grid;
+  padding: var(--frame-padding);
+  gap: 1.25rem;
+  place-items: center;
+  border-radius: var(--surface-radius);
+  background: var(--media-surface);
+}
+.sci-art img { border-radius: var(--control-radius); max-width: 100%; box-shadow: var(--media-shadow); }
 .sci-query { aspect-ratio: 1.35; margin-top: .85rem; }
 .sci-query img { max-height: 100%; object-fit: contain; min-height: 0; }
 .sci-case .gallery-options { justify-content: start; }
 .sci-case button { cursor: pointer; }
-.sci-case figcaption { margin-top: .65rem; font-size: .85rem; line-height: 1.55; }
-.sci-test { padding: clamp(1.35rem, 4vw, 3.3rem); background: #f1edff; border-radius: 1rem; margin-bottom: 2rem; }
+.sci-test { padding: clamp(1.35rem, 4vw, 3.3rem); background: var(--feature); border-radius: var(--panel-radius); margin-bottom: var(--section-space); scroll-margin-top: 1rem; }
 .sci-test p { max-width: 76ch; }
-.sci-test p:last-child { font-size: .875rem; }
-@media (min-width: 49rem) {
-  .sci-case section { grid-template-columns: .87fr 1.13fr; }
-  .sci-case section:nth-of-type(even) { grid-template-columns: 1.13fr .87fr; }
+.sci-test p:last-child { font-size: var(--type-caption); }
+@media (min-width: 48rem) {
+  .sci-case section { grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); }
+  .sci-case section:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); }
   .sci-case section:nth-of-type(even) figure { grid-column: 1; grid-row: 1; }
-}
-@media (max-width: 48.999rem) {
-  .sci-case { font-size: 1rem; }
-  .sci-case :is(section, .sci-role) { grid-template-columns: minmax(0,1fr); gap: 1.35rem; }
-  .sci-nav a:first-child { flex-basis: 100%; }
-  .sci-nav { gap: 0 .95rem; }
-  .sci-nav a { font-size: .85rem; }
-  .sci-result { padding: 4%; }
 }
