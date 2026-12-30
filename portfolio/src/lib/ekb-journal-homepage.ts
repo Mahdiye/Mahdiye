@@ -39,7 +39,7 @@ export const ekbJournalHomepage = {
       ],
       images: [{
         ...featuredJournalCards,
-        caption: "From the Notion project notes: Featured Journals cards show what readers can see about a title before opening its homepage.",
+        caption: "Featured Journals cards show what readers can see about a title before opening its homepage.",
       }],
       links: [{ label: "See the companion case study: Journal Discovery Platform", href: projectHref(ekbDiscovery.slug) }],
     },

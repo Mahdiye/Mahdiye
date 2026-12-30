@@ -99,7 +99,6 @@ export const gokiSpaces = {
         "The project notes report a 25% increase in setup success, a 12% increase in app usage and a 50% reduction in what the notes call the “learning curve.” The notes don’t specify baselines, the measurement window or how the learning curve was defined, so these are reported figures rather than verified launch results.",
         "My takeaway: when an app guides someone through a task that also involves physical hardware, removing steps isn’t always the answer. First, make it clear what to do on the device, what to do in the app and when to move between the two.",
       ],
-      links: [{ label: "View the original project notes", href: projectNotes }],
     },
   ],
 } satisfies Project;

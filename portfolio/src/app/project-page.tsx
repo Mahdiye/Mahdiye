@@ -13,7 +13,7 @@ export default function ProjectPage({ project }: { project: Project }) {
   const isSuperAdmin = project.slug === superAdmin.slug;
 
   return (
-    <article className="shell case-study" data-ekb={belongsToEkb || undefined}>
+    <article className="shell case-study" data-product={project.slug} data-ekb={belongsToEkb || undefined}>
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <a href={sitePath("/#work")}>Selected work</a>
         {belongsToEkb && <><span aria-hidden="true">/</span><a href={sitePath("/work/ekb/")}>EKB projects</a></>}
@@ -23,12 +23,7 @@ export default function ProjectPage({ project }: { project: Project }) {
       <header className="case-header">
         <p className="case-header__type">{project.format} <span>{project.area}</span></p>
         <h1 className="display">{project.title}</h1>
-        {isSuperAdmin && (
-          <p className="lead case-header__description">
-            I redesigned EKB’s admin workspace so each task had a clear home: the main menu, the journal list, or the individual journal record.
-          </p>
-        )}
-        {!isSuperAdmin && <p className="lead case-header__description">{project.description}</p>}
+        <p className="lead case-header__description">{project.description}</p>
         <div className="case-finding">
           <p>{project.finding.text}</p>
           <a className="text-link" href={project.finding.href}>{project.finding.label}</a>

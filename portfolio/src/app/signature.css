@@ -1,23 +1,4 @@
-/* Keep the publishing and case study pages on their own theme. */
-body:has(.signature-hero, .sci-case) {
-  --background: #fffdf9;
-  --foreground: #332820;
-  --muted-foreground: #5e5146;
-  --accent: #a1391c;
-  --ring: var(--accent);
-  --muted: #f8ede4;
-  --feature: #faf3eb;
-  --border: #ded5ca;
-  --font-display: Inter, Arial, sans-serif;
-  font-family: Inter, Arial, sans-serif;
-  letter-spacing: -.02em;
-  background: var(--background);
-  color: var(--foreground);
-}
-body:has(.signature-hero, .sci-case) .shell { max-width: 76rem; }
-body:has(.signature-hero, .sci-case) .site-header { border: 0; }
-body:has(.signature-hero, .sci-case) .site-name { font-weight: 570; }
-body:has(.signature-hero, .sci-case) .site-name::before {
+body .site-name::before {
   content: "";
   width: 2.4rem;
   height: 1.5rem;
@@ -82,10 +63,10 @@ body:has(.signature-hero, .sci-case) .site-name::before {
   .breeze { height: 5rem; width: 138%; left: -33%; }
 }
 @media (max-width: 29rem) {
-  body:has(.signature-hero, .sci-case) .site-header__inner { gap: .25rem; }
-  body:has(.signature-hero, .sci-case) .site-name::before { width: 1.55rem; margin-right: .3rem; }
-  body:has(.signature-hero, .sci-case) .site-header nav { font-size: .82rem; }
-  body:has(.signature-hero, .sci-case) .site-header nav a:first-child { display: none; }
+  body .site-header__inner { gap: .25rem; }
+  body .site-name::before { width: 1.55rem; margin-right: .3rem; }
+  body .site-header nav { font-size: .82rem; }
+  body .site-header nav a:first-child { display: none; }
   .home-intro__actions { font-size: .85rem; gap: .4rem 1rem; }
 }
 .home-work .section-title, .home-details section h2 {
@@ -96,8 +77,8 @@ body:has(.signature-hero, .sci-case) .site-name::before {
 .home-details #contact .home-kicker { color: #ffd9bf; }
 .home-details section#contact a:hover { color: #ffe1cb; }
 @media (max-width: 22rem) {
-  body:has(.signature-hero, .sci-case) .site-name { font-size: .76rem; }
-  body:has(.signature-hero, .sci-case) .site-header nav { gap: .5rem; font-size: .76rem; }
-  body:has(.signature-hero, .sci-case) .site-name::before { width: 1.2rem; }
+  body .site-name { font-size: .76rem; }
+  body .site-header nav { gap: .5rem; font-size: .76rem; }
+  body .site-name::before { width: 1.2rem; }
   .home-intro h1 { font-size: 1.9rem; }
 }

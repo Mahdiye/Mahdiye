@@ -116,7 +116,6 @@ export const stage = {
         "Stage drew early investor interest and was later discontinued after a change in business direction. The design work shows how video discovery, product evaluation and checkout could fit together. I don’t have verified figures to say whether the design improved engagement, conversion or returns.",
         "I’d test whether shoppers can find the exact item from a video and understand their reward status after acting. I’d also prioritize moderation and test whether ranking for useful product demonstrations serves shoppers better than ranking for views alone.",
       ],
-      links: [{ label: "Read the original Stage project notes", href: source }],
     },
   ],
 } satisfies Project;

@@ -22,7 +22,7 @@ export default function Home() {
           <div className="home-intro__main">
             <p className="home-kicker">Senior Product Designer</p>
             <h1 id="home-title">I care about how products work, <em>down to the details.</em></h1>
-            <p className="home-intro__proof">I start with how people work. I partner with product managers and engineers to find where people get stuck and decide what’s worth changing.</p>
+            <p className="home-intro__proof">I start with how people work and what the business needs. With product managers and engineers, I identify where people get stuck, weigh the trade-offs and decide what to change first.</p>
             <HeroContact />
           </div>
           <Signature />

@@ -120,7 +120,6 @@ export const ekbDiscovery = {
         "The redesigned homepage shows search, subject browsing and featured journals as distinct ways into the collection. It places platform totals near search and gives more detailed readership data its own section. That’s the change the before-and-after screens demonstrate.",
         "The platform totals describe the size and use of EKB’s collection, not the effect of this redesign. I don’t have verified before-and-after engagement data for this case study. To evaluate it, I’d compare search use and visits to journal pages from each homepage entry point.",
       ],
-      links: [{ label: "Read the original project notes in Notion", href: source }],
     },
   ],
 } satisfies Project;

@@ -43,7 +43,7 @@ export function ImageEvidence({ image, priority }: { image: ProjectImage; priori
         <a href={publicAsset(`/work-media/${image.originalFile ?? `${image.file}-${image.width}.webp`}`)} className="text-link">
           Open full-size image<span className="sr-only">: {image.alt}</span>
         </a>
-        {" · "}<a href={image.source} className="text-link">{image.sourceLabel ?? "View in Notion"}</a>
+        {image.sourceLabel && <>{" · "}<a href={image.source} className="text-link">{image.sourceLabel}</a></>}
       </figcaption>
     </figure>
   );
@@ -51,7 +51,7 @@ export function ImageEvidence({ image, priority }: { image: ProjectImage; priori
 
 function JournalOperationsArtwork({ priority }: { priority: boolean }) {
   return (
-    <img src={publicAsset("/work-media/ekb-journal-operations-cover.webp")} alt="" width={1600} height={1200} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" />
+    <img src={publicAsset("/work-media/ekb-super-admin/journal-list-quick-view.webp")} alt="" width={1600} height={1000} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" />
   );
 }
 
@@ -102,7 +102,7 @@ function CoverEvidence({ project }: { project: Project }) {
       <ProjectCover project={project} />
       <figcaption className="evidence-caption">
         {project.cover.caption}{" "}
-        <a href={project.cover.source} className="text-link">View the original</a>
+        <a href={publicAsset(`/work-media/${project.cover.file}-${project.cover.width}.webp`)} className="text-link">Open full-size image</a>
       </figcaption>
     </figure>
   );

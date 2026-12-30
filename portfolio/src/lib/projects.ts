@@ -30,6 +30,7 @@ export type ProjectImage = {
   alt: string;
   caption: string;
   source: string;
+  /** Only sources with an explicit label appear alongside the full-size image. */
   sourceLabel?: string;
   originalFile?: string;
 };
@@ -82,9 +83,9 @@ export const superAdmin = {
   slug: "ekb-super-admin",
   name: "Super Admin",
   area: "Enterprise publishing",
-  title: "Managing journals from the list, not the menu",
+  title: "Redesigning how EKB admins manage journals",
   finding: { text: "The redesign reduced the main menu from 14 entries to nine. Registering a journal now starts beside the journal list; changing a journal starts in its record.", label: "Compare the two menus", href: "#navigation" },
-  description: "How I redesigned the tools platform administrators use to manage journals, investigate publishing delays and review performance.",
+  description: "Most journals were already registered. I led the redesign around the work admins did next. They could check publishing delays in the directory, open a record to make changes, and find reports by topic.",
   role: "Design lead",
   tags: ["ekb", "enterprise", "analytics", "Complex Workflows"],
   cover: "journal-operations",

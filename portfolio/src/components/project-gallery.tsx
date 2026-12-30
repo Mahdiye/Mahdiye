@@ -4,9 +4,9 @@ import { sitePath } from "@/lib/site-path";
 
 const galleries: Record<string, { label: string; file: string; alt: string }[]> = {
   "ekb-super-admin": [
-    { label: "Overview", file: "ekb-journal-operations-cover", alt: "Publishing dashboard illustration with submission stages and items needing attention" },
     { label: "Journal list", file: "ekb-super-admin/journal-list-quick-view", alt: "Journal directory with the selected journal’s Quick View" },
     { label: "Record", file: "ekb-super-admin/journal-details", alt: "Journal record with subjects, publisher, settings and permissions" },
+    { label: "Overview", file: "ekb-journal-operations-cover", alt: "Publishing dashboard illustration with submission stages and items needing attention" },
   ],
   scinito: [
     { label: "Search", file: "scinito/cover-1200", alt: "Field selector and source preview from two SCiNiTO design explorations" },

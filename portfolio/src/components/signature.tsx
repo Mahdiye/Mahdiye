@@ -68,8 +68,8 @@ export function Signature() {
         <div className="experience" hidden={open}>
           <p><strong>10+</strong> years in UX and product design</p>
           <ul aria-label="Areas of focus">
-            <li>Enterprise publishing</li>
-            <li>AI-powered learning</li>
+            <li>Complex workflows</li>
+            <li>AI-powered experiences</li>
             <li>Design systems</li>
           </ul>
         </div>

@@ -105,7 +105,6 @@ export const pnashr = {
         "I’d test whether a learner with an upcoming exam can find a resource in their specialty, distinguish a free preview from a purchase, and return to a saved or in-progress item without searching the catalog again.",
       ],
       links: [
-        { label: "Read the original 2019 notes", href: source },
         { label: "View the design showcase on Dribbble", href: "https://dribbble.com/shots/16449079-PNashr" },
       ],
     },

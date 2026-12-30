@@ -32,7 +32,7 @@ function FieldSample({ base = false, error, focused = false }: { base?: boolean;
         Email
         <div className="cs-field__control" data-focused={focused} data-error={error} style={{ borderColor: tokens[border].Light.value }}>
           <img src={mediaPath + "mail.svg"} width="20" height="20" alt="" />
-          <span className={base ? "text-[#9ca3af]" : "text-[#111827]"}>{base ? "Enter email" : error ? "sara@" : "sara@example.org"}</span>
+          <span className={base ? "text-[#6b7280]" : "text-[#111827]"}>{base ? "Enter email" : error ? "sara@" : "sara@example.org"}</span>
           <img src={mediaPath + (error ? "alertcircle.svg" : "helpicon.svg")} width="16" height="16" alt="" />
         </div>
         <p style={{ color: tokens[message].Light.value }}>

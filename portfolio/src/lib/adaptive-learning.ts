@@ -141,7 +141,6 @@ export const adaptiveLearning = {
         "The lesson I took forward: a recommendation has to fit the moment a learner is already in. It needs a visible reason and an action they can take without learning a new workflow first. The original concept later informed Wissero, a separate venture.",
       ],
       links: [
-        { label: "Read the original project notes and see more designs", href: source },
         { label: "Read my update on Wissero", href: "https://www.linkedin.com/posts/mahdieh-hosseini-zadeh-84023255_its-exciting-to-see-how-far-this-vision-ugcPost-7470523120970514432-m8qJ/" },
       ],
     },

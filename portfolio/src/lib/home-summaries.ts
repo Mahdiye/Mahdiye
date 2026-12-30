@@ -1,11 +1,13 @@
+import { superAdmin } from "./projects";
+
 // Homepage introductions only. Full studies keep their own copy and evidence.
 type Summary = { name?: string; heading?: string; description: string; role: string };
 
 export const homeSummaries: Partial<Record<string, Summary>> = {
   "ekb-super-admin": {
     name: "EKB Super Admin",
-    heading: "Where does each journal task belong?",
-    description: "I led the redesign of EKB’s admin workspace. Most journals were already registered, so I put the directory first. I moved actions into the list or the journal record and grouped reports by topic, bringing the main menu from 14 entries to nine.",
+    heading: superAdmin.title,
+    description: superAdmin.description,
     role: "Design lead · Journal management, publisher setup & reporting",
   },
   "ai-powered-adaptive-learning": {
