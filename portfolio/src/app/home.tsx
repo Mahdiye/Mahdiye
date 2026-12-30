@@ -1,7 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { HeroContact } from "@/components/hero-contact";
 import { LabConcepts } from "@/components/lab-concepts";
-import { MobileSortDemo } from "@/components/mobile-sort-demo";
 import { ProjectPreview } from "@/components/project-preview";
 import { SelectedWork } from "@/components/selected-work";
 import { portfolio } from "@/lib/portfolio";
@@ -37,7 +36,6 @@ export default function Home() {
       <section id="work" className="home-work shell" aria-labelledby="work-title" tabIndex={-1}>
         <SelectedWork items={items} />
       </section>
-      <MobileSortDemo />
       <LabConcepts />
       <div className="home-details">
         <div className="shell home-details__inner">

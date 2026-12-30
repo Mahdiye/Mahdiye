@@ -2,13 +2,13 @@
 
 [View my product design portfolio](https://mahdiye.github.io/Mahdiye/)
 
-### Vibe Coding Lab
+### Vibe Coding Lab · Journal studies
 
-I use AI-assisted coding to turn design decisions into working React prototypes. The sorting demo recreates one interaction from my product work. The other four are concepts I built for the lab with fictional data.
+I’m a product designer working on publishing and research tools. I used AI-assisted coding to explore five decisions readers, administrators, researchers, editors and authors make. All sample data is fictional.
 
-[![Five interactive prototypes by Mahdieh Hosseini Zadeh](https://raw.githubusercontent.com/Mahdiye/vibe-coding-lab/main/public/lab.png)](https://mahdiye.github.io/vibe-coding-lab/)
+[![Journal studies by Mahdieh Hosseini Zadeh](https://raw.githubusercontent.com/Mahdiye/vibe-coding-lab/main/public/lab.png)](https://mahdiye.github.io/vibe-coding-lab/)
 
-[Mobile sorting](https://mahdiye.github.io/vibe-coding-lab/#sorting) · [AI review](https://mahdiye.github.io/vibe-coding-lab/#ai-review) · [Team access](https://mahdiye.github.io/vibe-coding-lab/#team-access) · [Color contrast](https://mahdiye.github.io/vibe-coding-lab/#contrast) · [Cinema seats](https://mahdiye.github.io/vibe-coding-lab/#cinema)
+[Mobile sorting](https://mahdiye.github.io/vibe-coding-lab/#sorting) · [Issue tracker](https://mahdiye.github.io/vibe-coding-lab/#publication-tracker) · [Article search](https://mahdiye.github.io/vibe-coding-lab/#article-search) · [Peer review](https://mahdiye.github.io/vibe-coding-lab/#peer-review) · [Journal fit](https://mahdiye.github.io/vibe-coding-lab/#journal-fit)
 
 [View the code, tests and design decisions](https://github.com/Mahdiye/vibe-coding-lab) · [Watch the mobile sorting demo](https://mahdiye.github.io/vibe-coding-lab/mobile-sorting.mp4)
 
