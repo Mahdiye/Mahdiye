@@ -30,7 +30,14 @@ export function ProjectGallery({ slug, name }: { slug: string; name: string }) {
     <div className="gallery" data-project={slug}>
       <button className="gallery-art" type="button" onClick={() => modal.current?.showModal()}
         aria-label={"Enlarge " + alt} aria-haspopup="dialog" data-shot={label}>
-        <span><img src={src} alt={alt} loading={slug === "ekb-super-admin" ? "eager" : "lazy"} /></span>
+        <span>
+          {slug === "scinito" && label === "Search" ? (
+            <>
+              <img src={sitePath("/work-media/scinito/scope.png")} alt={alt} loading="lazy" />
+              <img src={sitePath("/work-media/scinito/source.png")} alt="" loading="lazy" />
+            </>
+          ) : <img src={src} alt={alt} loading={slug === "ekb-super-admin" ? "eager" : "lazy"} />}
+        </span>
         <Expand size={32} aria-hidden="true" />
       </button>
       <div className="gallery-options" role="group" aria-label={name + " images"}>

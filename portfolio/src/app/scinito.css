@@ -17,10 +17,9 @@
 .sci-product:hover { background: var(--accent); }
 .sci-role { padding-block: 2rem 3.5rem; grid-template-columns: 1fr 1.65fr; }
 .sci-role strong { font-weight: 580; font-size: 1.15rem; }
-.sci-art { display: grid; padding: 7%; gap: 1.25rem; place-items: center; border-radius: 1rem; background: #eeebfc; }
-.sci-result { background: linear-gradient(125deg,#dfe8ff,#efe8ff,#e9dcff); padding: 5% 7%; }
+.sci-art { display: grid; padding: 7%; gap: 1.25rem; place-items: center; border-radius: 1rem; background: var(--media-surface); }
+.sci-result { padding: 5% 7%; }
 .sci-art img { border-radius: .6rem; max-width: 100%; box-shadow: 0 .65rem 2rem #31235c13; }
-.sci-compact { background: #e5f2ef; }
 .sci-query { aspect-ratio: 1.35; margin-top: .85rem; }
 .sci-query img { max-height: 100%; object-fit: contain; min-height: 0; }
 .sci-case .gallery-options { justify-content: start; }

@@ -8,7 +8,7 @@
   padding: clamp(1rem, 3vw, 2.65rem) 6%;
   overflow: hidden;
   border-radius: 1.25rem;
-  background: linear-gradient(126deg, #e3e6fd, var(--feature) 66%, #e7e3f8);
+  background: var(--media-surface);
   color: var(--foreground);
   font: 400 1rem/1.45 Inter, Arial, sans-serif;
   letter-spacing: -.018em;

@@ -34,8 +34,7 @@
 }
 .gallery { position: relative; z-index: 1; }
 .gallery button { cursor: pointer; }
-.gallery .gallery-art { position: relative; overflow: hidden; width: 100%; display: block; aspect-ratio: 1.5; background: linear-gradient(135deg,#eeeaff,#d1d8fe); border-radius: .7rem; cursor: zoom-in; }
-.gallery[data-project="ai-powered-adaptive-learning"] .gallery-art { background: linear-gradient(125deg,#cde8df,#92c9bc); }
+.gallery .gallery-art { position: relative; overflow: hidden; width: 100%; display: block; aspect-ratio: 1.5; background: var(--media-surface); border-radius: .7rem; cursor: zoom-in; }
 .gallery-art span { position: absolute; inset: 12% 6%; overflow: hidden; border-radius: .45rem; box-shadow: 0 12px 32px #2b22461c; transition: transform .32s; }
 .gallery-art:hover span { transform: translateY(-1%); }
 .gallery-art img { position: absolute; max-width: none; width: 100%; height: 100%; object-fit: contain; }
@@ -60,13 +59,27 @@
 .gallery dialog button { min-height: 44px; }
 .gallery dialog a { text-decoration: underline; text-underline-offset: .2rem; }
 .gallery dialog img { width: 100%; max-height: 75dvh; object-fit: contain; }
-.gallery[data-project="scinito"] .gallery-art { background: linear-gradient(125deg,#e3e2ff,#ccc3fa); }
 .gallery[data-project="scinito"] .gallery-art span { inset: 8% auto; left: 50%; height: 84%; translate: -50% 0; }
 .gallery[data-project="scinito"] .gallery-art img { position: static; width: auto; max-width: none; height: 100%; }
 .gallery[data-project="scinito"] .gallery-art[data-shot="AI reference"] span { aspect-ratio: 360/284; }
 .gallery[data-project="scinito"] .gallery-art[data-shot="Mobile result"] span { aspect-ratio: 350/410; }
 .gallery[data-project="scinito"] .gallery-art[data-shot="Search"] span { inset: 0; translate: none; height: 100%; box-shadow: none; }
-.gallery[data-project="scinito"] .gallery-art[data-shot="Search"] img { width: 100%; }
+.gallery[data-project="scinito"] .gallery-art[data-shot="Search"] img {
+  position: absolute;
+  height: auto;
+  width: 70%;
+  left: 7%;
+  top: 13%;
+  border-radius: .6rem;
+  box-shadow: 0 .6rem 1.7rem #20294d26;
+}
+.gallery[data-project="scinito"] .gallery-art[data-shot="Search"] img + img {
+  width: 44%;
+  left: auto;
+  top: auto;
+  bottom: 11%;
+  right: 6%;
+}
 .project-preview__actions { position: relative; display: flex; flex-wrap: wrap; gap: 0 1.35rem; margin-top: .6rem; }
 .project-preview__actions a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .925rem; font-weight: 580; }
 .project-preview__actions a[target] { color: var(--accent); }

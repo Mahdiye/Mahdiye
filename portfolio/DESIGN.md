@@ -19,6 +19,7 @@ should not read like a measured case study.
 | Role | Treatment |
 | --- | --- |
 | Canvas and ink | Warm white `#fffdf9`, brown ink `#332820` |
+| Media | Use the Goki blue-gray `#e5e9f1` behind cover artwork and evidence images. Preserve colors inside the product screenshots. |
 | Action and focus | Terracotta `#a1391c` with accessible accents for each product |
 | EKB | Preserve `#6F3BFF` as the project accent, with darker violet for links and small text |
 | Typography | Inter for headings, reading and interface text on every route |
